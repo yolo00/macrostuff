@@ -1,4 +1,4 @@
-"""Auto Battle Ray v1: ulangi battle trainer Ray (3 Loomian) tanpa henti.
+"""Auto Battle Ray v1.0.1: ulangi battle trainer Ray (3 Loomian) tanpa henti.
 
 Prasyarat: pemain berdiri dekat Ray, Ray menutupi bagian kanan layar.
 
@@ -7,9 +7,11 @@ Satu putaran:
      (tombol X merah), tutup lalu ulangi.
   2. Skip dialog (klik cepat), lalu klik Yes.
   3. Untuk tiap Loomian lawan: Fight -> move kanan atas -> tunggu animasi ->
-     skip dialog learn/level-up -> (kalau bukan Loomian terakhir) jawab "No"
-     pada pertanyaan switch.
-  4. Skip dialog akhir battle, cek dan tangani evolusi (bisa beberapa kali).
+     bersihkan dialog learn/level-up (kotak putih, lalu Yes/No "Reassign",
+     diklik selama masih ada, berapa pun jumlahnya) -> (kalau bukan Loomian
+     terakhir) jawab "No" pada pertanyaan switch.
+  4. Setelah Loomian terakhir: bersihkan dialog learn dan dialog kalah Ray
+     (jeda kamera ikut ditunggu), lalu cek dan tangani evolusi.
   5. Tunggu sebentar, ulang dari awal.
 
 Semua koordinat (acuan 1366x768) dan waktu diukur dari screenshot dan catatan
@@ -22,7 +24,7 @@ import detect
 import vision
 from runner import MacroError
 
-NAME = "Auto Battle Ray v1"
+NAME = "Auto Battle Ray v1.0.1"
 DESCRIPTION = (
     "Dekati Ray (menutupi sisi kanan layar). Loop: tantang Ray, 3x Fight, "
     "skip dialog, cek evolusi."
@@ -34,6 +36,7 @@ YES_BOX = (980, 278, 1115, 350)        # "Yes" saat Ray menantang (trainer-dialo
 FIGHT_BOX = (783, 539, 988, 599)       # tombol Fight (fight-button1.png)
 MOVE_BOX = (1067, 498, 1267, 532)      # move kanan atas (top-right-atk1.png)
 LEARN_BOX = (983, 367, 1131, 428)      # area klik dialog learn (learn-interupt2.png)
+LEARN_CLICK_REL = (0.5, 0.3)           # klik di bagian atas LEARN_BOX (tombol "No")
 SWITCH_NO_BOX = (1001, 477, 1124, 532)  # "No" pada switch (switch-1.png)
 EVO_BOX = (990, 369, 1130, 434)        # area klik setelah evolusi (evo2.png)
 SKIP_POINT = (680, 170)                # tengah kotak dialog: "klik di mana pun"
@@ -57,8 +60,6 @@ KEEP_CLEAR = [
 # --- jumlah klik -------------------------------------------------------------
 CLICK_INTERVAL = 0.15       # jeda setelah tiap klik pada klik berulang
 DIALOG_SKIP_CLICKS = 6      # skip dialog Ray sebelum Yes
-LEARN_CLICKS = 19           # skip dialog learn / level up
-END_CLICKS = 3              # skip dialog akhir battle
 EVO_CLICKS = 3              # klik di EVO_BOX setelah evolusi
 ROUNDS = 3                  # jumlah Loomian Ray; pertanyaan switch muncul
                             # setelah semua kecuali yang terakhir
@@ -67,7 +68,10 @@ ROUNDS = 3                  # jumlah Loomian Ray; pertanyaan switch muncul
 MENU_DELAY = 8.7            # setelah Yes sampai menu Fight muncul
 ATTACK_WAIT = 10.0          # animasi serangan sampai faint
 AFTER_SWITCH_DELAY = 4.4    # setelah "No" sampai menu Fight muncul lagi
-END_WAIT = 4.0              # setelah skip dialog akhir, sebelum cek evolusi
+END_WAIT = 0.5              # setelah dialog akhir bersih, sebelum cek evolusi
+LEARN_QUIET = 3.5           # dialog terakhir (ronde 3): dianggap habis kalau tidak
+                            # ada dialog baru selama ini (jeda kamera ~2 dtk)
+LEARN_POLL = 0.1            # interval cek layar saat membersihkan dialog
 EVO_CHECK_TIMEOUT = 8.0     # lama menunggu evolusi muncul sebelum dianggap tidak ada
 EVO_ANIM_WAIT = 20.0        # animasi evolusi
 EVO_GAP = 1.5               # jeda klik pertama di EVO_BOX dan 3 klik berikutnya
@@ -81,6 +85,7 @@ MAX_EXTRA_SKIPS = 6         # klik skip tambahan kalau Yes/No belum muncul
 MENU_TIMEOUT = 15.0         # tunggu menu battle setelah waktu tetap lewat
 MOVES_TIMEOUT = 2.5
 SWITCH_TIMEOUT = 15.0       # tunggu pertanyaan switch muncul
+LEARN_TIMEOUT = 60.0        # batas total membersihkan dialog learn
 
 
 class _Templates:
@@ -103,10 +108,12 @@ def run(ctx):
         for rnd in range(1, ROUNDS + 1):
             ctx.log(f"Battle #{battle}: Loomian {rnd}/{ROUNDS}")
             _attack(ctx, t)
-            _skip_learn(ctx, t)
             if rnd < ROUNDS:
+                _clear_dialogs(ctx, t, expect_switch=True)
                 _answer_switch(ctx, t)
-        _finish_battle(ctx)
+            else:
+                _clear_dialogs(ctx, t, expect_switch=False)
+        ctx.wait(END_WAIT)
         evos = _handle_evolutions(ctx)
         ctx.log(f"Battle #{battle}: selesai ({evos} evolusi)")
         ctx.wait(LOOP_END_WAIT)
@@ -114,6 +121,11 @@ def run(ctx):
 
 # --- langkah 1-3: tantang Ray ------------------------------------------------
 def _challenge(ctx, t):
+    if detect.dialog_visible(ctx):
+        # Sisa dialog (mis. dialog kalah Ray / learn) jangan sampai tertekan
+        # sebagai "Yes" pada pilihan.
+        ctx.log("Dialog sisa terdeteksi, dibersihkan dulu")
+        _clear_dialogs(ctx, t, expect_switch=False)
     for attempt in range(1, TRAINER_CLICK_ATTEMPTS + 1):
         ctx.log(f"Klik Ray (percobaan {attempt})")
         x, y = ctx.random_point(TRAINER_BOX)
@@ -173,15 +185,43 @@ def _attack(ctx, t):
     ctx.wait(ATTACK_WAIT)
 
 
-def _skip_learn(ctx, t):
-    if not detect.dialog_visible(ctx):
-        return
-    ctx.log("Dialog learn/level up: skip")
-    # Berhenti lebih awal kalau pertanyaan switch sudah muncul, supaya klik
-    # berikutnya tidak mengenai tombol Yes.
-    ctx.multi_click_box(
-        LEARN_BOX, LEARN_CLICKS, CLICK_INTERVAL, stop_if=lambda: _switch_visible(ctx, t)
-    )
+def _clear_dialogs(ctx, t, expect_switch):
+    """Klik dialog (kotak putih / pilihan Yes-No learn) selama masih tampil.
+
+    Satu klik tiap putaran, titik klik di "No" LEARN_BOX: kotak putih maju satu
+    dialog, pilihan Yes/No "Reassign" dijawab No. Berhenti kalau:
+      - expect_switch: pertanyaan switch muncul (dicek SEBELUM tiap klik, supaya
+        tidak menekan "Yes");
+      - sebaliknya: layar evolusi muncul, atau tidak ada dialog baru selama
+        LEARN_QUIET detik (setelah dialog kalah Ray).
+    """
+    started = last_dialog = time.monotonic()
+    clicks = 0
+    while True:
+        ctx.check()
+        now = time.monotonic()
+        if now - started > LEARN_TIMEOUT:
+            raise MacroError(
+                "Dialog learn tidak selesai dalam "
+                f"{LEARN_TIMEOUT:.0f} dtk ({clicks} klik)."
+            )
+        if expect_switch:
+            if _switch_visible(ctx, t):
+                break
+        elif detect.evolution_visible(ctx):
+            break
+        if detect.dialog_visible(ctx) or detect.template_visible(
+            ctx, t.choice, CHOICE_ROI
+        ):
+            ctx.multi_click_box(LEARN_BOX, 1, CLICK_INTERVAL, rel=LEARN_CLICK_REL)
+            clicks += 1
+            last_dialog = time.monotonic()
+            continue
+        if not expect_switch and now - last_dialog >= LEARN_QUIET:
+            break
+        ctx.wait(LEARN_POLL)
+    if clicks:
+        ctx.log(f"Dialog learn/akhir: {clicks} klik")
 
 
 def _answer_switch(ctx, t):
@@ -192,13 +232,7 @@ def _answer_switch(ctx, t):
     _wait_menu(ctx, t)
 
 
-# --- langkah 10-11: akhir battle dan evolusi --------------------------------
-def _finish_battle(ctx):
-    ctx.wait(2)
-    ctx.multi_click(*SKIP_POINT, END_CLICKS, CLICK_INTERVAL)
-    ctx.wait(END_WAIT)
-
-
+# --- langkah 10-11: evolusi -------------------------------------------------
 def _handle_evolutions(ctx):
     count = 0
     while True:

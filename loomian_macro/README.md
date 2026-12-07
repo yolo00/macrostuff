@@ -39,7 +39,7 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 |------|-----|
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
 | Auto Encounter v1 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: cari tombol Run di layar, klik, tunggu ~3,5 dtk. Berhenti kalau 180 dtk tanpa encounter. |
-| Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move kanan atas, skip learn, No pada switch), skip dialog akhir, cek dan tangani evolusi, ulang. |
+| Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move kanan atas, bersihkan dialog learn, No pada switch), bersihkan dialog akhir, cek dan tangani evolusi, ulang. |
 
 Auto Encounter mengenali tombol Run dengan template matching
 (`assets/run_button.png`, diukur di 1366x768). Parameter ada di
@@ -68,8 +68,14 @@ profil, layar evolusi) dan template di `assets/`.
 - Klik berulang memakai jeda 0,15 detik setelah tiap klik (`CLICK_INTERVAL`).
 - Ronde 1-2 diakhiri pertanyaan switch (klik No); ronde ke-3 (`ROUNDS`)
   langsung ke dialog akhir battle.
-- Klik skip learn (19x) berhenti lebih awal kalau pertanyaan switch sudah
-  muncul, supaya tidak menekan Yes.
+- Dialog learn tidak lagi memakai jumlah klik tetap: macro mengklik satu kali
+  (di tombol No) selama kotak dialog putih atau pilihan Yes/No masih tampil.
+  Ronde 1-2 berhenti begitu pertanyaan switch muncul (dicek sebelum tiap klik);
+  ronde 3 berhenti kalau tidak ada dialog baru selama `LEARN_QUIET` (3,5 dtk,
+  menutupi jeda kamera) atau layar evolusi muncul. Dialog kalah Ray ikut
+  terklik di tahap ini.
+- Kalau saat menantang Ray masih ada dialog sisa, dibersihkan dulu supaya
+  tidak menekan Yes pada pilihan "Reassign moves".
 - Waktu evolusi muncul belum terukur: macro menunggu sampai `EVO_CHECK_TIMEOUT`
   (8 dtk) setelah dialog akhir. Status bar menampilkan "Evolusi #n muncul X dtk
   setelah mulai cek" untuk kalibrasi.
