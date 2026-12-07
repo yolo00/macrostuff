@@ -34,6 +34,42 @@ def load_template(name):
     return img
 
 
+def grab_ref(ctx, roi):
+    """Screenshot area roi = (x1, y1, x2, y2) koordinat acuan 1366x768, hasilnya
+    array BGR berukuran (y2-y1, x2-x1) -- diskalakan kalau layar bukan 1366x768
+    supaya template dan ambang warna (diukur di 1366x768) tetap berlaku."""
+    cv2, _ = _cv()
+    x1, y1, x2, y2 = roi
+    sx1, sy1 = ctx.scale(x1, y1)
+    sx2, sy2 = ctx.scale(x2, y2)
+    frame = ctx.io.grab(sx1, sy1, sx2 - sx1, sy2 - sy1)
+    if (ctx.screen_w, ctx.screen_h) != (REF_W, REF_H):
+        frame = cv2.resize(frame, (x2 - x1, y2 - y1), interpolation=cv2.INTER_AREA)
+    return frame
+
+
+def white_fraction(ctx, roi, threshold=225):
+    """Porsi piksel 'putih' (semua kanal >= threshold) di dalam roi, 0..1."""
+    _, np = _cv()
+    frame = grab_ref(ctx, roi)
+    return float((frame.min(axis=2) >= threshold).mean())
+
+
+def red_fraction(ctx, roi):
+    """Porsi piksel merah terang (R>150, G<90, B<90) di dalam roi, 0..1."""
+    _, np = _cv()
+    f = grab_ref(ctx, roi).astype(int)
+    b, g, r = f[..., 0], f[..., 1], f[..., 2]
+    return float(((r > 150) & (g < 90) & (b < 90)).mean())
+
+
+def mean_rgb(ctx, roi):
+    """Warna rata-rata (R, G, B) di dalam roi."""
+    frame = grab_ref(ctx, roi)
+    b, g, r = frame.reshape(-1, 3).mean(axis=0)
+    return float(r), float(g), float(b)
+
+
 def find(ctx, template, roi, threshold):
     """Cari template di dalam roi = (x1, y1, x2, y2) koordinat acuan 1366x768.
 
@@ -43,14 +79,7 @@ def find(ctx, template, roi, threshold):
     """
     cv2, _ = _cv()
     x1, y1, x2, y2 = roi
-    sx1, sy1 = ctx.scale(x1, y1)
-    sx2, sy2 = ctx.scale(x2, y2)
-    frame = ctx.io.grab(sx1, sy1, sx2 - sx1, sy2 - sy1)
-
-    # Kalau layar bukan 1366x768, ubah ukuran tangkapan ke skala acuan
-    # supaya template (diambil di 1366x768) tetap cocok.
-    if (ctx.screen_w, ctx.screen_h) != (REF_W, REF_H):
-        frame = cv2.resize(frame, (x2 - x1, y2 - y1), interpolation=cv2.INTER_AREA)
+    frame = grab_ref(ctx, roi)
 
     th, tw = template.shape[:2]
     if frame.shape[0] < th or frame.shape[1] < tw:

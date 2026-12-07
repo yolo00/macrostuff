@@ -4,6 +4,7 @@ Context tidak tahu apa-apa soal Windows; ia hanya memanggil backend `io`
 (WinIO di aplikasi nyata, backend palsu di test).
 """
 
+import random
 import threading
 import time
 
@@ -110,6 +111,57 @@ class Context:
         """Klik di dalam kotak (x1, y1, x2, y2); rel = posisi relatif dalam kotak."""
         x1, y1, x2, y2 = box
         self.click_at(x1 + (x2 - x1) * rel[0], y1 + (y2 - y1) * rel[1])
+
+    def random_point(self, box, margin=8):
+        """Titik acak di dalam kotak, menjauhi tepi sejauh `margin` piksel."""
+        x1, y1, x2, y2 = box
+        return (
+            random.uniform(x1 + margin, x2 - margin),
+            random.uniform(y1 + margin, y2 - margin),
+        )
+
+    def multi_click(self, ref_x, ref_y, n, interval=0.15, stop_if=None):
+        """Klik `n` kali di titik yang sama. Kursor dipindah sekali di awal;
+        setiap klik diikuti jeda `interval` detik. Kalau `stop_if()` bernilai
+        True sebelum sebuah klik, sisa klik dibatalkan. Return jumlah klik."""
+        x, y = self.scale(ref_x, ref_y)
+        self._ensure_roblox_foreground()
+        cx, cy = self.io.cursor_pos()
+        if abs(cx - x) > 1 or abs(cy - y) > 1:
+            self.move_to(x, y)
+            self.wait(self.HOVER_DWELL)
+        done = 0
+        for _ in range(n):
+            self.check()
+            if stop_if is not None and stop_if():
+                break
+            self._ensure_roblox_foreground()
+            self.io.mouse_down()
+            try:
+                time.sleep(self.CLICK_HOLD)
+            finally:
+                self.io.mouse_up()
+            done += 1
+            self.wait(interval)
+        return done
+
+    def multi_click_box(self, box, n, interval=0.15, rel=(0.5, 0.5), stop_if=None):
+        x1, y1, x2, y2 = box
+        return self.multi_click(
+            x1 + (x2 - x1) * rel[0], y1 + (y2 - y1) * rel[1], n, interval, stop_if
+        )
+
+    def wait_until(self, predicate, timeout, poll=0.1):
+        """Panggil predicate() berulang sampai True (return True) atau timeout
+        (return False). Bisa diputus oleh Stop."""
+        end = time.monotonic() + timeout
+        while True:
+            self.check()
+            if predicate():
+                return True
+            if time.monotonic() >= end:
+                return False
+            self.wait(poll)
 
 
 class Runner:
