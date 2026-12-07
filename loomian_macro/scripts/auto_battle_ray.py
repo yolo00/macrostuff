@@ -71,7 +71,7 @@ RESPONSE_TIMEOUT = 3.0      # tunggu reaksi (dialog / profil) setelah klik Ray
 MAX_EXTRA_SKIPS = 6         # klik skip tambahan kalau Yes/No belum muncul
 MENU_TIMEOUT = 15.0         # tunggu menu battle setelah waktu tetap lewat
 MOVES_TIMEOUT = 2.5
-SWITCH_TIMEOUT = 10.0       # tunggu pertanyaan switch muncul
+SWITCH_TIMEOUT = 15.0       # tunggu pertanyaan switch muncul
 
 
 class _Templates:
@@ -185,6 +185,7 @@ def _answer_switch(ctx, t):
 
 # --- langkah 10-11: akhir battle dan evolusi --------------------------------
 def _finish_battle(ctx):
+    ctx.wait(2)
     ctx.multi_click(*SKIP_POINT, END_CLICKS, CLICK_INTERVAL)
     ctx.wait(END_WAIT)
 
