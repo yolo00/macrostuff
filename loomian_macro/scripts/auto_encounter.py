@@ -20,6 +20,9 @@ TEMPLATE = "run_button.png"
 # margin supaya tetap ketemu kalau posisinya bergeser sedikit.
 SEARCH_ROI = (700, 600, 1080, 720)
 
+# Area layar yang harus bebas dari jendela app (dipakai pengaman Always on top).
+KEEP_CLEAR = [SEARCH_ROI]
+
 # Skor kecocokan minimum (0-1). Pengukuran: menu battle = 1.0, overworld
 # = 0.09, intro "A wild ... appeared!" = 0.23.
 THRESHOLD = 0.85

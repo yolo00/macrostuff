@@ -23,6 +23,16 @@ Script Heal Loomian tidak butuh library tambahan; Auto Encounter butuh.
 
 Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 
+## Jendela app
+
+- Kiri: daftar script dan deskripsinya. Kanan: log berstempel waktu (500 baris
+  terakhir, bisa di-scroll). Di atas: Start, Stop, dan opsi **Always on top**.
+- Always on top menaruh jendela app di atas Roblox. Pengaman: kalau jendela
+  menutupi area klik atau deteksi script saat Start, opsi dimatikan otomatis
+  dan log memberi tahu. Area itu didaftar di `KEEP_CLEAR` tiap script. Untuk
+  Auto Battle Ray, area kosong ada di tengah-kiri layar (sekitar x 180-780,
+  y 240-560 pada 1366x768); jendela default (560x250) muat di sana.
+
 ## Script
 
 | Nama | Isi |

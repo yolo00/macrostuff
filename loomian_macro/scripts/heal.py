@@ -16,6 +16,9 @@ TABLE_CLICK_REL = (0.5, 0.28)
 # Kotak merah di heal-2.png (tulisan "Yes").
 YES_HITBOX = (988, 286, 1109, 342)
 
+# Area layar yang harus bebas dari jendela app (dipakai pengaman Always on top).
+KEEP_CLEAR = [TABLE_HITBOX, YES_HITBOX]
+
 # Jeda dari klik meja sampai dialog "rest your Loomians?" siap diklik.
 DIALOG_DELAY = 1.5
 

@@ -24,9 +24,8 @@ from runner import MacroError
 
 NAME = "Auto Battle Ray v1"
 DESCRIPTION = (
-    "Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, "
-    "Yes, 3x (Fight, move kanan atas, skip learn, No switch), skip akhir, "
-    "cek evolusi."
+    "Dekati Ray (menutupi sisi kanan layar). Loop: tantang Ray, 3x Fight, "
+    "skip dialog, cek evolusi."
 )
 
 # --- kotak klik (x1, y1, x2, y2), koordinat acuan 1366x768 ------------------
@@ -44,6 +43,16 @@ MENU_ROI = (480, 570, 740, 660)        # teks "Items" -> menu utama battle tampi
 MOVES_ROI = (740, 600, 1030, 710)      # teks "Cancel" -> menu pilih move tampil
 CHOICE_ROI = (940, 320, 1160, 460)     # label "No" -> pilihan Yes/No tampil
 SWITCH_ROI = (950, 360, 1180, 480)     # "Yes" biru -> pertanyaan switch tampil
+
+# Area layar yang harus bebas dari jendela app (dipakai pengaman Always on top):
+# semua titik klik dan area deteksi. Area kosong terbesar: tengah-kiri layar
+# (sekitar x 180-780, y 240-560 pada 1366x768).
+KEEP_CLEAR = [
+    TRAINER_BOX, YES_BOX, FIGHT_BOX, MOVE_BOX, LEARN_BOX, SWITCH_NO_BOX, EVO_BOX,
+    MENU_ROI, MOVES_ROI, CHOICE_ROI, SWITCH_ROI,
+    detect.DIALOG_ROI, detect.PROFILE_X_ROI,
+    detect.EVO_LEFT_ROI, detect.EVO_RIGHT_ROI, detect.EVO_ELLIPSE_ROI,
+]
 
 # --- jumlah klik -------------------------------------------------------------
 CLICK_INTERVAL = 0.15       # jeda setelah tiap klik pada klik berulang
