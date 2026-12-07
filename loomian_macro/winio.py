@@ -14,6 +14,8 @@ IS_WINDOWS = sys.platform == "win32"
 
 # --- konstanta -------------------------------------------------------------
 INPUT_MOUSE = 0
+INPUT_KEYBOARD = 1
+KEYEVENTF_SCANCODE = 0x0008
 MOUSEEVENTF_MOVE = 0x0001
 MOUSEEVENTF_LEFTDOWN = 0x0002
 MOUSEEVENTF_LEFTUP = 0x0004
@@ -102,6 +104,7 @@ class WinIO:
         self.user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
         self.user32.IsIconic.argtypes = [wintypes.HWND]
         self.user32.IsWindowVisible.argtypes = [wintypes.HWND]
+        self._local = threading.local()
 
     # -- layar ---------------------------------------------------------------
     def screen_size(self):
@@ -111,6 +114,34 @@ class WinIO:
         pt = wintypes.POINT()
         self.user32.GetCursorPos(ctypes.byref(pt))
         return pt.x, pt.y
+
+    def grab(self, left, top, width, height):
+        """Screenshot area layar sebagai array BGR (numpy). Butuh mss + numpy.
+
+        Instance mss terikat ke thread, jadi dibuat per-thread (thread runner).
+        """
+        import mss
+        import numpy as np
+
+        sct = getattr(self._local, "sct", None)
+        if sct is None:
+            sct = self._local.sct = mss.mss()
+        shot = sct.grab({"left": left, "top": top, "width": width, "height": height})
+        return np.array(shot)[:, :, :3]  # BGRA -> BGR
+
+    # -- keyboard ------------------------------------------------------------
+    def _send_key(self, vk, up):
+        scan = self.user32.MapVirtualKeyW(vk, 0)  # MAPVK_VK_TO_VSC
+        flags = KEYEVENTF_SCANCODE | (KEYEVENTF_KEYUP if up else 0)
+        inp = INPUT(type=INPUT_KEYBOARD)
+        inp.ki = KEYBDINPUT(0, scan, flags, 0, None)
+        self.user32.SendInput(1, ctypes.byref(inp), ctypes.sizeof(INPUT))
+
+    def key_down(self, vk):
+        self._send_key(vk, False)
+
+    def key_up(self, vk):
+        self._send_key(vk, True)
 
     # -- jendela -------------------------------------------------------------
     def find_roblox(self):

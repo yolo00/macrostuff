@@ -10,6 +10,10 @@ import time
 # Resolusi acuan tempat koordinat di scripts/ diukur.
 REF_W, REF_H = 1366, 768
 
+# Kode tombol virtual untuk press_combo.
+VK_SHIFT = 0x10
+VK_Q = 0x51
+
 
 class Stopped(Exception):
     """Dilempar ketika user menekan Stop."""
@@ -83,6 +87,24 @@ class Context:
             time.sleep(self.CLICK_HOLD)
         finally:
             self.io.mouse_up()
+
+    # -- keyboard ------------------------------------------------------------
+    def press_combo(self, modifiers, key, hold=0.08):
+        """Tekan kombinasi, mis. press_combo([VK_SHIFT], VK_Q). Semua tombol
+        pasti dilepas lagi walau di-stop di tengah."""
+        self._ensure_roblox_foreground()
+        pressed = []
+        try:
+            for vk in modifiers:
+                self.io.key_down(vk)
+                pressed.append(vk)
+            time.sleep(0.05)
+            self.io.key_down(key)
+            pressed.append(key)
+            time.sleep(hold)
+        finally:
+            for vk in reversed(pressed):
+                self.io.key_up(vk)
 
     def click_box(self, box, rel=(0.5, 0.5)):
         """Klik di dalam kotak (x1, y1, x2, y2); rel = posisi relatif dalam kotak."""
