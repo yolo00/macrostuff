@@ -10,8 +10,10 @@ Satu putaran:
      bersihkan dialog learn/level-up (kotak putih, lalu Yes/No "Reassign",
      diklik selama masih ada, berapa pun jumlahnya) -> (kalau bukan Loomian
      terakhir) jawab "No" pada pertanyaan switch.
-  4. Setelah Loomian terakhir: bersihkan dialog learn dan dialog kalah Ray
-     (jeda kamera ikut ditunggu), lalu cek dan tangani evolusi.
+  4. Setelah Loomian terakhir: klik semua dialog yang muncul (learn, kalah Ray,
+     evolusi, Yes/No "Reassign" dijawab No) sampai menu atas overworld
+     (tombol biru paling kiri) tampil stabil. Fade hitam dan animasi evolusi
+     (tanpa dialog) ditunggu tanpa klik, berapa kali pun evolusi terjadi.
   5. Tunggu sebentar, ulang dari awal.
 
 Semua koordinat (acuan 1366x768) dan waktu diukur dari screenshot dan catatan
@@ -24,7 +26,7 @@ import detect
 import vision
 from runner import MacroError
 
-NAME = "Auto Battle Ray v1.0.1"
+NAME = "Auto Battle Ray v1.0.2"
 DESCRIPTION = (
     "Dekati Ray (menutupi sisi kanan layar). Loop: tantang Ray, 3x Fight, "
     "skip dialog, cek evolusi."
@@ -38,7 +40,6 @@ MOVE_BOX = (1067, 498, 1267, 532)      # move kanan atas (top-right-atk1.png)
 LEARN_BOX = (983, 367, 1131, 428)      # area klik dialog learn (learn-interupt2.png)
 LEARN_CLICK_REL = (0.5, 0.3)           # klik di bagian atas LEARN_BOX (tombol "No")
 SWITCH_NO_BOX = (1001, 477, 1124, 532)  # "No" pada switch (switch-1.png)
-EVO_BOX = (990, 369, 1130, 434)        # area klik setelah evolusi (evo2.png)
 SKIP_POINT = (680, 170)                # tengah kotak dialog: "klik di mana pun"
 
 # --- area pencarian template (lebih besar dari template) --------------------
@@ -51,16 +52,15 @@ SWITCH_ROI = (950, 360, 1180, 480)     # "Yes" biru -> pertanyaan switch tampil
 # semua titik klik dan area deteksi. Area kosong terbesar: tengah-kiri layar
 # (sekitar x 180-780, y 240-560 pada 1366x768).
 KEEP_CLEAR = [
-    TRAINER_BOX, YES_BOX, FIGHT_BOX, MOVE_BOX, LEARN_BOX, SWITCH_NO_BOX, EVO_BOX,
+    TRAINER_BOX, YES_BOX, FIGHT_BOX, MOVE_BOX, LEARN_BOX, SWITCH_NO_BOX,
     MENU_ROI, MOVES_ROI, CHOICE_ROI, SWITCH_ROI,
     detect.DIALOG_ROI, detect.PROFILE_X_ROI,
-    detect.EVO_LEFT_ROI, detect.EVO_RIGHT_ROI, detect.EVO_ELLIPSE_ROI,
+    detect.EVO_ROI, detect.MENU_BUTTON_ROI,
 ]
 
 # --- jumlah klik -------------------------------------------------------------
 CLICK_INTERVAL = 0.15       # jeda setelah tiap klik pada klik berulang
 DIALOG_SKIP_CLICKS = 6      # skip dialog Ray sebelum Yes
-EVO_CLICKS = 3              # klik di EVO_BOX setelah evolusi
 ROUNDS = 3                  # jumlah Loomian Ray; pertanyaan switch muncul
                             # setelah semua kecuali yang terakhir
 
@@ -68,14 +68,12 @@ ROUNDS = 3                  # jumlah Loomian Ray; pertanyaan switch muncul
 MENU_DELAY = 8.7            # setelah Yes sampai menu Fight muncul
 ATTACK_WAIT = 10.0          # animasi serangan sampai faint
 AFTER_SWITCH_DELAY = 4.4    # setelah "No" sampai menu Fight muncul lagi
-END_WAIT = 0.5              # setelah dialog akhir bersih, sebelum cek evolusi
-LEARN_QUIET = 3.5           # dialog terakhir (ronde 3): dianggap habis kalau tidak
-                            # ada dialog baru selama ini (jeda kamera ~2 dtk)
+LEARN_QUIET = 3.5           # pembersihan dialog sisa: selesai kalau tidak ada
+                            # dialog baru selama ini
+MENU_STABLE = 1.0           # menu atas harus tampil terus selama ini = selesai
+EVO_NEW_GAP = 5.0           # evolusi baru dihitung kalau latar evolusi hilang
+                            # lebih lama dari ini (kilatan animasi tidak dihitung)
 LEARN_POLL = 0.1            # interval cek layar saat membersihkan dialog
-EVO_CHECK_TIMEOUT = 8.0     # lama menunggu evolusi muncul sebelum dianggap tidak ada
-EVO_ANIM_WAIT = 20.0        # animasi evolusi
-EVO_GAP = 1.5               # jeda klik pertama di EVO_BOX dan 3 klik berikutnya
-EVO_AFTER_WAIT = 4.0        # setelah evolusi, sebelum cek evolusi berikutnya
 LOOP_END_WAIT = 0.1         # sebelum mengulang dari awal
 
 # --- batas aman: lewat ini macro berhenti dengan pesan, bukan klik buta -----
@@ -86,6 +84,7 @@ MENU_TIMEOUT = 15.0         # tunggu menu battle setelah waktu tetap lewat
 MOVES_TIMEOUT = 2.5
 SWITCH_TIMEOUT = 15.0       # tunggu pertanyaan switch muncul
 LEARN_TIMEOUT = 60.0        # batas total membersihkan dialog learn
+FINISH_TIMEOUT = 360.0      # batas total akhir battle (dialog + semua evolusi)
 
 
 class _Templates:
@@ -111,10 +110,7 @@ def run(ctx):
             if rnd < ROUNDS:
                 _clear_dialogs(ctx, t, expect_switch=True)
                 _answer_switch(ctx, t)
-            else:
-                _clear_dialogs(ctx, t, expect_switch=False)
-        ctx.wait(END_WAIT)
-        evos = _handle_evolutions(ctx)
+        evos = _finish_battle(ctx, t)
         ctx.log(f"Battle #{battle}: selesai ({evos} evolusi)")
         ctx.wait(LOOP_END_WAIT)
 
@@ -122,10 +118,12 @@ def run(ctx):
 # --- langkah 1-3: tantang Ray ------------------------------------------------
 def _challenge(ctx, t):
     if detect.dialog_visible(ctx):
-        # Sisa dialog (mis. dialog kalah Ray / learn) jangan sampai tertekan
-        # sebagai "Yes" pada pilihan.
+        # Sisa dialog jangan sampai tertekan sebagai "Yes" pada pilihan.
         ctx.log("Dialog sisa terdeteksi, dibersihkan dulu")
-        _clear_dialogs(ctx, t, expect_switch=False)
+        if detect.menu_visible(ctx):
+            _clear_dialogs(ctx, t, expect_switch=False)
+        else:
+            _finish_battle(ctx, t)   # sisa akhir battle / evolusi
     for attempt in range(1, TRAINER_CLICK_ATTEMPTS + 1):
         ctx.log(f"Klik Ray (percobaan {attempt})")
         x, y = ctx.random_point(TRAINER_BOX)
@@ -192,8 +190,7 @@ def _clear_dialogs(ctx, t, expect_switch):
     dialog, pilihan Yes/No "Reassign" dijawab No. Berhenti kalau:
       - expect_switch: pertanyaan switch muncul (dicek SEBELUM tiap klik, supaya
         tidak menekan "Yes");
-      - sebaliknya: layar evolusi muncul, atau tidak ada dialog baru selama
-        LEARN_QUIET detik (setelah dialog kalah Ray).
+      - sebaliknya: tidak ada dialog baru selama LEARN_QUIET detik.
     """
     started = last_dialog = time.monotonic()
     clicks = 0
@@ -208,8 +205,6 @@ def _clear_dialogs(ctx, t, expect_switch):
         if expect_switch:
             if _switch_visible(ctx, t):
                 break
-        elif detect.evolution_visible(ctx):
-            break
         if detect.dialog_visible(ctx) or detect.template_visible(
             ctx, t.choice, CHOICE_ROI
         ):
@@ -232,21 +227,48 @@ def _answer_switch(ctx, t):
     _wait_menu(ctx, t)
 
 
-# --- langkah 10-11: evolusi -------------------------------------------------
-def _handle_evolutions(ctx):
-    count = 0
+# --- langkah 10-11: akhir battle dan evolusi --------------------------------
+def _finish_battle(ctx, t):
+    """Klik dialog yang muncul sampai menu atas overworld tampil stabil.
+
+    Menu atas hanya tampil setelah battle dan semua dialog akhir (learn, kalah
+    Ray, evolusi) selesai, jadi itu penanda selesai. Antar dialog ada fade
+    hitam dan animasi evolusi tanpa dialog: di situ macro hanya menunggu.
+    Mengembalikan jumlah evolusi yang terdeteksi.
+    """
+    started = time.monotonic()
+    menu_since = None
+    evos = 0
+    last_evo = None
+    clicks = 0
     while True:
-        started = time.monotonic()
-        if not ctx.wait_until(
-            lambda: detect.evolution_visible(ctx), EVO_CHECK_TIMEOUT, poll=0.25
+        ctx.check()
+        now = time.monotonic()
+        if now - started > FINISH_TIMEOUT:
+            raise MacroError(
+                f"Menu atas tidak muncul {FINISH_TIMEOUT:.0f} dtk setelah battle "
+                f"({clicks} klik). Cek layar."
+            )
+        if detect.evolution_visible(ctx):
+            if last_evo is None or now - last_evo > EVO_NEW_GAP:
+                evos += 1
+                ctx.log(f"Evolusi #{evos} terdeteksi ({now - started:.0f} dtk)")
+            last_evo = now
+        if detect.menu_visible(ctx):
+            if menu_since is None:
+                menu_since = now
+            if now - menu_since >= MENU_STABLE:
+                break
+        else:
+            menu_since = None
+        # Kilatan putih layar penuh (animasi) bukan dialog: jangan diklik.
+        if not detect.flash_visible(ctx) and (
+            detect.dialog_visible(ctx)
+            or detect.template_visible(ctx, t.choice, CHOICE_ROI)
         ):
-            return count
-        count += 1
-        ctx.log(
-            f"Evolusi #{count} muncul {time.monotonic() - started:.1f} dtk "
-            "setelah mulai cek"
-        )
-        ctx.multi_click(*SKIP_POINT, 1, EVO_ANIM_WAIT)      # skip dialog, tunggu animasi
-        ctx.multi_click_box(EVO_BOX, 1, EVO_GAP)            # dialog selamat
-        ctx.multi_click_box(EVO_BOX, EVO_CLICKS, CLICK_INTERVAL)
-        ctx.wait(EVO_AFTER_WAIT)
+            ctx.multi_click_box(LEARN_BOX, 1, CLICK_INTERVAL, rel=LEARN_CLICK_REL)
+            clicks += 1
+            continue
+        ctx.wait(LEARN_POLL)
+    ctx.log(f"Akhir battle: {clicks} klik, menu tampil")
+    return evos

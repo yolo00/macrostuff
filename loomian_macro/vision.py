@@ -63,6 +63,25 @@ def red_fraction(ctx, roi):
     return float(((r > 150) & (g < 90) & (b < 90)).mean())
 
 
+def blue_purple_fraction(ctx, roi):
+    """Porsi piksel biru/ungu jenuh (B>=180, G<=110) di dalam roi, 0..1."""
+    _, np = _cv()
+    f = grab_ref(ctx, roi).astype(int)
+    b, g = f[..., 0], f[..., 1]
+    return float(((b >= 180) & (g <= 110)).mean())
+
+
+def color_fraction(ctx, roi, colors, tol):
+    """Porsi piksel yang dekat salah satu warna RGB di `colors` (selisih
+    maksimum per kanal <= tol) di dalam roi, 0..1."""
+    _, np = _cv()
+    rgb = grab_ref(ctx, roi).astype(int)[..., ::-1]
+    near = np.zeros(rgb.shape[:2], dtype=bool)
+    for c in colors:
+        near |= np.abs(rgb - np.array(c)).max(axis=2) <= tol
+    return float(near.mean())
+
+
 def mean_rgb(ctx, roi):
     """Warna rata-rata (R, G, B) di dalam roi."""
     frame = grab_ref(ctx, roi)

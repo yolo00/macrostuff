@@ -15,12 +15,20 @@ PROFILE_X_ROI = (1017, 159, 1066, 209)
 PROFILE_X_CENTER = (1041, 184)
 PROFILE_X_MIN_RED = 0.35
 
-# Layar evolusi: latar ungu/biru jenuh di kiri-kanan dan elips cyan di bawah.
-# Diukur: evolusi G<=57 & B>=199 (kiri/kanan), elips G>=168 & B>=238;
-# layar lain jauh dari itu.
-EVO_LEFT_ROI = (20, 300, 160, 640)
-EVO_RIGHT_ROI = (1200, 300, 1340, 640)
-EVO_ELLIPSE_ROI = (420, 570, 900, 640)
+# Layar evolusi: latar ungu/biru jenuh di kotak kanan layar (area yang tidak
+# pernah tertutup leaderboard saat battle). Diukur: evolusi (dialog "is
+# evolving", animasi, setelah evolusi dengan partikel) = 0.91-1.00, layar
+# lain <= 0.30.
+EVO_ROI = (1236, 117, 1351, 354)
+EVO_MIN_FRACTION = 0.70
+
+# Menu atas overworld; tombol paling kiri (biru, ikon play) muncul duluan.
+# Diukur: ada = 0.87, tidak ada (battle, learn, evolusi) <= 0.003.
+# Tombol memakai warna datar (92,185,231) dan ikon (76,153,192).
+MENU_BUTTON_ROI = (391, 31, 451, 66)
+MENU_BUTTON_COLORS = ((92, 185, 231), (76, 153, 192))
+MENU_BUTTON_TOL = 14
+MENU_BUTTON_MIN = 0.60
 
 TEMPLATE_THRESHOLD = 0.85
 
@@ -40,16 +48,21 @@ def profile_open(ctx):
     return vision.red_fraction(ctx, PROFILE_X_ROI) >= PROFILE_X_MIN_RED
 
 
-def _is_evo_bg(rgb):
-    r, g, b = rgb
-    return b >= 180 and g <= 90 and r <= 190
-
-
 def evolution_visible(ctx):
-    """Layar animasi evolusi sedang tampil."""
-    if not _is_evo_bg(vision.mean_rgb(ctx, EVO_LEFT_ROI)):
-        return False
-    if not _is_evo_bg(vision.mean_rgb(ctx, EVO_RIGHT_ROI)):
-        return False
-    r, g, b = vision.mean_rgb(ctx, EVO_ELLIPSE_ROI)
-    return g >= 140 and b >= 200 and r <= 90
+    """Layar evolusi (latar ungu/biru) sedang tampil."""
+    return vision.blue_purple_fraction(ctx, EVO_ROI) >= EVO_MIN_FRACTION
+
+
+def flash_visible(ctx):
+    """Layar hampir putih penuh (kilatan animasi), bukan kotak dialog."""
+    return vision.white_fraction(ctx, EVO_ROI) >= 0.5
+
+
+def menu_visible(ctx):
+    """Menu atas overworld tampil (battle dan semua dialog akhir sudah selesai)."""
+    return (
+        vision.color_fraction(
+            ctx, MENU_BUTTON_ROI, MENU_BUTTON_COLORS, MENU_BUTTON_TOL
+        )
+        >= MENU_BUTTON_MIN
+    )
