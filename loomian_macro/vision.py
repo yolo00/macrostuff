@@ -63,12 +63,11 @@ def red_fraction(ctx, roi):
     return float(((r > 150) & (g < 90) & (b < 90)).mean())
 
 
-def blue_purple_fraction(ctx, roi):
-    """Porsi piksel biru/ungu jenuh (B>=180, G<=110) di dalam roi, 0..1."""
+def dark_fraction(ctx, roi, max_channel):
+    """Porsi piksel gelap (semua kanal <= max_channel) di dalam roi, 0..1."""
     _, np = _cv()
-    f = grab_ref(ctx, roi).astype(int)
-    b, g = f[..., 0], f[..., 1]
-    return float(((b >= 180) & (g <= 110)).mean())
+    frame = grab_ref(ctx, roi)
+    return float((frame.max(axis=2) <= max_channel).mean())
 
 
 def color_fraction(ctx, roi, colors, tol):

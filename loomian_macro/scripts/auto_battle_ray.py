@@ -55,7 +55,7 @@ KEEP_CLEAR = [
     TRAINER_BOX, YES_BOX, FIGHT_BOX, MOVE_BOX, LEARN_BOX, SWITCH_NO_BOX,
     MENU_ROI, MOVES_ROI, CHOICE_ROI, SWITCH_ROI,
     detect.DIALOG_ROI, detect.PROFILE_X_ROI,
-    detect.EVO_ROI, detect.MENU_BUTTON_ROI,
+    detect.FLASH_ROI, detect.BLACK_ROI, detect.MENU_BUTTON_ROI,
 ]
 
 # --- jumlah klik -------------------------------------------------------------
@@ -71,8 +71,8 @@ AFTER_SWITCH_DELAY = 4.4    # setelah "No" sampai menu Fight muncul lagi
 LEARN_QUIET = 3.5           # pembersihan dialog sisa: selesai kalau tidak ada
                             # dialog baru selama ini
 MENU_STABLE = 1.0           # menu atas harus tampil terus selama ini = selesai
-EVO_NEW_GAP = 5.0           # evolusi baru dihitung kalau latar evolusi hilang
-                            # lebih lama dari ini (kilatan animasi tidak dihitung)
+BLACK_NEW_GAP = 0.6         # layar hitam baru dihitung kalau sebelumnya tidak
+                            # hitam selama ini (anti hitung dobel di puncak fade)
 LEARN_POLL = 0.1            # interval cek layar saat membersihkan dialog
 LOOP_END_WAIT = 0.1         # sebelum mengulang dari awal
 
@@ -234,12 +234,16 @@ def _finish_battle(ctx, t):
     Menu atas hanya tampil setelah battle dan semua dialog akhir (learn, kalah
     Ray, evolusi) selesai, jadi itu penanda selesai. Antar dialog ada fade
     hitam dan animasi evolusi tanpa dialog: di situ macro hanya menunggu.
-    Mengembalikan jumlah evolusi yang terdeteksi.
+
+    Jumlah evolusi dihitung dari momen layar hitam penuh: battle -> evolusi 1,
+    antar evolusi, dan evolusi terakhir -> overworld, jadi evolusi = hitam - 1
+    (tanpa evolusi hanya ada 1 hitam: battle -> overworld). Mengembalikan jumlah
+    evolusi.
     """
     started = time.monotonic()
     menu_since = None
-    evos = 0
-    last_evo = None
+    last_black = None
+    blacks = 0
     clicks = 0
     while True:
         ctx.check()
@@ -249,11 +253,11 @@ def _finish_battle(ctx, t):
                 f"Menu atas tidak muncul {FINISH_TIMEOUT:.0f} dtk setelah battle "
                 f"({clicks} klik). Cek layar."
             )
-        if detect.evolution_visible(ctx):
-            if last_evo is None or now - last_evo > EVO_NEW_GAP:
-                evos += 1
-                ctx.log(f"Evolusi #{evos} terdeteksi ({now - started:.0f} dtk)")
-            last_evo = now
+        if detect.black_visible(ctx):
+            if last_black is None or now - last_black > BLACK_NEW_GAP:
+                blacks += 1
+                ctx.log(f"Layar hitam #{blacks} ({now - started:.0f} dtk)")
+            last_black = now
         if detect.menu_visible(ctx):
             if menu_since is None:
                 menu_since = now
@@ -270,5 +274,5 @@ def _finish_battle(ctx, t):
             clicks += 1
             continue
         ctx.wait(LEARN_POLL)
-    ctx.log(f"Akhir battle: {clicks} klik, menu tampil")
-    return evos
+    ctx.log(f"Akhir battle: {clicks} klik, {blacks} layar hitam, menu tampil")
+    return max(0, blacks - 1)

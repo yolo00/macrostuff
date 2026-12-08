@@ -15,12 +15,18 @@ PROFILE_X_ROI = (1017, 159, 1066, 209)
 PROFILE_X_CENTER = (1041, 184)
 PROFILE_X_MIN_RED = 0.35
 
-# Layar evolusi: latar ungu/biru jenuh di kotak kanan layar (area yang tidak
-# pernah tertutup leaderboard saat battle). Diukur: evolusi (dialog "is
-# evolving", animasi, setelah evolusi dengan partikel) = 0.91-1.00, layar
-# lain <= 0.30.
-EVO_ROI = (1236, 117, 1351, 354)
-EVO_MIN_FRACTION = 0.70
+# Kotak kanan atas: tidak pernah tertutup leaderboard saat battle. Dipakai untuk
+# mengenali kilatan putih layar penuh (animasi evolusi), bukan kotak dialog.
+FLASH_ROI = (1236, 117, 1351, 354)
+FLASH_MIN_WHITE = 0.50
+
+# Layar hitam penuh di tengah fade (battle -> evolusi, antar evolusi, evolusi ->
+# overworld). Kotak kanan bawah dipilih supaya tidak tertutup jendela app di
+# tengah-kiri layar. Diukur: hitam penuh = 1.00 (kanal maks <= 2), layar lain
+# <= 0.35 pada ambang kanal maks <= 24 (adegan malam tergelap).
+BLACK_ROI = (800, 400, 1150, 700)
+BLACK_MAX_CHANNEL = 16
+BLACK_MIN_FRACTION = 0.97
 
 # Menu atas overworld; tombol paling kiri (biru, ikon play) muncul duluan.
 # Diukur: ada = 0.87, tidak ada (battle, learn, evolusi) <= 0.003.
@@ -48,14 +54,16 @@ def profile_open(ctx):
     return vision.red_fraction(ctx, PROFILE_X_ROI) >= PROFILE_X_MIN_RED
 
 
-def evolution_visible(ctx):
-    """Layar evolusi (latar ungu/biru) sedang tampil."""
-    return vision.blue_purple_fraction(ctx, EVO_ROI) >= EVO_MIN_FRACTION
-
-
 def flash_visible(ctx):
     """Layar hampir putih penuh (kilatan animasi), bukan kotak dialog."""
-    return vision.white_fraction(ctx, EVO_ROI) >= 0.5
+    return vision.white_fraction(ctx, FLASH_ROI) >= FLASH_MIN_WHITE
+
+
+def black_visible(ctx):
+    """Layar hitam penuh (puncak fade antar adegan)."""
+    return (
+        vision.dark_fraction(ctx, BLACK_ROI, BLACK_MAX_CHANNEL) >= BLACK_MIN_FRACTION
+    )
 
 
 def menu_visible(ctx):
