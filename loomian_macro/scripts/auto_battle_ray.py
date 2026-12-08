@@ -1,4 +1,4 @@
-"""Auto Battle Ray v1.0.1: ulangi battle trainer Ray (3 Loomian) tanpa henti.
+"""Auto Battle Ray v1.0.4: ulangi battle trainer Ray (3 Loomian) tanpa henti.
 
 Prasyarat: pemain berdiri dekat Ray, Ray menutupi bagian kanan layar.
 
@@ -26,7 +26,7 @@ import detect
 import vision
 from runner import MacroError
 
-NAME = "Auto Battle Ray v1.0.2"
+NAME = "Auto Battle Ray v1.0.4"
 DESCRIPTION = (
     "Dekati Ray (menutupi sisi kanan layar). Loop: tantang Ray, 3x Fight, "
     "skip dialog, cek evolusi."
@@ -256,7 +256,10 @@ def _finish_battle(ctx, t):
         if detect.black_visible(ctx):
             if last_black is None or now - last_black > BLACK_NEW_GAP:
                 blacks += 1
-                ctx.log(f"Layar hitam #{blacks} ({now - started:.0f} dtk)")
+                if blacks == 1:
+                    ctx.log(f"Battle selesai ({now - started:.0f} dtk)")
+                else:
+                    ctx.log(f"Evolusi #{blacks - 1} selesai ({now - started:.0f} dtk)")
             last_black = now
         if detect.menu_visible(ctx):
             if menu_since is None:
@@ -274,5 +277,5 @@ def _finish_battle(ctx, t):
             clicks += 1
             continue
         ctx.wait(LEARN_POLL)
-    ctx.log(f"Akhir battle: {clicks} klik, {blacks} layar hitam, menu tampil")
+    ctx.log(f"Akhir battle: {clicks} klik, menu tampil")
     return max(0, blacks - 1)

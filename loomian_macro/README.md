@@ -79,8 +79,8 @@ profil, layar evolusi) dan template di `assets/`.
   putih layar penuh tidak diklik. Berapa pun jumlah evolusi tertangani.
   Jumlah evolusi di log dihitung dari momen layar hitam penuh (`detect.BLACK_ROI`):
   battle -> evolusi 1, antar evolusi, evolusi terakhir -> overworld, jadi
-  evolusi = hitam - 1 (tanpa evolusi hanya 1 hitam). Log menampilkan "Layar
-  hitam #n" untuk memeriksa asumsi ini. Batas `FINISH_TIMEOUT` (360 dtk).
+  evolusi = hitam - 1 (tanpa evolusi hanya 1 hitam). Log menampilkan "Battle
+  selesai" lalu "Evolusi #n selesai" pada tiap layar hitam. Batas `FINISH_TIMEOUT` (360 dtk).
 - Kalau saat menantang Ray masih ada dialog sisa, dibersihkan dulu supaya
   tidak menekan Yes pada pilihan "Reassign moves".
 - Kalau sesuatu tidak muncul sesuai harapan (menu battle, pilihan Yes/No,
