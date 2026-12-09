@@ -40,7 +40,7 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 | Nama | Isi |
 |------|-----|
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
-| Auto Encounter v2.1.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Berhenti + bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Berhenti juga kalau 180 dtk tanpa encounter. |
+| Auto Encounter v2.2.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt/musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. |
 | Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move pilihan, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. |
 
 ## Auto Encounter v2
@@ -52,7 +52,8 @@ tunggu tetap:
 2. **Battle**: sejak layar hitam, macro mendengarkan gleam dan musik encounter
    sambil menunggu tombol Run (template `assets/run_button.png`). Gleam dan
    musik terdengar sebelum Run tampil. Kalau gleam, roam, atau corrupt
-   terdengar (boleh bersamaan): berhenti, bip 3x, catat, Run tidak diklik.
+   terdengar (boleh bersamaan): bip 3x, catat, Run tidak diklik. Gleam/roam saja
+   lanjut ke capture; corrupt / musik tak dikenal berhenti.
    Dicek lagi tepat sebelum klik (`GLEAM_GRACE`).
 3. **Keluar**: setelah klik Run, tunggu layar hitam muncul lalu hilang, ulang.
 
@@ -62,6 +63,17 @@ macro lanjut setelah `EXIT_BLACK_TIMEOUT` (6 dtk). Macro berhenti dengan pesan
 kalau: Run tidak tampil 60 dtk setelah encounter dimulai, penangkap audio mati
 (lebih aman berhenti daripada kabur dari encounter langka), atau 180 dtk tanpa
 encounter.
+
+**Capture (v2.2.0, belum diuji di game asli).** Syarat: Loomian pertama punya
+Spare di move ke-3 (kiri bawah) dan disc pertama di menu Items adalah disc yang
+dipakai. Alur: Fight, move 3, tunggu menu battle, cek bar HP foe (`HP_STRIP`,
+isi bar <5% = rendah); ulang sampai rendah (maks `MAX_SPARES`). Lalu Items,
+tunggu menu kuning selesai fade, klik disc pertama, klik Use; ulang sampai
+prompt nickname (`assets/nickname_no.png`) muncul (maks `MAX_THROWS`), klik No,
+tunggu layar hitam. Macro lalu berhenti (`CONTINUE_AFTER_CAPTURE = False`).
+Berhenti dengan pesan kalau menu tidak kembali dalam 45 dtk (dialog yang butuh
+klik, Loomian kalah). Semua koordinat/ambang ada di konstanta atas
+`scripts/auto_encounter.py`; `AUTO_CAPTURE = False` mengembalikan perilaku v2.1.0.
 
 **Catatan temuan.** Saat berhenti, log di jendela app dan file `hunt_log.txt`
 (folder loomian_macro, tidak masuk git) berisi jenis temuan (GLEAM, ROAM,

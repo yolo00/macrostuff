@@ -1,5 +1,7 @@
-"""Auto Encounter v2.1.0: Shift+Q (auto walk bawaan game), Run di tiap encounter,
-berhenti kalau terdengar gleam, musik roam, atau musik corrupt.
+"""Auto Encounter v2.2.0: Shift+Q (auto walk bawaan game), Run di tiap encounter.
+Kalau gleam dan/atau roam terdeteksi: otomatis Spare (move 3, kiri bawah) sampai
+HP foe <5%, lalu lempar disc pertama sampai tertangkap. Corrupt / musik tidak
+dikenali tetap berhenti tanpa menyentuh apa pun.
 
 Prasyarat: pemain sudah berdiri di area rumput sebelum Start. Audio game harus
 keluar lewat speaker/headphone default Windows (macro mendengarkan audio itu)
@@ -10,10 +12,15 @@ Siklus (ditentukan dari layar hitam, bukan waktu tunggu tetap):
   2. BATTLE: sejak layar hitam, dengarkan (a) suara gleam dan (b) musik
      encounter (wild / roam / corrupt) sambil menunggu tombol Run. Keduanya
      berbunyi SEBELUM Run tampil, jadi dicek lagi tepat sebelum klik. Kalau
-     gleam, roam, atau corrupt terdengar (boleh bersamaan): berhenti, bunyi
-     bip, catat di log, JANGAN klik Run. Kalau tidak: klik Run.
+     gleam, roam, atau corrupt terdengar (boleh bersamaan): bunyi bip, catat
+     di log, JANGAN klik Run. Kalau hanya gleam/roam: lanjut ke CAPTURE (di
+     bawah). Kalau ada corrupt / tidak dikenali: berhenti. Kalau tidak: klik Run.
   3. KELUAR: setelah klik Run tunggu layar hitam muncul lalu hilang = kembali
      ke overworld, ulang dari 1.
+  4. CAPTURE (gleam/roam): Fight -> move 3 (Spare) diulang sampai bar HP foe
+     <5%; lalu Items -> disc pertama -> Use diulang sampai muncul prompt
+     nickname, klik No, tunggu layar hitam. Selama battle tidak ada layar hitam.
+     Macro berhenti setelah tangkapan (CONTINUE_AFTER_CAPTURE = False).
 """
 
 import os
@@ -24,10 +31,11 @@ import detect
 import vision
 from runner import VK_Q, VK_SHIFT, MacroError
 
-NAME = "Auto Encounter v2.1.0"
+NAME = "Auto Encounter v2.2.0"
 DESCRIPTION = (
-    "Shift+Q, klik Run tiap encounter, berhenti kalau terdengar gleam, musik "
-    "roam, atau musik corrupt (dicatat di log). Butuh audio game lewat output default."
+    "Shift+Q, klik Run tiap encounter. Gleam/roam: auto Spare (move 3) lalu "
+    "tangkap dengan disc pertama. Corrupt/tak dikenal: berhenti. Butuh audio game "
+    "lewat output default."
 )
 
 TEMPLATE = "run_button.png"
@@ -65,6 +73,41 @@ STOP_LABELS = ("roam", "corrupt")   # nama lagu referensi yang menghentikan macr
 MUSIC_WAIT = 3.0             # setelah Run tampil, tunggu sampai segini agar audio cukup
 REPORT_SETTLE = 6.0          # setelah pemicu pertama, tetap dengarkan sampai Run tampil
                              # (maks segini) supaya gleam yang menumpuk ikut tercatat
+
+# ---- Capture (gleam / roam) -------------------------------------------------
+# Belum diuji di game asli. Koordinat acuan 1366x768, dari screenshot.
+AUTO_CAPTURE = True              # False = gleam/roam hanya berhenti seperti v2.1.0
+CAPTURE_FINDINGS = ("GLEAM", "ROAM")   # hanya temuan ini yang boleh ditangkap otomatis
+CONTINUE_AFTER_CAPTURE = False   # True = lanjut Shift+Q setelah tangkapan
+
+FIGHT_BOX = (783, 539, 988, 599)       # tombol Fight
+ITEMS_BOX = (540, 595, 690, 635)       # tombol Items
+SPARE_BOX = (505, 584, 718, 643)       # move 3 (kiri bawah) = Spare
+MOVES_ROI = (740, 600, 1030, 710)      # teks "Cancel" = menu move tampil
+MOVES_TEMPLATE = "cancel_text.png"
+FIRST_DISC = (494, 237)                # kotak kecil disc pertama di menu Items
+USE_BOX = (548, 520, 695, 552)         # tombol Use
+USE_ROI = (560, 525, 680, 548)         # tombol Use berwarna abu-abu = dialog tampil
+USE_GREY = (102, 102, 102)
+ITEMS_LOADED_ROI = (800, 548, 918, 647)   # area kuning kosong di menu Items
+ITEMS_YELLOW = (195, 173, 66)             # kuning final (sebelum itu kuning gelap)
+NICK_TEMPLATE = "nickname_no.b64"      # panel Yes/No "Give a nickname" (PNG base64, teks)
+NICK_ROI = (940, 340, 1190, 560)
+NICK_NO = (1066, 505)                  # tombol No
+
+# Bar HP foe: isi hijau/kuning/merah di atas jalur abu-abu. Ukur pada garis
+# y=226..230; mulai x=1104 supaya ikon status di kiri bar tidak ikut terhitung.
+HP_STRIP = (1104, 226, 1328, 231)
+HP_LOW_FRAC = 0.01               # porsi piksel terisi di strip <= ini = HP <5%
+HP_SAMPLE_GAP = 0.4              # bar beranimasi: HP dianggap stabil kalau 2 sampel sama
+
+MAX_SPARES = 6                   # batas putaran Spare
+MAX_THROWS = 20                  # batas lemparan disc (cegah loop kalau disc habis)
+MENU_TIMEOUT = 45                # tunggu menu battle kembali setelah aksi
+MENU_GONE_TIMEOUT = 5            # tunggu menu hilang setelah aksi (animasi mulai)
+ITEMS_LOAD_TIMEOUT = 8           # tunggu menu Items selesai fade
+DIALOG_TIMEOUT = 5               # tunggu dialog Use tampil
+CAPTURE_END_TIMEOUT = 10         # setelah klik No: tunggu layar hitam
 
 HUNT_LOG = "hunt_log.txt"    # catatan permanen (di folder loomian_macro)
 
@@ -117,6 +160,148 @@ def _wait_exit(ctx):
         ctx.log(f"Peringatan: layar hitam tidak hilang dalam {EXIT_CLEAR_TIMEOUT} dtk.")
         return
     ctx.wait(EXIT_SETTLE)
+
+
+def _load_nick():
+    """Template panel Yes/No dari assets/nickname_no.b64 (PNG dalam base64,
+    supaya patch tetap teks murni)."""
+    import base64
+
+    cv2, np = vision._cv()
+    path = os.path.join(vision.ASSETS, NICK_TEMPLATE)
+    try:
+        with open(path, "r", encoding="ascii") as f:
+            raw = base64.b64decode("".join(f.read().split()))
+    except OSError:
+        raise MacroError(f"Template tidak ditemukan: assets/{NICK_TEMPLATE}")
+    img = cv2.imdecode(np.frombuffer(raw, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        raise MacroError(f"Template rusak: assets/{NICK_TEMPLATE}")
+    return img
+
+
+def _menu_ready(ctx, template):
+    """Menu utama battle (tombol Run) tampil."""
+    score, _, _ = vision.find(ctx, template, SEARCH_ROI, THRESHOLD)
+    return score >= THRESHOLD
+
+
+def _foe_hp(ctx):
+    """Perkiraan porsi HP foe (0..1) dari bar, atau None kalau bar tidak
+    terbaca (panel foe tidak tampil)."""
+    _, np = vision._cv()
+    rgb = vision.grab_ref(ctx, HP_STRIP).astype(int)[..., ::-1]
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    green = (g > 180) & (r < 130) & (b < 190)
+    yellow = (r > 200) & (g > 180) & (b < 150)
+    red = (r > 180) & (g < 130) & (b < 130)
+    grey = (abs(r - g) < 22) & (abs(g - b) < 40) & (r < 130) & (r > 50)
+    fill = green | yellow | red
+    if float((fill | grey).mean()) < 0.85:
+        return None
+    return float(fill.mean())
+
+
+def _foe_hp_stable(ctx):
+    """HP foe setelah bar berhenti bergerak; None kalau tidak terbaca."""
+    last = _foe_hp(ctx)
+    for _ in range(10):
+        ctx.wait(HP_SAMPLE_GAP)
+        cur = _foe_hp(ctx)
+        if cur is not None and last is not None and abs(cur - last) < 0.005:
+            return cur
+        last = cur
+    return last
+
+
+def _wait_menu_cycle(ctx, template, what):
+    """Setelah sebuah aksi: tunggu menu utama hilang (animasi mulai), lalu
+    tampil lagi. Return 'menu' atau 'nick' (prompt nickname = tertangkap)."""
+    ctx.wait_until(lambda: not _menu_ready(ctx, template), MENU_GONE_TIMEOUT, 0.1)
+    state = []
+
+    def done():
+        if detect.template_visible(ctx, state[0], NICK_ROI):
+            state.append("nick")
+            return True
+        if _menu_ready(ctx, template):
+            state.append("menu")
+            return True
+        return False
+
+    state.append(_load_nick())
+    if not ctx.wait_until(done, MENU_TIMEOUT, 0.1):
+        raise MacroError(
+            f"Setelah {what}, menu battle tidak kembali dalam {MENU_TIMEOUT} dtk "
+            "(dialog yang butuh klik? Loomian kalah?). Macro dihentikan."
+        )
+    return state[-1]
+
+
+def _spare_until_low(ctx, template):
+    """Fight -> move 3 (Spare) diulang sampai HP foe <5%."""
+    moves = vision.load_template(MOVES_TEMPLATE)
+    for i in range(1, MAX_SPARES + 1):
+        hp = _foe_hp_stable(ctx)
+        if hp is not None and hp <= HP_LOW_FRAC:
+            ctx.log(f"HP foe <5% (isi bar {hp:.2f}), lanjut tangkap")
+            return
+        ctx.log(f"Spare #{i} (HP foe " + ("tidak terbaca" if hp is None else f"~{hp:.0%}") + ")")
+        ctx.click_box(FIGHT_BOX)
+        if not ctx.wait_until(lambda: detect.template_visible(ctx, moves, MOVES_ROI), 5, 0.1):
+            raise MacroError("Menu move tidak muncul setelah klik Fight. Macro dihentikan.")
+        ctx.wait(0.3)
+        ctx.click_box(SPARE_BOX)
+        if _wait_menu_cycle(ctx, template, "Spare") == "nick":
+            return
+    raise MacroError(
+        f"HP foe masih >5% setelah {MAX_SPARES} kali Spare. Pastikan Spare "
+        "ada di move ke-3 Loomian pertama. Macro dihentikan."
+    )
+
+
+def _throw_disc(ctx, template):
+    """Items -> disc pertama -> Use. Return 'menu' atau 'nick'."""
+    ctx.click_box(ITEMS_BOX)
+    if not ctx.wait_until(
+        lambda: vision.color_fraction(ctx, ITEMS_LOADED_ROI, [ITEMS_YELLOW], 25) > 0.9,
+        ITEMS_LOAD_TIMEOUT, 0.1,
+    ):
+        raise MacroError("Menu Items tidak selesai termuat. Macro dihentikan.")
+    ctx.click_at(*FIRST_DISC)
+    if not ctx.wait_until(
+        lambda: vision.color_fraction(ctx, USE_ROI, [USE_GREY], 12) > 0.5,
+        DIALOG_TIMEOUT, 0.05,
+    ):
+        raise MacroError("Dialog Use tidak muncul setelah klik disc. Macro dihentikan.")
+    ctx.click_box(USE_BOX)
+    return _wait_menu_cycle(ctx, template, "lempar disc")
+
+
+def _capture(ctx, template):
+    """Spare sampai HP <5%, lempar disc pertama sampai prompt nickname, klik No,
+    tunggu layar hitam (akhir encounter)."""
+    nick = _load_nick()
+    state = "menu"
+    if not detect.template_visible(ctx, nick, NICK_ROI):
+        _spare_until_low(ctx, template)
+    for i in range(1, MAX_THROWS + 1):
+        if detect.template_visible(ctx, nick, NICK_ROI):
+            break
+        ctx.log(f"Lempar disc #{i}")
+        state = _throw_disc(ctx, template)
+        if state == "nick":
+            break
+    else:
+        raise MacroError(f"Belum tertangkap setelah {MAX_THROWS} lemparan (disc habis?). Macro dihentikan.")
+    ctx.log("Tertangkap! Prompt nickname muncul, klik No")
+    ctx.wait(0.3)
+    ctx.click_at(*NICK_NO)
+    if ctx.wait_until(lambda: detect.black_visible(ctx), CAPTURE_END_TIMEOUT, 0.05):
+        ctx.wait_until(lambda: not detect.black_visible(ctx), EXIT_CLEAR_TIMEOUT + 4, 0.05)
+        ctx.wait(EXIT_SETTLE)
+    else:
+        ctx.log(f"Peringatan: layar hitam tidak muncul dalam {CAPTURE_END_TIMEOUT} dtk setelah No.")
 
 
 def _music(listener, t_enc):
@@ -187,7 +372,11 @@ def _loop(ctx, template, listener):
             if listener.gleam_since(t_enc) or _music_stops(
                 _music(listener, t_enc), unknown=False
             ):
-                _report_and_stop(ctx, template, listener, encounters, t_enc)
+                if _report_and_stop(ctx, template, listener, encounters, t_enc) and CONTINUE_AFTER_CAPTURE:
+                    phase = "walk"
+                    deadline = time.monotonic() + NO_ENCOUNTER_TIMEOUT
+                    ctx.press_combo([VK_SHIFT], VK_Q)
+                    continue
                 return
             if now - t_enc > BATTLE_TIMEOUT:
                 raise MacroError(
@@ -223,7 +412,11 @@ def _loop(ctx, template, listener):
                     _report_and_stop(ctx, template, listener, encounters, t_enc)
                     return
             if listener.gleam_since(t_enc) or _music_stops(music):
-                _report_and_stop(ctx, template, listener, encounters, t_enc)
+                if _report_and_stop(ctx, template, listener, encounters, t_enc) and CONTINUE_AFTER_CAPTURE:
+                    phase = "walk"
+                    deadline = time.monotonic() + NO_ENCOUNTER_TIMEOUT
+                    ctx.press_combo([VK_SHIFT], VK_Q)
+                    continue
                 return
             detail = f" ({music.label}: {music.describe()})" if music else ""
             ctx.log(f"Encounter #{encounters}: biasa{detail}, klik Run")
@@ -264,6 +457,16 @@ def _report_and_stop(ctx, template, listener, encounters, t_enc):
     musik_txt = f"musik {music.label} [{music.describe()}]" if music else "musik tidak terdeteksi"
     line = f"Encounter #{encounters}: {' + '.join(found) or 'pemicu hilang'} | {musik_txt}"
     ctx.log(("TEMUAN! " if found else "") + line + ". Run tidak diklik.")
-    ctx.log("Macro berhenti. Auto walk di game: tekan Shift+Q sendiri kalau perlu.")
     _write_hunt_log(line)
     _alert()
+    if AUTO_CAPTURE and found and all(f in CAPTURE_FINDINGS for f in found):
+        if _menu_ready(ctx, template):
+            ctx.log("Gleam/roam: mulai auto capture")
+            _capture(ctx, template)
+            ctx.log(f"Encounter #{encounters}: tangkapan selesai.")
+            _write_hunt_log(f"Encounter #{encounters}: tangkapan selesai (nickname No)")
+            _alert()
+            return True
+        ctx.log("Menu battle tidak tampil, auto capture dilewati.")
+    ctx.log("Macro berhenti. Auto walk di game: tekan Shift+Q sendiri kalau perlu.")
+    return False
