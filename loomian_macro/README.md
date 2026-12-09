@@ -40,7 +40,7 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 | Nama | Isi |
 |------|-----|
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
-| Auto Encounter v2.0.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam, klik Run, tunggu layar hitam selesai. **Berhenti + bip kalau terdengar gleam.** Berhenti juga kalau 180 dtk tanpa encounter. |
+| Auto Encounter v2.1.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Berhenti + bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Berhenti juga kalau 180 dtk tanpa encounter. |
 | Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move kanan atas, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. |
 
 ## Auto Encounter v2
@@ -49,36 +49,68 @@ Alur ditentukan dari layar hitam penuh (`detect.black_visible`), bukan waktu
 tunggu tetap:
 
 1. **Jalan**: auto walk; layar hitam penuh = encounter dimulai.
-2. **Battle**: sejak layar hitam, macro mendengarkan suara gleam sambil menunggu
-   tombol Run (template `assets/run_button.png`). Dari rekaman, suara gleam
-   berbunyi 1-2,5 dtk **sebelum** Run tampil. Gleam terdengar -> berhenti, bip
-   3x, Run tidak diklik. Dicek lagi tepat sebelum klik (`GLEAM_GRACE`).
+2. **Battle**: sejak layar hitam, macro mendengarkan gleam dan musik encounter
+   sambil menunggu tombol Run (template `assets/run_button.png`). Gleam dan
+   musik terdengar sebelum Run tampil. Kalau gleam, roam, atau corrupt
+   terdengar (boleh bersamaan): berhenti, bip 3x, catat, Run tidak diklik.
+   Dicek lagi tepat sebelum klik (`GLEAM_GRACE`).
 3. **Keluar**: setelah klik Run, tunggu layar hitam muncul lalu hilang, ulang.
 
 Kalau layar hitam tidak terlihat tapi Run tampil, encounter tetap dianggap
 berjalan. Kalau layar hitam tidak muncul setelah Run, ada peringatan di log dan
 macro lanjut setelah `EXIT_BLACK_TIMEOUT` (6 dtk). Macro berhenti dengan pesan
 kalau: Run tidak tampil 60 dtk setelah encounter dimulai, penangkap audio mati
-(lebih aman berhenti daripada kabur dari gleam), atau 180 dtk tanpa encounter.
+(lebih aman berhenti daripada kabur dari encounter langka), atau 180 dtk tanpa
+encounter.
 
-Deteksi gleam (`audio.py`): audio keluaran default Windows ditangkap lewat WASAPI
-loopback (bukan mikrofon), lalu dicari dua nada murni yang berbunyi bersamaan,
-~2087 Hz dan ~8383 Hz. Yang dihitung rasio puncak terhadap sekitarnya (ambang
-18 dB), jadi volume game tidak berpengaruh. Syarat pakai:
+**Catatan temuan.** Saat berhenti, log di jendela app dan file `hunt_log.txt`
+(folder loomian_macro, tidak masuk git) berisi jenis temuan (GLEAM, ROAM,
+CORRUPT, bisa lebih dari satu) beserta skor musik. Setelah pemicu pertama macro
+masih mendengarkan sampai Run tampil supaya gleam yang menumpuk dengan
+roam/corrupt ikut tercatat. Tiap encounter biasa juga mencatat skor musiknya di
+log, berguna untuk menyetel ambang.
 
-- Audio Roblox harus keluar lewat speaker/headphone **default** Windows. Kalau
-  ganti output di tengah jalan, Stop lalu Start lagi.
+**Deteksi gleam** (`audio.py`): audio keluaran default Windows ditangkap lewat
+WASAPI loopback (bukan mikrofon), lalu dicari dua nada murni yang berbunyi
+bersamaan, ~2087 Hz dan ~8383 Hz. Yang dihitung rasio puncak terhadap
+sekitarnya (ambang 12 dB, spektrum dirata-ratakan 3 frame, 4 dari 8 frame),
+jadi volume game tidak berpengaruh.
+
+**Deteksi musik** (`audio.py`, `assets/music_ref.json`): tiap encounter memutar
+lagu dari awal (fade-in, mulai ~1 dtk sebelum layar hitam penuh). Mulai 0,8 dtk
+setelah layar hitam (melewati fade-in, jadi chord pertama yang tak terdengar
+tidak masalah), bentuk spektrum 48 pita dicocokkan dengan 20 dtk pertama lagu
+referensi wild/roam/corrupt pada offset yang masuk akal. Perlu minimal 2,5 dtk
+audio; keputusan biasanya jatuh sebelum Run tampil. Lagu dikenali kalau skor
+>= 0,50 dan selisih dengan lagu kedua >= 0,25. Kalau tidak dikenali macro tetap
+berhenti (`STOP_ON_UNKNOWN`, ubah ke False di `scripts/auto_encounter.py` kalau
+musik tidak dikenali ingin diperlakukan seperti wild). `CHECK_MUSIC = False`
+mematikan pengenalan musik (gleam tetap jalan).
+
+Syarat pakai:
+
+- Audio Roblox harus keluar lewat speaker/headphone **default** Windows, dan
+  musik game menyala. Kalau ganti output di tengah jalan, Stop lalu Start lagi.
 - Matikan suara aplikasi lain (YouTube, musik) saat macro jalan.
 - Saat benar-benar hening Windows tidak mengirim data audio; itu normal.
 
 Parameter ada di `scripts/auto_encounter.py` (`THRESHOLD`, `POLL_INTERVAL`,
-`GLEAM_GRACE`, `*_TIMEOUT`) dan `audio.py` (`GLEAM_FREQS`, `RATIO_DB`,
-`HITS_NEEDED`). Untuk mengecek sampel audio baru tanpa game:
+`GLEAM_GRACE`, `*_TIMEOUT`, `CHECK_MUSIC`, `STOP_ON_UNKNOWN`) dan `audio.py`
+(`GLEAM_FREQS`, `RATIO_DB`, `HITS_NEEDED`, `MUSIC_*`). Cek sampel tanpa game:
 
 ```
 ffmpeg -i sampel.mp4 -vn -ac 1 sampel.wav
-python gleam_check.py sampel.wav
+python gleam_check.py sampel.wav            # suara gleam
+python music_check.py sampel.wav 1.0        # musik; 1.0 = detik layar hitam di rekaman
 ```
+
+Referensi musik dibuat ulang (mis. kalau musik game berubah) dari WAV lagu:
+
+```
+python build_music_ref.py wild=wild.wav roam=roam.wav corrupt=corrupt.wav
+```
+
+Cukup 20 detik pertama yang dipakai; tiap file bisa berupa lagu penuh.
 
 Menekan Stop tidak mematikan auto walk di game; tekan Shift+Q sendiri.
 
@@ -93,7 +125,8 @@ resolusi lain). Kalau klik meleset, ubah `TABLE_HITBOX`, `TABLE_CLICK_REL`,
 - `winio.py` - semua pemanggilan Windows API (ctypes): mouse, keyboard, screenshot.
 - `vision.py` - template matching.
 - `audio.py` - tangkap audio game (loopback) dan deteksi suara gleam.
-- `gleam_check.py` - uji detektor gleam pada file WAV.
+- `gleam_check.py`, `music_check.py` - uji detektor gleam / pengenal musik pada file WAV.
+- `build_music_ref.py` - buat `assets/music_ref.json` dari WAV lagu.
 - `assets/` - gambar template.
 - `scripts/` - tiap script punya `NAME`, `DESCRIPTION`, `run(ctx)`.
 

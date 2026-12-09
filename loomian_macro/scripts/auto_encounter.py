@@ -1,20 +1,22 @@
-"""Auto Encounter v2.0.0: Shift+Q (auto walk bawaan game), Run di tiap encounter,
-berhenti kalau terdengar suara gleam.
+"""Auto Encounter v2.1.0: Shift+Q (auto walk bawaan game), Run di tiap encounter,
+berhenti kalau terdengar gleam, musik roam, atau musik corrupt.
 
 Prasyarat: pemain sudah berdiri di area rumput sebelum Start. Audio game harus
-keluar lewat speaker/headphone default Windows (macro mendengarkan audio itu).
+keluar lewat speaker/headphone default Windows (macro mendengarkan audio itu)
+dan musik game harus menyala.
 
 Siklus (ditentukan dari layar hitam, bukan waktu tunggu tetap):
   1. JALAN: auto walk jalan; tunggu layar hitam penuh = encounter dimulai.
-  2. BATTLE: sejak layar hitam, dengarkan suara gleam sambil menunggu tombol
-     Run. Suara gleam berbunyi 1-2,5 dtk SEBELUM tombol Run tampil, jadi
-     dicek lagi tepat sebelum klik. Kalau gleam terdengar: berhenti, bunyi
-     bip, JANGAN klik Run. Kalau tidak: klik Run.
+  2. BATTLE: sejak layar hitam, dengarkan (a) suara gleam dan (b) musik
+     encounter (wild / roam / corrupt) sambil menunggu tombol Run. Keduanya
+     berbunyi SEBELUM Run tampil, jadi dicek lagi tepat sebelum klik. Kalau
+     gleam, roam, atau corrupt terdengar (boleh bersamaan): berhenti, bunyi
+     bip, catat di log, JANGAN klik Run. Kalau tidak: klik Run.
   3. KELUAR: setelah klik Run tunggu layar hitam muncul lalu hilang = kembali
      ke overworld, ulang dari 1.
-Tanpa pengenalan Loomian lain (roam/corrupt untuk versi berikutnya).
 """
 
+import os
 import time
 
 import audio
@@ -22,10 +24,10 @@ import detect
 import vision
 from runner import VK_Q, VK_SHIFT, MacroError
 
-NAME = "Auto Encounter v2.0.0"
+NAME = "Auto Encounter v2.1.0"
 DESCRIPTION = (
-    "Shift+Q, klik Run tiap encounter, berhenti kalau terdengar suara gleam. "
-    "Butuh audio game lewat output default."
+    "Shift+Q, klik Run tiap encounter, berhenti kalau terdengar gleam, musik "
+    "roam, atau musik corrupt (dicatat di log). Butuh audio game lewat output default."
 )
 
 TEMPLATE = "run_button.png"
@@ -51,8 +53,20 @@ BATTLE_TIMEOUT = 60          # detik dari layar hitam sampai Run tampil (terukur
 EXIT_BLACK_TIMEOUT = 6       # setelah klik Run: tunggu layar hitam sampai segini
 EXIT_CLEAR_TIMEOUT = 4       # lalu tunggu layar hitam hilang sampai segini
 EXIT_SETTLE = 0.3            # jeda setelah layar hitam hilang
-NO_BLACK_LOOKBACK = 8.0      # Run ketemu tanpa melihat layar hitam: dengarkan gleam
-                             # sejak sekian detik ke belakang
+NO_BLACK_LOOKBACK = 5.0      # Run ketemu tanpa melihat layar hitam: anggap encounter
+                             # mulai sekian detik lalu (Run tampil ~4-5 dtk setelah hitam)
+
+# Pengenalan musik (roam / corrupt). Referensi: assets/music_ref.json.
+CHECK_MUSIC = True
+STOP_ON_UNKNOWN = True       # musik tidak dikenali (bukan wild/roam/corrupt) = berhenti,
+                             # lebih aman daripada kabur dari encounter langka.
+                             # False = tidak dikenali diperlakukan seperti wild (tetap dicatat).
+STOP_LABELS = ("roam", "corrupt")   # nama lagu referensi yang menghentikan macro
+MUSIC_WAIT = 3.0             # setelah Run tampil, tunggu sampai segini agar audio cukup
+REPORT_SETTLE = 6.0          # setelah pemicu pertama, tetap dengarkan sampai Run tampil
+                             # (maks segini) supaya gleam yang menumpuk ikut tercatat
+
+HUNT_LOG = "hunt_log.txt"    # catatan permanen (di folder loomian_macro)
 
 _START_WALK_SETTLE = 0.3
 
@@ -65,6 +79,16 @@ def _alert():
         for _ in range(3):
             winsound.Beep(1200, 200)
     except Exception:
+        pass
+
+
+def _write_hunt_log(line):
+    """Tambahkan satu baris berstempel waktu ke hunt_log.txt (gagal = diam)."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), HUNT_LOG)
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(time.strftime("%Y-%m-%d %H:%M:%S") + " | " + line + "\n")
+    except OSError:
         pass
 
 
@@ -95,9 +119,26 @@ def _wait_exit(ctx):
     ctx.wait(EXIT_SETTLE)
 
 
+def _music(listener, t_enc):
+    """MusicResult atau None (pengenal mati / audio belum cukup)."""
+    return listener.classify_music(t_enc) if CHECK_MUSIC else None
+
+
+def _music_stops(result, unknown=True):
+    """True kalau hasil musik ini harus menghentikan macro. unknown=False:
+    hanya roam/corrupt yang pasti (dipakai pengecekan dini, supaya potongan
+    audio pendek yang terganggu SFX tidak menghentikan macro; keputusan
+    "tidak dikenali" baru diambil saat Run tampil)."""
+    if result is None:
+        return False
+    if result.label in STOP_LABELS:
+        return True
+    return unknown and result.label == "unknown" and STOP_ON_UNKNOWN
+
+
 def run(ctx):
     template = vision.load_template(TEMPLATE)
-    listener = audio.LoopbackListener(ctx.log)
+    listener = audio.LoopbackListener(ctx.log, music=CHECK_MUSIC)
     listener.start()
     try:
         _loop(ctx, template, listener)
@@ -112,7 +153,7 @@ def _loop(ctx, template, listener):
 
     encounters = 0
     phase = "walk"
-    t_enc = 0.0          # waktu encounter dimulai (monotonic); gleam dihitung sejak ini
+    t_enc = 0.0          # waktu encounter dimulai (monotonic); audio dihitung sejak ini
     deadline = time.monotonic() + NO_ENCOUNTER_TIMEOUT
 
     while True:
@@ -142,8 +183,11 @@ def _loop(ctx, template, listener):
             ctx.wait(POLL_INTERVAL)
 
         elif phase == "battle":
-            if listener.gleam_since(t_enc):
-                _gleam_found(ctx, encounters, "terdengar sebelum Run tampil")
+            # Pemicu awal (sebelum Run tampil): gleam atau musik roam/corrupt.
+            if listener.gleam_since(t_enc) or _music_stops(
+                _music(listener, t_enc), unknown=False
+            ):
+                _report_and_stop(ctx, template, listener, encounters, t_enc)
                 return
             if now - t_enc > BATTLE_TIMEOUT:
                 raise MacroError(
@@ -154,19 +198,35 @@ def _loop(ctx, template, listener):
             if pos is None:
                 ctx.wait(POLL_INTERVAL)
                 continue
-            # Tombol Run tampil. Pastikan audio hidup (kalau mati, gleam tak
-            # akan terdengar: lebih aman berhenti daripada kabur dari gleam).
+            # Tombol Run tampil. Pastikan audio hidup (kalau mati, gleam/roam/
+            # corrupt tak akan terdengar: lebih aman berhenti daripada kabur).
             if not listener.healthy():
                 raise MacroError(
                     "Penangkap audio mati"
                     + (f" ({listener.error})" if listener.error else "")
-                    + ". Macro dihentikan supaya gleam tidak terlewat."
+                    + ". Macro dihentikan supaya encounter langka tidak terlewat."
                 )
+            # Tunggu sampai audio cukup untuk mengenali musik.
+            music = _music(listener, t_enc)
+            if CHECK_MUSIC and music is None:
+                end = time.monotonic() + MUSIC_WAIT
+                while music is None and time.monotonic() < end:
+                    ctx.wait(POLL_INTERVAL)
+                    if listener.gleam_since(t_enc):
+                        break
+                    music = _music(listener, t_enc)
             ctx.wait(GLEAM_GRACE)
-            if listener.gleam_since(t_enc):
-                _gleam_found(ctx, encounters, "terdengar tepat sebelum klik Run")
+            music = _music(listener, t_enc) or music
+            if CHECK_MUSIC and music is None:
+                ctx.log(f"Encounter #{encounters}: audio terlalu sedikit untuk mengenali musik")
+                if STOP_ON_UNKNOWN:
+                    _report_and_stop(ctx, template, listener, encounters, t_enc)
+                    return
+            if listener.gleam_since(t_enc) or _music_stops(music):
+                _report_and_stop(ctx, template, listener, encounters, t_enc)
                 return
-            ctx.log(f"Encounter #{encounters}: bukan gleam, klik Run")
+            detail = f" ({music.label}: {music.describe()})" if music else ""
+            ctx.log(f"Encounter #{encounters}: biasa{detail}, klik Run")
             ctx.click_at(*pos)
             phase = "exit"
 
@@ -177,7 +237,33 @@ def _loop(ctx, template, listener):
             deadline = time.monotonic() + NO_ENCOUNTER_TIMEOUT
 
 
-def _gleam_found(ctx, encounters, how):
-    ctx.log(f"GLEAM! Encounter #{encounters}: suara gleam {how}. Run tidak diklik.")
+def _report_and_stop(ctx, template, listener, encounters, t_enc):
+    """Pemicu pertama sudah terjadi. Tetap dengarkan sampai Run tampil (maks
+    REPORT_SETTLE) supaya gleam yang menumpuk dengan roam/corrupt ikut
+    tercatat, lalu catat semua temuan dan berhenti. Run tidak diklik."""
+    end = time.monotonic() + REPORT_SETTLE
+    while time.monotonic() < end:
+        ctx.check()
+        if _find_run(ctx, template) is not None:
+            ctx.wait(GLEAM_GRACE)
+            break
+        ctx.wait(POLL_INTERVAL)
+    gleam = listener.gleam_since(t_enc)
+    music = _music(listener, t_enc)
+
+    found = []
+    if gleam:
+        found.append("GLEAM")
+    if music is not None:
+        if music.label in STOP_LABELS:
+            found.append(music.label.upper())
+        elif music.label == "unknown" and STOP_ON_UNKNOWN:
+            found.append("MUSIK TIDAK DIKENALI")
+    elif CHECK_MUSIC and STOP_ON_UNKNOWN:
+        found.append("MUSIK TIDAK TERDENGAR")
+    musik_txt = f"musik {music.label} [{music.describe()}]" if music else "musik tidak terdeteksi"
+    line = f"Encounter #{encounters}: {' + '.join(found) or 'pemicu hilang'} | {musik_txt}"
+    ctx.log(("TEMUAN! " if found else "") + line + ". Run tidak diklik.")
     ctx.log("Macro berhenti. Auto walk di game: tekan Shift+Q sendiri kalau perlu.")
+    _write_hunt_log(line)
     _alert()
