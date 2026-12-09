@@ -41,7 +41,7 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 |------|-----|
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
 | Auto Encounter v2.1.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Berhenti + bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Berhenti juga kalau 180 dtk tanpa encounter. |
-| Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move kanan atas, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. |
+| Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move pilihan, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. |
 
 ## Auto Encounter v2
 
@@ -136,6 +136,9 @@ Semua koordinat dan waktu ada di blok konstanta `scripts/auto_battle_ray.py`
 (acuan 1366x768). Deteksi layar ada di `detect.py` (dialog putih, tombol X
 profil, layar evolusi) dan template di `assets/`.
 
+- Move yang dipakai dipilih lewat `MOVE_SLOT` (1 kiri atas, 2 kanan atas, 3 kiri
+  bawah, 4 kanan bawah; default 2) di blok konstanta `scripts/auto_battle_ray.py`.
+  Posisi tiap move ada di `MOVE_BOXES` (klik di tengah kotak).
 - Klik berulang memakai jeda 0,15 detik setelah tiap klik (`CLICK_INTERVAL`).
 - Ronde 1-2 diakhiri pertanyaan switch (klik No); ronde ke-3 (`ROUNDS`)
   langsung ke akhir battle.

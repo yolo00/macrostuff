@@ -6,7 +6,7 @@ Satu putaran:
   1. Klik titik acak di badan Ray. Kalau yang terbuka malah profil pemain
      (tombol X merah), tutup lalu ulangi.
   2. Skip dialog (klik cepat), lalu klik Yes.
-  3. Untuk tiap Loomian lawan: Fight -> move kanan atas -> tunggu animasi ->
+  3. Untuk tiap Loomian lawan: Fight -> move pilihan (MOVE_SLOT) -> tunggu animasi ->
      bersihkan dialog learn/level-up (kotak putih, lalu Yes/No "Reassign",
      diklik selama masih ada, berapa pun jumlahnya) -> (kalau bukan Loomian
      terakhir) jawab "No" pada pertanyaan switch.
@@ -36,7 +36,16 @@ DESCRIPTION = (
 TRAINER_BOX = (794, 202, 970, 588)     # badan Ray (trainer-click1.png)
 YES_BOX = (980, 278, 1115, 350)        # "Yes" saat Ray menantang (trainer-dialog1.png)
 FIGHT_BOX = (783, 539, 988, 599)       # tombol Fight (fight-button1.png)
-MOVE_BOX = (1067, 498, 1267, 532)      # move kanan atas (top-right-atk1.png)
+# Empat posisi move di menu pilih move (move-positition1.png). Nomor mengikuti
+# urutan membaca: 1 kiri atas, 2 kanan atas, 3 kiri bawah, 4 kanan bawah.
+MOVE_BOXES = {
+    1: (503, 494, 723, 549),
+    2: (1064, 487, 1267, 560),
+    3: (505, 584, 718, 643),
+    4: (1066, 580, 1268, 641),
+}
+MOVE_SLOT = 2                          # move yang dipakai (1-4); ubah di sini
+MOVE_BOX = MOVE_BOXES[MOVE_SLOT]
 LEARN_BOX = (983, 367, 1131, 428)      # area klik dialog learn (learn-interupt2.png)
 LEARN_CLICK_REL = (0.5, 0.3)           # klik di bagian atas LEARN_BOX (tombol "No")
 SWITCH_NO_BOX = (1001, 477, 1124, 532)  # "No" pada switch (switch-1.png)
@@ -66,7 +75,7 @@ ROUNDS = 3                  # jumlah Loomian Ray; pertanyaan switch muncul
 
 # --- waktu (detik) -----------------------------------------------------------
 MENU_DELAY = 8.7            # setelah Yes sampai menu Fight muncul
-ATTACK_WAIT = 10.0          # animasi serangan sampai faint
+ATTACK_WAIT = 8.6          # animasi serangan sampai faint
 AFTER_SWITCH_DELAY = 4.4    # setelah "No" sampai menu Fight muncul lagi
 LEARN_QUIET = 3.5           # pembersihan dialog sisa: selesai kalau tidak ada
                             # dialog baru selama ini
