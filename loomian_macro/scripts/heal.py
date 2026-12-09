@@ -21,15 +21,42 @@ KEEP_CLEAR = [TABLE_HITBOX, YES_HITBOX]
 
 # Jeda dari klik meja sampai dialog "rest your Loomians?" siap diklik.
 DIALOG_DELAY = 1.5
+CONFIG = {}
+
+CONFIG_OPTIONS = [
+    {"key": "use_table", "type": "checkbox", "label": "Aktifkan klik meja",
+     "text": "Klik meja heal", "default": True},
+    {"key": "profile", "type": "dropdown", "label": "Profil jeda",
+     "choices": ["Normal", "Cepat"], "default": "Normal"},
+    {"key": "steps", "type": "multiselect", "label": "Langkah yang dijalankan",
+     "choices": ["Klik meja", "Tunggu dialog", "Klik Yes"],
+     "default": ["Klik meja", "Tunggu dialog", "Klik Yes"]},
+    {"key": "DIALOG_DELAY", "type": "number", "label": "DIALOG_DELAY (detik)",
+     "default": DIALOG_DELAY, "min": 0, "max": 60, "step": 0.1},
+]
+
+
+def apply_config(values):
+    global CONFIG, DIALOG_DELAY
+    CONFIG = dict(values)
+    try:
+        DIALOG_DELAY = max(0, min(60, float(CONFIG.get("DIALOG_DELAY", 1.5))))
+    except (TypeError, ValueError):
+        DIALOG_DELAY = 1.5
 
 
 def run(ctx):
-    ctx.log("Klik meja heal...")
-    ctx.click_box(TABLE_HITBOX, TABLE_CLICK_REL)
+    steps = CONFIG.get("steps", ["Klik meja", "Tunggu dialog", "Klik Yes"])
+    if CONFIG.get("use_table", True) and "Klik meja" in steps:
+        ctx.log("Klik meja heal...")
+        ctx.click_box(TABLE_HITBOX, TABLE_CLICK_REL)
 
-    ctx.log("Menunggu dialog...")
-    ctx.wait(DIALOG_DELAY)
+    if "Tunggu dialog" in steps:
+        delay = DIALOG_DELAY * (0.5 if CONFIG.get("profile") == "Cepat" else 1)
+        ctx.log(f"Menunggu dialog ({delay:g} detik)...")
+        ctx.wait(delay)
 
-    ctx.log("Klik Yes...")
-    ctx.click_box(YES_HITBOX)
-    ctx.wait(0.3)
+    if "Klik Yes" in steps:
+        ctx.log("Klik Yes...")
+        ctx.click_box(YES_HITBOX)
+        ctx.wait(0.3)

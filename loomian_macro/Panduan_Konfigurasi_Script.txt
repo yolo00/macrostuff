@@ -1,0 +1,176 @@
+PANDUAN KONFIGURASI SCRIPT LOOMIAN MACRO
+==========================================
+
+Lokasi proyek:
+macrostuff\loomian_macro
+
+File yang terkait:
+- main.py
+  Membuat halaman konfigurasi, menampilkan kontrol, dan menyimpan/memuat JSON.
+- scripts\<nama_script>.py
+  Menyediakan deklarasi opsi dan menerapkan nilainya ke perilaku script.
+- database\config\script_settings.json
+  Menyimpan konfigurasi pilihan pengguna.
+- scripts\__init__.py
+  Mendaftarkan modul script ke daftar ALL_SCRIPTS.
+
+CARA MEMBUKA KONFIGURASI
+------------------------
+1. Jalankan aplikasi dan buka tab Battle.
+2. Klik nama/kartu script untuk memilih script yang akan dijalankan.
+3. Klik ikon Gift_Disc_B pada kartu untuk membuka konfigurasi script tersebut.
+4. Ubah pilihan. Nilai tersimpan ke script_settings.json secara otomatis.
+   Untuk input angka, tekan Enter atau pindahkan fokus dari kotak angka agar
+   perubahan tersimpan.
+5. Klik Kembali untuk kembali ke daftar Battle.
+6. Tekan Start. Konfigurasi script yang dipilih diterapkan sebelum script mulai.
+
+Script yang belum menyediakan CONFIG_OPTIONS akan menampilkan:
+"Belum ada konfigurasi."
+
+MENAMBAHKAN OPSI KE SCRIPT
+--------------------------
+Buka file script yang ingin dikonfigurasi, misalnya scripts\heal.py.
+Tambahkan daftar CONFIG_OPTIONS di tingkat modul (di luar fungsi run).
+Setiap opsi memiliki key, type, label, dan default. Key harus unik di dalam
+satu script dan sebaiknya tidak diubah setelah konfigurasi dipakai pengguna.
+
+Contoh deklarasi:
+
+CONFIG_OPTIONS = [
+    {
+        "key": "enabled",
+        "type": "checkbox",
+        "label": "Aktifkan fitur",
+        "text": "Jalankan fitur ini",
+        "default": True,
+    },
+    {
+        "key": "mode",
+        "type": "dropdown",
+        "label": "Mode",
+        "choices": ["Normal", "Cepat"],
+        "default": "Normal",
+    },
+    {
+        "key": "steps",
+        "type": "multiselect",
+        "label": "Langkah",
+        "choices": ["Langkah A", "Langkah B", "Langkah C"],
+        "default": ["Langkah A", "Langkah C"],
+    },
+    {
+        "key": "delay",
+        "type": "number",
+        "label": "Jeda (detik)",
+        "default": 1.5,
+        "min": 0,
+        "max": 60,
+        "step": 0.1,
+    },
+]
+
+JENIS OPSI YANG DIDUKUNG
+------------------------
+checkbox
+  Pilihan aktif/nonaktif.
+  Kolom wajib: key, type, label, default (True atau False).
+  Kolom text opsional untuk teks di sebelah kotak centang. Jika tidak ada,
+  label digunakan.
+
+dropdown
+  Memilih satu nilai.
+  Kolom wajib: key, type, label, choices (daftar teks), default.
+  Pastikan default termasuk di dalam choices.
+
+multiselect
+  Memilih beberapa nilai dari daftar.
+  Kolom wajib: key, type, label, choices, default.
+  default harus berupa daftar nilai yang juga ada di choices.
+
+number
+  Memasukkan angka melalui kotak angka.
+  Kolom wajib: key, type, label, default.
+  min, max, dan step opsional; nilai UI bawaan adalah 0, 60, dan 0.1.
+
+MENGGUNAKAN PILIHAN DI DALAM SCRIPT
+-----------------------------------
+Nilai pilihan dikumpulkan sebagai dictionary. Cara yang disarankan adalah
+mendefinisikan apply_config(values). Aplikasi memanggil fungsi itu tepat
+sebelum menjalankan script jika fungsi tersebut tersedia.
+
+Contoh:
+
+SETTINGS = {}
+
+def apply_config(values):
+    global SETTINGS
+    SETTINGS = dict(values)
+
+def run(ctx):
+    if SETTINGS.get("enabled", True):
+        ctx.log("Fitur aktif")
+
+    mode = SETTINGS.get("mode", "Normal")
+    delay = float(SETTINGS.get("delay", 1.5))
+    steps = SETTINGS.get("steps", [])
+
+    ctx.log(f"Mode: {mode}")
+    for step in steps:
+        ctx.log(f"Menjalankan: {step}")
+    ctx.wait(delay)
+
+Jangan mengubah konfigurasi secara langsung saat UI dibuka. Terapkan nilainya
+melalui apply_config agar pilihan digunakan saat script mulai. Nilai default
+tersedia walaupun pengguna belum pernah menyimpan konfigurasi.
+
+CONTOH YANG SUDAH ADA: HEAL LOOMIAN
+------------------------------------
+scripts\heal.py menyediakan empat kontrol:
+- Checkbox untuk mengaktifkan klik meja heal.
+- Dropdown profil jeda Normal/Cepat.
+- Multi-select untuk memilih langkah yang dilakukan.
+- Input angka DIALOG_DELAY dalam detik.
+
+Fungsi apply_config di heal.py mengubah nilai DIALOG_DELAY dan menyimpan pilihan
+lain di CONFIG. Fungsi run membaca CONFIG saat dijalankan. Contoh ini dapat
+dijadikan pola untuk script lain.
+
+FORMAT DAN ATURAN FILE JSON
+---------------------------
+Aplikasi menyimpan konfigurasi per nama modul script. Contoh:
+
+{
+  "heal": {
+    "use_table": true,
+    "profile": "Normal",
+    "steps": ["Klik meja", "Tunggu dialog", "Klik Yes"],
+    "DIALOG_DELAY": 1.8
+  }
+}
+
+Nama modul menjadi kunci terluar. Untuk scripts\auto_encounter.py, kuncinya
+adalah "auto_encounter". Key opsi di dalamnya harus sama persis dengan key pada
+CONFIG_OPTIONS. Nilai yang disimpan akan menggantikan default.
+
+File akan dibuat di database\config\script_settings.json. Jangan menghapus
+atau mengganti nama key jika ingin mempertahankan pilihan pengguna. Jika format
+JSON rusak, aplikasi akan memuat default; perbaiki JSON sebelum menyimpan lagi
+agar tidak kehilangan konfigurasi yang sudah ada.
+
+MENAMBAHKAN SCRIPT BARU
+-----------------------
+1. Buat modul di folder scripts.
+2. Definisikan NAME, DESCRIPTION, CONFIG_OPTIONS (jika diperlukan), apply_config
+   (jika script perlu menggunakan pilihan), dan run(ctx).
+3. Daftarkan modul di scripts\__init__.py pada ALL_SCRIPTS.
+4. Jalankan aplikasi, pilih script di Battle, lalu buka ikon Gift_Disc_B.
+5. Ubah pilihan dan mulai script untuk menerapkan konfigurasinya.
+
+CATATAN
+-------
+- Gunakan key yang stabil dan unik dalam tiap script.
+- Pilih default yang aman dan tetap menjaga perilaku script yang diharapkan.
+- Untuk angka, validasi atau batasi nilai lagi di apply_config jika script
+  memerlukan rentang tertentu.
+- Opsi konfigurasi berlaku untuk script yang dipilih saat Start ditekan.

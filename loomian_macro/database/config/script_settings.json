@@ -1,0 +1,12 @@
+{
+  "heal": {
+    "use_table": true,
+    "profile": "Normal",
+    "steps": [
+      "Klik meja",
+      "Tunggu dialog",
+      "Klik Yes"
+    ],
+    "DIALOG_DELAY": 1.8
+  }
+}

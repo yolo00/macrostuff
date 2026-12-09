@@ -4,6 +4,7 @@ import queue
 import time
 import tkinter as tk
 import ctypes
+import json
 from tkinter import ttk
 
 try:
@@ -48,6 +49,10 @@ class App:
             on_status=lambda m: self.events.put(("status", m)),
             on_done=lambda m: self.events.put(("done", m)))
         self.topmost = tk.BooleanVar(value=False)
+        self.normal_geometry = root.geometry()
+        self.compact_mode = False
+        self.config_path = os.path.join(os.path.dirname(__file__), "database", "config", "script_settings.json")
+        self.script_configs = self._load_script_configs()
         self.current_tab = "Battle"
         self._images = {}
         self._build_style()
@@ -76,6 +81,7 @@ class App:
         self._build_log()
         self._build_settings()
         self._build_rally()
+        self._build_script_config_page()
         self.show_tab("Battle")
         self.log("Siap.")
 
@@ -156,11 +162,12 @@ class App:
         for index, script in enumerate(ALL_SCRIPTS):
             card = tk.Frame(self.cards, bg=PANEL, padx=8, pady=7, cursor="hand2")
             card.pack(fill="x", pady=(0, 5))
-            icon = self._images.get("Capture_Disc") if index == 0 else self._images.get("Gift_Disc_B")
+            icon = self._images.get("Gift_Disc_B")
             if icon:
                 icon_label = tk.Label(card, image=icon, bg=PANEL)
                 icon_label.grid(row=0, column=0, rowspan=2, sticky="nw", padx=(0, 7))
                 icon_label.bind("<MouseWheel>", self._scroll_battle)
+                icon_label.bind("<Button-1>", lambda e, i=index: self.open_script_config(i))
             title = tk.Label(card, text=script.NAME, bg=PANEL, fg=TEXT, font=FONT_BOLD, anchor="w")
             title.grid(row=0, column=1, sticky="ew")
             desc = tk.Label(card, text=_description(script), bg=PANEL, fg=MUTED,
@@ -171,6 +178,7 @@ class App:
             for widget in (card, title, desc):
                 widget.bind("<Button-1>", lambda e, i=index: self.select_script(i))
                 widget.bind("<MouseWheel>", self._scroll_battle)
+            card.bind("<Double-Button-1>", lambda e, i=index: self.open_script_config(i))
         if ALL_SCRIPTS:
             self.select_script(0)
 
@@ -207,9 +215,118 @@ class App:
         tk.Label(page, text="Rally", bg=BG, fg=TEXT, font=FONT_BOLD).pack()
         tk.Label(page, text="Belum tersedia", bg=BG, fg=MUTED, font=FONT).pack(pady=3)
 
+    def _load_script_configs(self):
+        try:
+            with open(self.config_path, "r", encoding="utf-8") as file:
+                value = json.load(file)
+            return value if isinstance(value, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def _build_script_config_page(self):
+        page = self.pages["ScriptConfig"] = self._page()
+        page.place(relx=0, rely=0, relwidth=1, relheight=1)
+        header = tk.Frame(page, bg=BG)
+        header.pack(fill="x", pady=(0, 6))
+        ttk.Button(header, text="‹ Kembali", style="Small.TButton",
+                   command=lambda: self.show_tab("Battle")).pack(side="left")
+        self.config_title = tk.Label(header, text="", bg=BG, fg=TEXT, font=FONT_BOLD)
+        self.config_title.pack(side="left", padx=8)
+        self.config_body = tk.Frame(page, bg=PANEL, padx=10, pady=8)
+        self.config_body.pack(fill="both", expand=True)
+
+    def open_script_config(self, index):
+        script = ALL_SCRIPTS[index]
+        self.config_script = script
+        self.current_tab = "Battle"
+        for key, button in self.nav_buttons.items():
+            button.configure(bg=BLUE_DARK if key == "Battle" else "#292929")
+        self.config_title.configure(text=script.NAME)
+        for child in self.config_body.winfo_children():
+            child.destroy()
+        options = getattr(script, "CONFIG_OPTIONS", ())
+        if not options:
+            tk.Label(self.config_body, text="Belum ada konfigurasi.",
+                     bg=PANEL, fg=MUTED, font=FONT).pack(anchor="w")
+        else:
+            stored = self._script_config(script)
+            for spec in options:
+                self._add_config_control(script, spec, stored)
+        self.pages["ScriptConfig"].tkraise()
+
+    def _script_key(self, script):
+        return script.__name__.rsplit(".", 1)[-1]
+
+    def _script_config(self, script):
+        values = {item["key"]: item.get("default") for item in getattr(script, "CONFIG_OPTIONS", ())}
+        values.update(self.script_configs.get(self._script_key(script), {}))
+        return values
+
+    def _save_script_config(self, script, values):
+        self.script_configs[self._script_key(script)] = values
+        try:
+            os.makedirs(os.path.dirname(self.config_path), exist_ok=True)
+            with open(self.config_path, "w", encoding="utf-8") as file:
+                json.dump(self.script_configs, file, ensure_ascii=False, indent=2)
+        except OSError as exc:
+            self.log(f"Gagal menyimpan konfigurasi: {exc}")
+
+    def _add_config_control(self, script, spec, values):
+        key, kind = spec["key"], spec["type"]
+        row = tk.Frame(self.config_body, bg=PANEL)
+        row.pack(fill="x", pady=3)
+        label = tk.Label(row, text=spec["label"], bg=PANEL, fg=TEXT, font=FONT, anchor="w")
+        label.pack(fill="x")
+        value = values.get(key, spec.get("default"))
+        if kind == "checkbox":
+            variable = tk.BooleanVar(value=bool(value))
+            control = tk.Checkbutton(row, text=spec.get("text", spec["label"]),
+                variable=variable, bg=PANEL, fg=TEXT, selectcolor=PANEL_ALT,
+                activebackground=PANEL, activeforeground=TEXT, font=FONT, bd=0,
+                command=lambda: self._store_config_value(script, key, variable.get()))
+            control.pack(anchor="w")
+        elif kind == "dropdown":
+            variable = tk.StringVar(value=value or "")
+            control = ttk.Combobox(row, textvariable=variable, values=spec.get("choices", ()),
+                                   state="readonly", font=FONT)
+            control.pack(fill="x", pady=(2, 0))
+            control.bind("<<ComboboxSelected>>", lambda e: self._store_config_value(script, key, variable.get()))
+        elif kind == "multiselect":
+            control = tk.Listbox(row, selectmode="multiple", exportselection=False, height=min(4, len(spec.get("choices", ()))),
+                bg=PANEL_ALT, fg=TEXT, selectbackground=BLUE_DARK, relief="flat", font=FONT)
+            for item in spec.get("choices", ()):
+                control.insert("end", item)
+            for pos, item in enumerate(spec.get("choices", ())):
+                if item in (value or []):
+                    control.selection_set(pos)
+            control.pack(fill="x", pady=(2, 0))
+            control.bind("<<ListboxSelect>>", lambda e, w=control: self._store_config_value(
+                script, key, [w.get(i) for i in w.curselection()]))
+        elif kind == "number":
+            variable = tk.StringVar(value=str(value if value is not None else spec.get("default", 0)))
+            control = tk.Spinbox(row, from_=spec.get("min", 0), to=spec.get("max", 60),
+                increment=spec.get("step", 0.1), textvariable=variable, bg=PANEL_ALT,
+                fg=TEXT, insertbackground=TEXT, relief="flat", font=FONT)
+            control.pack(fill="x", pady=(2, 0))
+            save_number = lambda e=None: self._store_config_number(script, key, variable.get())
+            control.bind("<FocusOut>", save_number)
+            control.bind("<Return>", save_number)
+
+    def _store_config_value(self, script, key, value):
+        values = self._script_config(script)
+        values[key] = value
+        self._save_script_config(script, values)
+
+    def _store_config_number(self, script, key, value):
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            return
+        self._store_config_value(script, key, number)
+
     def show_tab(self, name):
         self.current_tab = name
-        self.pages[name].tkraise()
+        self.pages["Battle" if name == "ScriptConfig" else name].tkraise()
         for key, button in self.nav_buttons.items():
             button.configure(bg=BLUE_DARK if key == name else "#292929")
 
@@ -278,6 +395,36 @@ class App:
                               command=self.stop if running else self.start)
         for card, title, desc in self.script_widgets:
             card.configure(cursor="arrow" if running else "hand2")
+        if running and self.topmost.get():
+            self._compact_window()
+        elif not running:
+            self._restore_window()
+
+    def _compact_window(self):
+        if self.compact_mode:
+            return
+        self.normal_geometry = self.root.geometry()
+        try:
+            work_bottom = self.root.winfo_screenheight()
+            if os.name == "nt":
+                class RECT(ctypes.Structure):
+                    _fields_ = [("left", ctypes.c_long), ("top", ctypes.c_long),
+                                ("right", ctypes.c_long), ("bottom", ctypes.c_long)]
+                rect = RECT()
+                if ctypes.windll.user32.SystemParametersInfoW(0x0030, 0, ctypes.byref(rect), 0):
+                    work_bottom = rect.bottom
+            self.root.geometry(f"450x220+0+{max(0, work_bottom - 220)}")
+            self.compact_mode = True
+        except (AttributeError, OSError, tk.TclError):
+            pass
+
+    def _restore_window(self):
+        if self.compact_mode:
+            try:
+                self.root.geometry(self.normal_geometry)
+            except tk.TclError:
+                pass
+            self.compact_mode = False
 
     def start(self):
         if self.runner.running:
@@ -287,9 +434,14 @@ class App:
             return
         script = ALL_SCRIPTS[self.selected_script]
         self.show_tab("Log")
+        if hasattr(script, "apply_config"):
+            script.apply_config(self._script_config(script))
+        if self.topmost.get():
+            self._compact_window()
         if self.topmost.get() and self._window_covers_script(script):
             self.topmost.set(False)
             self._apply_topmost()
+            self._restore_window()
             self.log("Always on top dimatikan: jendela menutupi area yang dipakai script.")
         self._set_running(True)
         self.log(f"Start: {script.NAME}")
