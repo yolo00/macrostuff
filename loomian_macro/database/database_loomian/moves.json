@@ -1,0 +1,4443 @@
+[
+  {
+    "id": 1,
+    "name": "Accelerate",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 2,
+    "name": "Adaptive Assault",
+    "element_id": null,
+    "category": "various",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 35,
+    "element_name_raw": "Various"
+  },
+  {
+    "id": 3,
+    "name": "Aggravate",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 30,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 4,
+    "name": "Aim",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 5,
+    "name": "Air Blade",
+    "element_id": 8,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 6,
+    "name": "Air Shot",
+    "element_id": 8,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 7,
+    "name": "Air Whip",
+    "element_id": 8,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 8,
+    "name": "Airstrike",
+    "element_id": 12,
+    "category": "ranged",
+    "power": 125,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 9,
+    "name": "All or Nothing",
+    "element_id": 15,
+    "category": "melee",
+    "power": 150,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 10,
+    "name": "Ancient Roar",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 50,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 11,
+    "name": "Apparition",
+    "element_id": 14,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": null,
+    "energy_cost": 55,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 12,
+    "name": "Aqua Jaws",
+    "element_id": 2,
+    "category": "melee",
+    "power": 65,
+    "accuracy": 90,
+    "energy_cost": 38
+  },
+  {
+    "id": 13,
+    "name": "Armor Down",
+    "element_id": 12,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 14,
+    "name": "Augment",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 15,
+    "name": "Aura Burst",
+    "element_id": 15,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 16,
+    "name": "Baffle",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 50,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 17,
+    "name": "Bag of Tricks",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 18,
+    "name": "Bait",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 30,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 19,
+    "name": "Bamboozle",
+    "element_id": 5,
+    "category": "melee",
+    "power": 60,
+    "accuracy": null,
+    "energy_cost": 26,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 20,
+    "name": "Banana Slam",
+    "element_id": 15,
+    "category": "melee",
+    "power": 95,
+    "accuracy": null,
+    "energy_cost": 55,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 21,
+    "name": "Banana Split",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 100,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 22,
+    "name": "Bane of Haste",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 23,
+    "name": "Bane of Wielding",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 24,
+    "name": "Baneful Bash",
+    "element_id": 11,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 25,
+    "name": "Baneful Gnash",
+    "element_id": 11,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 26,
+    "name": "Barb Trap",
+    "element_id": 11,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 27,
+    "name": "Barbs",
+    "element_id": 12,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 20,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 28,
+    "name": "Barter",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 29,
+    "name": "Bash",
+    "element_id": 12,
+    "category": "melee",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 30,
+    "name": "Battering Ram",
+    "element_id": 9,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 31,
+    "name": "Battle Chime",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 32,
+    "name": "Battle Horn",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 30,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 33,
+    "name": "Beast's Slumber",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 65,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 34,
+    "name": "Bequeath",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 35,
+    "name": "Binding Oath",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 36,
+    "name": "Bitter Cold",
+    "element_id": 6,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 35,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 37,
+    "name": "Blaze Chomp",
+    "element_id": 1,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 38,
+    "name": "Blaze of Glory",
+    "element_id": 1,
+    "category": "melee",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 39,
+    "name": "Blaze Punch",
+    "element_id": 1,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 40,
+    "name": "Blaze Rush",
+    "element_id": 1,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 41,
+    "name": "Blindspot Batter",
+    "element_id": 4,
+    "category": "melee",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 38
+  },
+  {
+    "id": 42,
+    "name": "Blood Drain",
+    "element_id": 5,
+    "category": "melee",
+    "power": 20,
+    "accuracy": 90,
+    "energy_cost": 30
+  },
+  {
+    "id": 43,
+    "name": "Bloodmeal",
+    "element_id": 9,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 44,
+    "name": "Bludgeon",
+    "element_id": 15,
+    "category": "melee",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 45,
+    "name": "Bluster Burst",
+    "element_id": 8,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 46,
+    "name": "Body Crash",
+    "element_id": 15,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 47,
+    "name": "Body Slam",
+    "element_id": 17,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 48,
+    "name": "Boiling Press",
+    "element_id": 1,
+    "category": "melee",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 49,
+    "name": "Bone Crunch",
+    "element_id": 11,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 46
+  },
+  {
+    "id": 50,
+    "name": "Boom Bash",
+    "element_id": 15,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 51,
+    "name": "Boulder Blast",
+    "element_id": 10,
+    "category": "ranged",
+    "power": 25,
+    "accuracy": 90,
+    "energy_cost": 25
+  },
+  {
+    "id": 52,
+    "name": "Brace",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 15,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 53,
+    "name": "Brain Exercise",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 54,
+    "name": "Brain Freeze",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 44
+  },
+  {
+    "id": 55,
+    "name": "Brainwash",
+    "element_id": 16,
+    "category": "ranged",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 24
+  },
+  {
+    "id": 56,
+    "name": "Brawn Boost",
+    "element_id": 15,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 57,
+    "name": "Briar Block",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 58,
+    "name": "Buck Up",
+    "element_id": 15,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 20,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 59,
+    "name": "Bug Bite",
+    "element_id": 9,
+    "category": "melee",
+    "power": 30,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 60,
+    "name": "Bulk Up",
+    "element_id": 15,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 61,
+    "name": "Burn True",
+    "element_id": 1,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 48
+  },
+  {
+    "id": 62,
+    "name": "Burn Up",
+    "element_id": 1,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 63,
+    "name": "Burrow",
+    "element_id": 10,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 15,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 64,
+    "name": "Bush Whack",
+    "element_id": 3,
+    "category": "melee",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 65,
+    "name": "Calamitous Crash",
+    "element_id": 5,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 66,
+    "name": "Canister Burst",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 25,
+    "accuracy": 95,
+    "energy_cost": 35
+  },
+  {
+    "id": 67,
+    "name": "Capriole",
+    "element_id": 10,
+    "category": "melee",
+    "power": 105,
+    "accuracy": 85,
+    "energy_cost": 52
+  },
+  {
+    "id": 68,
+    "name": "Carnivorous Snap",
+    "element_id": 3,
+    "category": "melee",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 69,
+    "name": "Cerebral Slash",
+    "element_id": 16,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 70,
+    "name": "Charade",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 71,
+    "name": "Charred Claws",
+    "element_id": 1,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 72,
+    "name": "Chase Down",
+    "element_id": 17,
+    "category": "melee",
+    "power": 50,
+    "accuracy": null,
+    "energy_cost": 30,
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 73,
+    "name": "Chilly Chomp",
+    "element_id": 6,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 74,
+    "name": "Chomp",
+    "element_id": 5,
+    "category": "melee",
+    "power": 45,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 75,
+    "name": "Chop",
+    "element_id": 15,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 90,
+    "energy_cost": 30
+  },
+  {
+    "id": 76,
+    "name": "Clamp",
+    "element_id": 12,
+    "category": "melee",
+    "power": 45,
+    "accuracy": 100,
+    "energy_cost": 22
+  },
+  {
+    "id": 77,
+    "name": "Clamp Claw",
+    "element_id": 9,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 78,
+    "name": "Clawber",
+    "element_id": 15,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 79,
+    "name": "Clay Slap",
+    "element_id": 10,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 80,
+    "name": "Clean Up",
+    "element_id": 12,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 81,
+    "name": "Climate Cannon",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 82,
+    "name": "Coconut Bomb",
+    "element_id": 3,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 83,
+    "name": "Complete Demolition",
+    "element_id": 12,
+    "category": "melee",
+    "power": 150,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 84,
+    "name": "Conclusion",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 85,
+    "name": "Confound",
+    "element_id": 13,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 18
+  },
+  {
+    "id": 86,
+    "name": "Corrode",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 24
+  },
+  {
+    "id": 87,
+    "name": "Cosmic Chime",
+    "element_id": 12,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": 100,
+    "energy_cost": 58
+  },
+  {
+    "id": 88,
+    "name": "Counter Assault",
+    "element_id": 15,
+    "category": "melee",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 89,
+    "name": "Counter Poise",
+    "element_id": 9,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 90,
+    "name": "Counter Stance",
+    "element_id": 15,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 91,
+    "name": "Cyclone Slam",
+    "element_id": 8,
+    "category": "melee",
+    "power": 60,
+    "accuracy": null,
+    "energy_cost": 26,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 92,
+    "name": "Cyclone Vortex",
+    "element_id": 8,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 80,
+    "energy_cost": 52
+  },
+  {
+    "id": 93,
+    "name": "Dark Surge",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 94,
+    "name": "Dart Burst",
+    "element_id": 12,
+    "category": "ranged",
+    "power": 15,
+    "accuracy": 85,
+    "energy_cost": 40
+  },
+  {
+    "id": 95,
+    "name": "Dawdle",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 10,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 96,
+    "name": "Daydream",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 0,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 97,
+    "name": "Dazzling Barrage",
+    "element_id": 4,
+    "category": "melee",
+    "power": 25,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 98,
+    "name": "Deep Freeze",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 99,
+    "name": "Dino Claws",
+    "element_id": 13,
+    "category": "melee",
+    "power": 45,
+    "accuracy": 100,
+    "energy_cost": 24
+  },
+  {
+    "id": 100,
+    "name": "Discipline",
+    "element_id": 15,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 101,
+    "name": "Discordance",
+    "element_id": 9,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 102,
+    "name": "Disperse",
+    "element_id": 4,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 103,
+    "name": "Dissipate",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 45,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 104,
+    "name": "Dissonant Chord",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 105,
+    "name": "Dive Bomb",
+    "element_id": 5,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 90,
+    "energy_cost": 26
+  },
+  {
+    "id": 106,
+    "name": "Dodge",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 107,
+    "name": "Double Beat",
+    "element_id": 8,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 90,
+    "energy_cost": 40
+  },
+  {
+    "id": 108,
+    "name": "Double Sting",
+    "element_id": 9,
+    "category": "melee",
+    "power": 25,
+    "accuracy": 100,
+    "energy_cost": 28
+  },
+  {
+    "id": 109,
+    "name": "Double Swipe",
+    "element_id": 15,
+    "category": "melee",
+    "power": 50,
+    "accuracy": 90,
+    "energy_cost": 45
+  },
+  {
+    "id": 110,
+    "name": "Double Whack",
+    "element_id": 12,
+    "category": "melee",
+    "power": 35,
+    "accuracy": 90,
+    "energy_cost": 34
+  },
+  {
+    "id": 111,
+    "name": "Douse",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 112,
+    "name": "Downpour",
+    "element_id": 2,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 113,
+    "name": "Draco Beam",
+    "element_id": 13,
+    "category": "ranged",
+    "power": 130,
+    "accuracy": 90,
+    "energy_cost": 60
+  },
+  {
+    "id": 114,
+    "name": "Dragon Horn",
+    "element_id": 13,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 80,
+    "energy_cost": 50
+  },
+  {
+    "id": 115,
+    "name": "Driving Force",
+    "element_id": 15,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 116,
+    "name": "Drudge",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 117,
+    "name": "Dual Frostblade",
+    "element_id": 6,
+    "category": "melee",
+    "power": 50,
+    "accuracy": 90,
+    "energy_cost": 50
+  },
+  {
+    "id": 118,
+    "name": "Déjà Vu",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 30,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 119,
+    "name": "Ear Slap",
+    "element_id": 17,
+    "category": "melee",
+    "power": 15,
+    "accuracy": 85,
+    "energy_cost": 18
+  },
+  {
+    "id": 120,
+    "name": "Earthquake",
+    "element_id": 10,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 121,
+    "name": "Eerie Stare",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 122,
+    "name": "Egg Lob",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": 100,
+    "energy_cost": 46
+  },
+  {
+    "id": 123,
+    "name": "Egg Onslaught",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 125,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 124,
+    "name": "Egg Storm",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 52
+  },
+  {
+    "id": 125,
+    "name": "Electro Blast",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 125,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 126,
+    "name": "Electro-Punch",
+    "element_id": 7,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 127,
+    "name": "Electroburst",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": 90,
+    "energy_cost": 54
+  },
+  {
+    "id": 128,
+    "name": "Elemental Burst",
+    "element_id": 13,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 129,
+    "name": "Empathize",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 130,
+    "name": "Emulate",
+    "element_id": 14,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 131,
+    "name": "Enamor",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 132,
+    "name": "Energize",
+    "element_id": 7,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 133,
+    "name": "Energy Break",
+    "element_id": 13,
+    "category": "ranged",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 54
+  },
+  {
+    "id": 134,
+    "name": "Energy Surge",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 135,
+    "name": "Eruption",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 125,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 136,
+    "name": "Examine",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 15,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 137,
+    "name": "Expert Onslaught",
+    "element_id": null,
+    "category": "various",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 40,
+    "element_name_raw": "Various"
+  },
+  {
+    "id": 138,
+    "name": "Explosion",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 200,
+    "accuracy": 100,
+    "energy_cost": 75
+  },
+  {
+    "id": 139,
+    "name": "Fade Away",
+    "element_id": 14,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 140,
+    "name": "Far Enchantment",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 141,
+    "name": "Fiery Fondant",
+    "element_id": 1,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 142,
+    "name": "Final Ruse",
+    "element_id": 14,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 143,
+    "name": "Fire Breath",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 144,
+    "name": "Fire Slam",
+    "element_id": 1,
+    "category": "melee",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 26
+  },
+  {
+    "id": 145,
+    "name": "Flabbergast",
+    "element_id": 16,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 146,
+    "name": "Flaming Kick",
+    "element_id": 1,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 90,
+    "energy_cost": 40
+  },
+  {
+    "id": 147,
+    "name": "Flare",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 148,
+    "name": "Flare Blast",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 80,
+    "energy_cost": 60
+  },
+  {
+    "id": 149,
+    "name": "Flash",
+    "element_id": 4,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 150,
+    "name": "Flash 'n Flee",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 151,
+    "name": "Flash Pulse",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 85,
+    "accuracy": 90,
+    "energy_cost": 42
+  },
+  {
+    "id": 152,
+    "name": "Flora Blast",
+    "element_id": 3,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 153,
+    "name": "Flurry",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 22
+  },
+  {
+    "id": 154,
+    "name": "Focus Beam",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 155,
+    "name": "Forged Claws",
+    "element_id": 12,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 80,
+    "energy_cost": 52
+  },
+  {
+    "id": 156,
+    "name": "Foul Chant",
+    "element_id": 16,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 70,
+    "energy_cost": 45
+  },
+  {
+    "id": 157,
+    "name": "Fountain Beam",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 158,
+    "name": "Frightful Surprise",
+    "element_id": 14,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 100,
+    "energy_cost": 0
+  },
+  {
+    "id": 159,
+    "name": "Frigid Frenzy",
+    "element_id": 6,
+    "category": "melee",
+    "power": 25,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 160,
+    "name": "Frost Beam",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 161,
+    "name": "Frost Blast",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 80,
+    "energy_cost": 60
+  },
+  {
+    "id": 162,
+    "name": "Frost Breath",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 38
+  },
+  {
+    "id": 163,
+    "name": "Frost Punch",
+    "element_id": 6,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 164,
+    "name": "Frostspine Surge",
+    "element_id": 6,
+    "category": "melee",
+    "power": 125,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 165,
+    "name": "Fulgur Fangs",
+    "element_id": 7,
+    "category": "melee",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 166,
+    "name": "Fungus Curse",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 167,
+    "name": "Fusion Barrage",
+    "element_id": null,
+    "category": "various",
+    "power": 25,
+    "accuracy": null,
+    "energy_cost": 0,
+    "element_name_raw": "Various",
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 168,
+    "name": "Gain Drain",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 30,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 169,
+    "name": "Gale Force",
+    "element_id": 8,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 170,
+    "name": "Gamma Pulse",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 171,
+    "name": "Geyser",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 172,
+    "name": "Ghostly Howl",
+    "element_id": 14,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": null,
+    "energy_cost": 38,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 173,
+    "name": "Give Up",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 1,
+    "accuracy": 100,
+    "energy_cost": 0
+  },
+  {
+    "id": 174,
+    "name": "Gloom Fangs",
+    "element_id": 5,
+    "category": "melee",
+    "power": 75,
+    "accuracy": 90,
+    "energy_cost": 36
+  },
+  {
+    "id": 175,
+    "name": "Gloominous Fangs",
+    "element_id": 17,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 46
+  },
+  {
+    "id": 176,
+    "name": "Gloominous Roar",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 46
+  },
+  {
+    "id": 177,
+    "name": "Glow Beam",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 130,
+    "accuracy": 90,
+    "energy_cost": 60
+  },
+  {
+    "id": 178,
+    "name": "Gnarly Gash",
+    "element_id": 5,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 179,
+    "name": "Gnaw",
+    "element_id": 17,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 180,
+    "name": "Gobble Goop",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 181,
+    "name": "Goop Spout",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 35,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 182,
+    "name": "Graffiti",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 90,
+    "energy_cost": 50
+  },
+  {
+    "id": 183,
+    "name": "Grapple Grip",
+    "element_id": 17,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 184,
+    "name": "Growl",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 10,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 185,
+    "name": "Gulp",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 186,
+    "name": "Gust",
+    "element_id": 8,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 40,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 187,
+    "name": "Harmonious Chord",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 188,
+    "name": "Harrow",
+    "element_id": 14,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 189,
+    "name": "Harvest",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 72,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 190,
+    "name": "Hasten",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 191,
+    "name": "Hazy Shroud",
+    "element_id": 14,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 192,
+    "name": "Headbutt",
+    "element_id": 17,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 193,
+    "name": "Health Gift",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 194,
+    "name": "Heart Break",
+    "element_id": 15,
+    "category": "melee",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 195,
+    "name": "Heat Wave",
+    "element_id": 1,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 196,
+    "name": "Heavy Bash",
+    "element_id": 12,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 197,
+    "name": "Heedless Rush",
+    "element_id": 2,
+    "category": "melee",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 198,
+    "name": "Hellstorm",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 199,
+    "name": "Herbal Remedy",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 70,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 200,
+    "name": "High-Pitch Screech",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 201,
+    "name": "Holy Slash",
+    "element_id": 12,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 202,
+    "name": "Hoodwink",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 35,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 203,
+    "name": "Hook Wave",
+    "element_id": 15,
+    "category": "ranged",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 204,
+    "name": "Hop Kick",
+    "element_id": 15,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 90,
+    "energy_cost": 30
+  },
+  {
+    "id": 205,
+    "name": "Horn-Dashi",
+    "element_id": 15,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 206,
+    "name": "Hullabaloo",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 207,
+    "name": "Hydro Blast",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 80,
+    "energy_cost": 60
+  },
+  {
+    "id": 208,
+    "name": "Hydro Slash",
+    "element_id": 2,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 209,
+    "name": "Hyper Blitz",
+    "element_id": 10,
+    "category": "melee",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 85
+  },
+  {
+    "id": 210,
+    "name": "Hyper Sting",
+    "element_id": 4,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 211,
+    "name": "Hypnotize",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 40,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 212,
+    "name": "Ice Hammer",
+    "element_id": 6,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 213,
+    "name": "Icicle Fangs",
+    "element_id": 6,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 214,
+    "name": "Icicle Trap",
+    "element_id": 6,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 45,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 215,
+    "name": "Icicle Tremor",
+    "element_id": 6,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 216,
+    "name": "Ill Will",
+    "element_id": 17,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 217,
+    "name": "Impersonate",
+    "element_id": 14,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 45,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 218,
+    "name": "Incinerate",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 130,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 219,
+    "name": "Insist",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 220,
+    "name": "Jet Stream",
+    "element_id": 8,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 221,
+    "name": "Jolt",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 222,
+    "name": "Judgement",
+    "element_id": 16,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 223,
+    "name": "Jump Start",
+    "element_id": 7,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 224,
+    "name": "Junglejutsu",
+    "element_id": 15,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 225,
+    "name": "Kindled Rage",
+    "element_id": 1,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 226,
+    "name": "Landslide",
+    "element_id": 10,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 227,
+    "name": "Lash Out",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 140,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 228,
+    "name": "Last Laugh",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 229,
+    "name": "Lava Slash",
+    "element_id": 1,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 230,
+    "name": "Leaf Barrage",
+    "element_id": 3,
+    "category": "ranged",
+    "power": 65,
+    "accuracy": 90,
+    "energy_cost": 30
+  },
+  {
+    "id": 231,
+    "name": "Life Drain",
+    "element_id": 3,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 48
+  },
+  {
+    "id": 232,
+    "name": "Light Dash",
+    "element_id": 4,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 233,
+    "name": "Lightspeed Ray",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 234,
+    "name": "Luminous Roar",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 90,
+    "energy_cost": 36
+  },
+  {
+    "id": 235,
+    "name": "Lunge",
+    "element_id": 9,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 236,
+    "name": "Luster Loot",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 237,
+    "name": "Magma Block",
+    "element_id": 1,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 238,
+    "name": "Magma Burst",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 239,
+    "name": "Magnify",
+    "element_id": 4,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 240,
+    "name": "Mandible Crusher",
+    "element_id": 12,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 80,
+    "energy_cost": 54
+  },
+  {
+    "id": 241,
+    "name": "Maroon",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 242,
+    "name": "Marsh Wave",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 243,
+    "name": "Mass Impact",
+    "element_id": 12,
+    "category": "melee",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 45,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 244,
+    "name": "Mega Chomp",
+    "element_id": 5,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 245,
+    "name": "Mega Kick",
+    "element_id": 15,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 90,
+    "energy_cost": 45
+  },
+  {
+    "id": 246,
+    "name": "Mega Punch",
+    "element_id": 15,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 247,
+    "name": "Meltdown",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 248,
+    "name": "Memorize",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 249,
+    "name": "Metal Blast",
+    "element_id": 12,
+    "category": "ranged",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 42
+  },
+  {
+    "id": 250,
+    "name": "Metal Shriek",
+    "element_id": 12,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 251,
+    "name": "Metal Swipes",
+    "element_id": 12,
+    "category": "melee",
+    "power": 20,
+    "accuracy": 95,
+    "energy_cost": 20
+  },
+  {
+    "id": 252,
+    "name": "Meteor Crash",
+    "element_id": 13,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 253,
+    "name": "Meteor Smash",
+    "element_id": 13,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 254,
+    "name": "Mind Drain",
+    "element_id": 16,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 48
+  },
+  {
+    "id": 255,
+    "name": "Mind's Eye",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 15,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 256,
+    "name": "Miracle Beam",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 257,
+    "name": "Molt",
+    "element_id": 9,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 258,
+    "name": "Muck Blast",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 259,
+    "name": "Muck Buck",
+    "element_id": 10,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 260,
+    "name": "Mud Spatter",
+    "element_id": 10,
+    "category": "ranged",
+    "power": 55,
+    "accuracy": 100,
+    "energy_cost": 30
+  },
+  {
+    "id": 261,
+    "name": "Mudslide",
+    "element_id": 10,
+    "category": "ranged",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 262,
+    "name": "Mystic Breeze",
+    "element_id": 9,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 30
+  },
+  {
+    "id": 263,
+    "name": "Nab",
+    "element_id": 17,
+    "category": "melee",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 264,
+    "name": "Nature's Force",
+    "element_id": 3,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 265,
+    "name": "Nature's Rage",
+    "element_id": 3,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 266,
+    "name": "Near Enchantment",
+    "element_id": 13,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 267,
+    "name": "Nosedive",
+    "element_id": 8,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 268,
+    "name": "Nova Blast",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 52
+  },
+  {
+    "id": 269,
+    "name": "Oil Leak",
+    "element_id": 11,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 270,
+    "name": "Oppress",
+    "element_id": 14,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 271,
+    "name": "Out of Order",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 150,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 272,
+    "name": "Outburst",
+    "element_id": 13,
+    "category": "melee",
+    "power": 125,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 273,
+    "name": "Overconsume",
+    "element_id": 11,
+    "category": "melee",
+    "power": 110,
+    "accuracy": 100,
+    "energy_cost": 30
+  },
+  {
+    "id": 274,
+    "name": "Paint Shower",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 275,
+    "name": "Parasitize",
+    "element_id": 9,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 276,
+    "name": "Parasomnia",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 277,
+    "name": "Peace of Mind",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 278,
+    "name": "Pebble Toss",
+    "element_id": 10,
+    "category": "ranged",
+    "power": 30,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 279,
+    "name": "Peck",
+    "element_id": 8,
+    "category": "melee",
+    "power": 35,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 280,
+    "name": "Pep Jab",
+    "element_id": 15,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 281,
+    "name": "Pepper Burst",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 35,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 282,
+    "name": "Peppermint Breath",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 283,
+    "name": "Perch",
+    "element_id": 8,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 72,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 284,
+    "name": "Pester",
+    "element_id": 9,
+    "category": "ranged",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 32
+  },
+  {
+    "id": 285,
+    "name": "Pestilence",
+    "element_id": 9,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 286,
+    "name": "Petal Pummel",
+    "element_id": 3,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 287,
+    "name": "Phantom Blast",
+    "element_id": 14,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 80,
+    "energy_cost": 60
+  },
+  {
+    "id": 288,
+    "name": "Phantom Slash",
+    "element_id": 14,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 289,
+    "name": "Pheroblast",
+    "element_id": 9,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 290,
+    "name": "Phoenix Flame",
+    "element_id": 1,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 0,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 291,
+    "name": "Photosynthesis",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 72,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 292,
+    "name": "Piercing Drive",
+    "element_id": 2,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 90,
+    "energy_cost": 40
+  },
+  {
+    "id": 293,
+    "name": "Pile Bunker",
+    "element_id": 1,
+    "category": "melee",
+    "power": 20,
+    "accuracy": 90,
+    "energy_cost": 42
+  },
+  {
+    "id": 294,
+    "name": "Pilfer",
+    "element_id": 5,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 32
+  },
+  {
+    "id": 295,
+    "name": "Pine Shot",
+    "element_id": 3,
+    "category": "ranged",
+    "power": 25,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 296,
+    "name": "Plunge",
+    "element_id": 2,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 297,
+    "name": "Poison",
+    "element_id": 11,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 298,
+    "name": "Poison Barbs",
+    "element_id": 11,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 299,
+    "name": "Pounce",
+    "element_id": 17,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 300,
+    "name": "Power Draw",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 301,
+    "name": "Power Focus",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 302,
+    "name": "Power Siphon",
+    "element_id": 7,
+    "category": "melee",
+    "power": 20,
+    "accuracy": 90,
+    "energy_cost": 32
+  },
+  {
+    "id": 303,
+    "name": "Power Surge",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 304,
+    "name": "Precision Bolt",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": null,
+    "energy_cost": 26,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 305,
+    "name": "Preemptive Strike",
+    "element_id": 15,
+    "category": "melee",
+    "power": 20,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 306,
+    "name": "Primal Slash",
+    "element_id": 13,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 307,
+    "name": "Provoke",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 308,
+    "name": "Psychal Chomp",
+    "element_id": 16,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 309,
+    "name": "Psychal Slap",
+    "element_id": 16,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 310,
+    "name": "Psycho Blast",
+    "element_id": 16,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 311,
+    "name": "Punch",
+    "element_id": 15,
+    "category": "melee",
+    "power": 45,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 312,
+    "name": "Pyrokinesis",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 38
+  },
+  {
+    "id": 313,
+    "name": "Quick Pounce",
+    "element_id": 17,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 314,
+    "name": "Quick Punch",
+    "element_id": 15,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 315,
+    "name": "Quicksand",
+    "element_id": 10,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 316,
+    "name": "Radiant Forecast",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 100,
+    "energy_cost": 44
+  },
+  {
+    "id": 317,
+    "name": "Radiant Rush",
+    "element_id": 4,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 90,
+    "energy_cost": 50
+  },
+  {
+    "id": 318,
+    "name": "Raging Flame",
+    "element_id": 1,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 35,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 319,
+    "name": "Raging Howl",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 320,
+    "name": "Raging Tackle",
+    "element_id": 17,
+    "category": "melee",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 321,
+    "name": "Rainbow Blast",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 322,
+    "name": "Rancorous Rollout",
+    "element_id": 5,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 44
+  },
+  {
+    "id": 323,
+    "name": "Rant",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 65,
+    "accuracy": 90,
+    "energy_cost": 32
+  },
+  {
+    "id": 324,
+    "name": "Rapid Fire",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 20,
+    "accuracy": 95,
+    "energy_cost": 32
+  },
+  {
+    "id": 325,
+    "name": "Razor Slash",
+    "element_id": 12,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 326,
+    "name": "Recharge",
+    "element_id": 7,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 327,
+    "name": "Recycle",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 328,
+    "name": "Reflection Burst",
+    "element_id": 12,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 329,
+    "name": "Rejuvenate",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 72,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 330,
+    "name": "Repeating Tune",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 25,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 331,
+    "name": "Reservoir Deluge",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 332,
+    "name": "Resonate",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 333,
+    "name": "Return to Sender",
+    "element_id": 16,
+    "category": "ranged",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 334,
+    "name": "Revival",
+    "element_id": 14,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 72,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 335,
+    "name": "Revolution",
+    "element_id": 5,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 336,
+    "name": "Rock Slide",
+    "element_id": 10,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 337,
+    "name": "Rocket Jab",
+    "element_id": 12,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 338,
+    "name": "Rogue Assault",
+    "element_id": 15,
+    "category": "melee",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 339,
+    "name": "Rough Up",
+    "element_id": 15,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 340,
+    "name": "Ruffled Feathers",
+    "element_id": 8,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 341,
+    "name": "Ruthless Feast",
+    "element_id": 12,
+    "category": "melee",
+    "power": 35,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 342,
+    "name": "Safeguard",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 35,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 343,
+    "name": "Sap Plant",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 30,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 344,
+    "name": "Savage Greed",
+    "element_id": 13,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 90,
+    "energy_cost": 52
+  },
+  {
+    "id": 345,
+    "name": "Savage Horn",
+    "element_id": 9,
+    "category": "melee",
+    "power": 120,
+    "accuracy": 85,
+    "energy_cost": 60
+  },
+  {
+    "id": 346,
+    "name": "Scapegoat",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 20,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 347,
+    "name": "Scavenge",
+    "element_id": 8,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 32
+  },
+  {
+    "id": 348,
+    "name": "Sea Song",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 349,
+    "name": "Searing Steel",
+    "element_id": 12,
+    "category": "melee",
+    "power": 85,
+    "accuracy": 100,
+    "energy_cost": 48
+  },
+  {
+    "id": 350,
+    "name": "Second Wind",
+    "element_id": 8,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 0,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 351,
+    "name": "Serene Gift",
+    "element_id": 16,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 72,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 352,
+    "name": "Shadow Lurk",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 55,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 353,
+    "name": "Shadow Pulse",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 354,
+    "name": "Shadow Sprint",
+    "element_id": 14,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 355,
+    "name": "Shadowbox",
+    "element_id": 15,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 356,
+    "name": "Shard Storm",
+    "element_id": 12,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": 90,
+    "energy_cost": 55
+  },
+  {
+    "id": 357,
+    "name": "Sharpen",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 358,
+    "name": "Shatter",
+    "element_id": 14,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 90,
+    "energy_cost": 50
+  },
+  {
+    "id": 359,
+    "name": "Shell Bash",
+    "element_id": 2,
+    "category": "melee",
+    "power": 110,
+    "accuracy": 100,
+    "energy_cost": 56
+  },
+  {
+    "id": 360,
+    "name": "Shell Shrapnel",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 100,
+    "energy_cost": 56
+  },
+  {
+    "id": 361,
+    "name": "Shine",
+    "element_id": 4,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 362,
+    "name": "Shrewd Blast",
+    "element_id": 13,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": null,
+    "energy_cost": 42,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 363,
+    "name": "Shriek",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 364,
+    "name": "Singe",
+    "element_id": 1,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 365,
+    "name": "Sinister Shackles",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 366,
+    "name": "Skilled Swipe",
+    "element_id": 12,
+    "category": "melee",
+    "power": 20,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 367,
+    "name": "Skulk",
+    "element_id": 14,
+    "category": "ranged",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 30,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 368,
+    "name": "Slap Down",
+    "element_id": 5,
+    "category": "melee",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 369,
+    "name": "Slash",
+    "element_id": 17,
+    "category": "melee",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 370,
+    "name": "Sleet Shot",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 55,
+    "accuracy": 95,
+    "energy_cost": 28
+  },
+  {
+    "id": 371,
+    "name": "Slime",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 28
+  },
+  {
+    "id": 372,
+    "name": "Slumber",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 373,
+    "name": "Snore Spores",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 40,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 374,
+    "name": "Snot Shot",
+    "element_id": 6,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 30
+  },
+  {
+    "id": 375,
+    "name": "Snowdozer",
+    "element_id": 6,
+    "category": "melee",
+    "power": 30,
+    "accuracy": 90,
+    "energy_cost": 24
+  },
+  {
+    "id": 376,
+    "name": "Soft Water",
+    "element_id": 2,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 377,
+    "name": "Solar Punch",
+    "element_id": 4,
+    "category": "melee",
+    "power": 100,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 378,
+    "name": "Soul Drain",
+    "element_id": 5,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 379,
+    "name": "Soul Harvest",
+    "element_id": 14,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 30
+  },
+  {
+    "id": 380,
+    "name": "Soul Storm",
+    "element_id": 14,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 381,
+    "name": "Spare",
+    "element_id": 17,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 382,
+    "name": "Spectral Burst",
+    "element_id": 14,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 383,
+    "name": "Spike Rush",
+    "element_id": 6,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 384,
+    "name": "Spit",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 385,
+    "name": "Spit Out",
+    "element_id": 17,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 386,
+    "name": "Spite",
+    "element_id": 14,
+    "category": "ranged",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 40,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 387,
+    "name": "Splitting Headache",
+    "element_id": 16,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 388,
+    "name": "Spray",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 389,
+    "name": "Spring-Loaded Smash",
+    "element_id": 17,
+    "category": "melee",
+    "power": 100,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 390,
+    "name": "Square One",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 30,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 391,
+    "name": "Squawk",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 10,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 392,
+    "name": "Stalk",
+    "element_id": 17,
+    "category": "melee",
+    "power": 80,
+    "accuracy": null,
+    "energy_cost": 40,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 393,
+    "name": "Stampede",
+    "element_id": 17,
+    "category": "melee",
+    "power": 30,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 394,
+    "name": "Stare",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 10,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 395,
+    "name": "Startle",
+    "element_id": 14,
+    "category": "melee",
+    "power": 30,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 396,
+    "name": "Static Shock",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 20
+  },
+  {
+    "id": 397,
+    "name": "Static Spores",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 398,
+    "name": "Stealth Assault",
+    "element_id": 9,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 399,
+    "name": "Steel Crusher",
+    "element_id": 12,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 90,
+    "energy_cost": 50
+  },
+  {
+    "id": 400,
+    "name": "Steel Grit",
+    "element_id": 12,
+    "category": "melee",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 40,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 401,
+    "name": "Steel Trap",
+    "element_id": 12,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 402,
+    "name": "Steelspine Surge",
+    "element_id": 12,
+    "category": "melee",
+    "power": 125,
+    "accuracy": null,
+    "energy_cost": 0,
+    "accuracy_raw": "Sure Hit"
+  },
+  {
+    "id": 403,
+    "name": "Sting",
+    "element_id": 11,
+    "category": "melee",
+    "power": 15,
+    "accuracy": 100,
+    "energy_cost": 10
+  },
+  {
+    "id": 404,
+    "name": "Storm Summon",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 46
+  },
+  {
+    "id": 405,
+    "name": "Stratagem",
+    "element_id": 16,
+    "category": "ranged",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 406,
+    "name": "Strategic Surge",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 407,
+    "name": "Stretch",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 15,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 408,
+    "name": "Strike",
+    "element_id": 17,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 15
+  },
+  {
+    "id": 409,
+    "name": "Stun",
+    "element_id": 7,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 35,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 410,
+    "name": "Stupefy",
+    "element_id": 14,
+    "category": "ranged",
+    "power": 30,
+    "accuracy": 100,
+    "energy_cost": 25
+  },
+  {
+    "id": 411,
+    "name": "Submerge",
+    "element_id": 2,
+    "category": "melee",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 30
+  },
+  {
+    "id": 412,
+    "name": "Summon",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 413,
+    "name": "Swat",
+    "element_id": 15,
+    "category": "melee",
+    "power": 45,
+    "accuracy": 100,
+    "energy_cost": 32
+  },
+  {
+    "id": 414,
+    "name": "Swiften",
+    "element_id": 4,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 415,
+    "name": "Swipe",
+    "element_id": 17,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 22
+  },
+  {
+    "id": 416,
+    "name": "Tail Slap",
+    "element_id": 17,
+    "category": "melee",
+    "power": 40,
+    "accuracy": 100,
+    "energy_cost": 10
+  },
+  {
+    "id": 417,
+    "name": "Take Root",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 418,
+    "name": "Talent Trade",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 40,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 419,
+    "name": "Tamp",
+    "element_id": 10,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 420,
+    "name": "Tase",
+    "element_id": 7,
+    "category": "melee",
+    "power": 20,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 421,
+    "name": "Teamwork",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 20,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 422,
+    "name": "Tear Down",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 35,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 423,
+    "name": "Tease",
+    "element_id": 5,
+    "category": "support",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 20,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 424,
+    "name": "Telekinetic Sweep",
+    "element_id": 16,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 90,
+    "energy_cost": 45
+  },
+  {
+    "id": 425,
+    "name": "Tempest",
+    "element_id": 8,
+    "category": "ranged",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 40,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 426,
+    "name": "Thistle Slash",
+    "element_id": 3,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 427,
+    "name": "Thorn Slam",
+    "element_id": 3,
+    "category": "melee",
+    "power": 110,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 428,
+    "name": "Thunder Blast",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 80,
+    "energy_cost": 60
+  },
+  {
+    "id": 429,
+    "name": "Thunder Chomp",
+    "element_id": 7,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 430,
+    "name": "Thunder Clap",
+    "element_id": 7,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 431,
+    "name": "Thunder Crash",
+    "element_id": 7,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 432,
+    "name": "Thunder Slam",
+    "element_id": 7,
+    "category": "melee",
+    "power": 65,
+    "accuracy": 100,
+    "energy_cost": 26
+  },
+  {
+    "id": 433,
+    "name": "Thunderstorm",
+    "element_id": 7,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 25,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 434,
+    "name": "Thunderstrike",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 435,
+    "name": "Timber Sweep",
+    "element_id": 3,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 436,
+    "name": "Timber Thrash",
+    "element_id": 3,
+    "category": "melee",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 437,
+    "name": "Tone Barrier",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 10,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 438,
+    "name": "Torrential Slash",
+    "element_id": 2,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 439,
+    "name": "Toxiblast",
+    "element_id": 11,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 36
+  },
+  {
+    "id": 440,
+    "name": "Toxic Spores",
+    "element_id": 11,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 25,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 441,
+    "name": "Toxic Tail",
+    "element_id": 11,
+    "category": "melee",
+    "power": 50,
+    "accuracy": 100,
+    "energy_cost": 30
+  },
+  {
+    "id": 442,
+    "name": "Tribute",
+    "element_id": 17,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 50,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 443,
+    "name": "Trick Shot",
+    "element_id": 14,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 444,
+    "name": "Tricky Tactics",
+    "element_id": 5,
+    "category": "melee",
+    "power": 95,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 445,
+    "name": "Trip Root",
+    "element_id": 3,
+    "category": "ranged",
+    "power": null,
+    "accuracy": 100,
+    "energy_cost": 30,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 446,
+    "name": "Tsunami",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 447,
+    "name": "Tune-up",
+    "element_id": 12,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 15,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 448,
+    "name": "Twirly Whirl",
+    "element_id": 9,
+    "category": "ranged",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 449,
+    "name": "Typhoon",
+    "element_id": 8,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 80,
+    "energy_cost": 60
+  },
+  {
+    "id": 450,
+    "name": "Undermine",
+    "element_id": 10,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 451,
+    "name": "Venom Chomp",
+    "element_id": 11,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 35
+  },
+  {
+    "id": 452,
+    "name": "Venom Slash",
+    "element_id": 11,
+    "category": "melee",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 453,
+    "name": "Vice Jaws",
+    "element_id": 12,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 40
+  },
+  {
+    "id": 454,
+    "name": "Vicious Snap",
+    "element_id": 2,
+    "category": "melee",
+    "power": 75,
+    "accuracy": 100,
+    "energy_cost": 45
+  },
+  {
+    "id": 455,
+    "name": "Vine Lash",
+    "element_id": 3,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 456,
+    "name": "Vital Jab",
+    "element_id": 15,
+    "category": "melee",
+    "power": 80,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 457,
+    "name": "Vital Surge",
+    "element_id": 15,
+    "category": "ranged",
+    "power": 110,
+    "accuracy": 80,
+    "energy_cost": 55
+  },
+  {
+    "id": 458,
+    "name": "Water Bomb",
+    "element_id": 2,
+    "category": "ranged",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 26
+  },
+  {
+    "id": 459,
+    "name": "Wave Wrecker",
+    "element_id": 2,
+    "category": "melee",
+    "power": 90,
+    "accuracy": 100,
+    "energy_cost": 50
+  },
+  {
+    "id": 460,
+    "name": "Web Shot",
+    "element_id": 9,
+    "category": "support",
+    "power": null,
+    "accuracy": 90,
+    "energy_cost": 10,
+    "power_raw": "N/A"
+  },
+  {
+    "id": 461,
+    "name": "Wing Slap",
+    "element_id": 8,
+    "category": "melee",
+    "power": 60,
+    "accuracy": 100,
+    "energy_cost": 26
+  },
+  {
+    "id": 462,
+    "name": "Winter's Fury",
+    "element_id": 6,
+    "category": "melee",
+    "power": 30,
+    "accuracy": 100,
+    "energy_cost": 55
+  },
+  {
+    "id": 463,
+    "name": "Wonder Herb",
+    "element_id": 3,
+    "category": "support",
+    "power": null,
+    "accuracy": null,
+    "energy_cost": 35,
+    "power_raw": "N/A",
+    "accuracy_raw": "N/A"
+  },
+  {
+    "id": 464,
+    "name": "Yeti's Wrath",
+    "element_id": 10,
+    "category": "melee",
+    "power": 120,
+    "accuracy": 100,
+    "energy_cost": 60
+  },
+  {
+    "id": 465,
+    "name": "Zip-Zap",
+    "element_id": 7,
+    "category": "ranged",
+    "power": 70,
+    "accuracy": 100,
+    "energy_cost": 50
+  }
+]

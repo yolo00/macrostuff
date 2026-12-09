@@ -1,0 +1,3148 @@
+{
+  "dataset": "Loomian Legacy structured data",
+  "retrieved_at": "2026-12-08T16:21:01+00:00",
+  "wiki": "https://loomian-legacy.fandom.com/",
+  "sources": [
+    {
+      "page": "Loomian",
+      "url": "https://loomian-legacy.fandom.com/wiki/Loomian",
+      "used_for": "current canonical Loomian roster and IDs (primary index)",
+      "revision": {
+        "page": "Loomian",
+        "pageid": 2812,
+        "revision_id": 253428,
+        "timestamp": "2026-12-02T10:34:14Z"
+      },
+      "indexed_records": 382,
+      "wiki_article_reported_total": "384 including two unobtainable species absent from the numbered roster"
+    },
+    {
+      "page": "Category:Loomians",
+      "url": "https://loomian-legacy.fandom.com/wiki/Category:Loomians",
+      "used_for": "cross-check that indexed names have corresponding detail pages",
+      "revision": {
+        "page": "Category:Loomians",
+        "pageid": 146,
+        "revision_id": 140570,
+        "timestamp": "2021-03-26T05:29:14Z"
+      },
+      "unmatched_names": []
+    },
+    {
+      "page": "Type",
+      "url": "https://loomian-legacy.fandom.com/wiki/Type",
+      "used_for": "element names and chart order",
+      "revision": {
+        "page": "Type",
+        "pageid": 10016,
+        "revision_id": 247594,
+        "timestamp": "2026-11-02T15:29:29Z"
+      }
+    },
+    {
+      "page": "Module:Database/Loomians",
+      "url": "https://loomian-legacy.fandom.com/wiki/Module:Database/Loomians",
+      "used_for": "canonical Loomian IDs and fallback type/ability data; module is labeled abandoned, so current individual detail pages override its type/ability values",
+      "revision": {
+        "page": "Module:Database/Loomians",
+        "pageid": 34454,
+        "revision_id": 253418,
+        "timestamp": "2026-12-02T07:50:45Z"
+      }
+    },
+    {
+      "page": "Module:Database/Moves",
+      "url": "https://loomian-legacy.fandom.com/wiki/Module:Database/Moves",
+      "used_for": "move type, category, strength, accuracy, energy cost",
+      "revision": {
+        "page": "Module:Database/Moves",
+        "pageid": 97067,
+        "revision_id": 252755,
+        "timestamp": "2026-11-28T05:08:36Z"
+      }
+    },
+    {
+      "page": "individual Loomian detail pages",
+      "url_pattern": "https://loomian-legacy.fandom.com/wiki/{page}",
+      "used_for": "current types, abilities, evolution methods, level-up, rally, move manual, and special Scorb moves; fetched for all Loomian records",
+      "pages": [
+        {
+          "page": "Embit",
+          "pageid": 647,
+          "revision_id": 249939,
+          "timestamp": "2026-11-08T02:03:14Z"
+        },
+        {
+          "page": "Rabburn",
+          "pageid": 7752,
+          "revision_id": 237650,
+          "timestamp": "2025-09-26T20:09:01Z"
+        },
+        {
+          "page": "Searknight",
+          "pageid": 13005,
+          "revision_id": 251893,
+          "timestamp": "2026-11-18T01:28:36Z"
+        },
+        {
+          "page": "Dripple",
+          "pageid": 2138,
+          "revision_id": 245473,
+          "timestamp": "2026-08-14T20:19:07Z"
+        },
+        {
+          "page": "Reptide",
+          "pageid": 5806,
+          "revision_id": 237653,
+          "timestamp": "2025-09-26T20:13:53Z"
+        },
+        {
+          "page": "Luminami",
+          "pageid": 7242,
+          "revision_id": 244776,
+          "timestamp": "2026-07-06T21:36:55Z"
+        },
+        {
+          "page": "Fevine",
+          "pageid": 1332,
+          "revision_id": 237956,
+          "timestamp": "2025-10-04T20:31:08Z"
+        },
+        {
+          "page": "Felver",
+          "pageid": 7754,
+          "revision_id": 245454,
+          "timestamp": "2026-08-11T04:28:44Z"
+        },
+        {
+          "page": "Tahtab",
+          "pageid": 9164,
+          "revision_id": 244775,
+          "timestamp": "2026-07-06T21:36:47Z"
+        },
+        {
+          "page": "Eaglit",
+          "pageid": 1764,
+          "revision_id": 245115,
+          "timestamp": "2026-07-29T21:55:58Z"
+        },
+        {
+          "page": "Torprey",
+          "pageid": 10159,
+          "revision_id": 237658,
+          "timestamp": "2025-09-26T20:17:01Z"
+        },
+        {
+          "page": "Falkyrie",
+          "pageid": 11873,
+          "revision_id": 251895,
+          "timestamp": "2026-11-18T01:29:07Z"
+        },
+        {
+          "page": "Vambat",
+          "pageid": 662,
+          "revision_id": 237659,
+          "timestamp": "2025-09-26T20:17:14Z"
+        },
+        {
+          "page": "Dimpire",
+          "pageid": 5651,
+          "revision_id": 237660,
+          "timestamp": "2025-09-26T20:17:21Z"
+        },
+        {
+          "page": "Vesperatu",
+          "pageid": 10566,
+          "revision_id": 251896,
+          "timestamp": "2026-11-18T01:29:28Z"
+        },
+        {
+          "page": "Snocub",
+          "pageid": 937,
+          "revision_id": 237661,
+          "timestamp": "2025-09-26T20:17:34Z"
+        },
+        {
+          "page": "Snowki",
+          "pageid": 7193,
+          "revision_id": 237662,
+          "timestamp": "2025-09-26T20:17:47Z"
+        },
+        {
+          "page": "Himbrr",
+          "pageid": 12310,
+          "revision_id": 246650,
+          "timestamp": "2026-10-31T16:05:16Z"
+        },
+        {
+          "page": "Weevolt",
+          "pageid": 587,
+          "revision_id": 237663,
+          "timestamp": "2025-09-26T20:18:00Z"
+        },
+        {
+          "page": "Stozap",
+          "pageid": 6648,
+          "revision_id": 237664,
+          "timestamp": "2025-09-26T20:18:06Z"
+        },
+        {
+          "page": "Zuelong",
+          "pageid": 9770,
+          "revision_id": 245511,
+          "timestamp": "2026-08-18T09:04:40Z"
+        },
+        {
+          "page": "Twilat",
+          "pageid": 9992,
+          "revision_id": 253565,
+          "timestamp": "2026-12-05T17:24:15Z"
+        },
+        {
+          "page": "Umbrat",
+          "pageid": 14220,
+          "revision_id": 243249,
+          "timestamp": "2026-03-20T01:20:23Z"
+        },
+        {
+          "page": "Luxoar",
+          "pageid": 14086,
+          "revision_id": 243248,
+          "timestamp": "2026-03-20T01:20:05Z"
+        },
+        {
+          "page": "Tiklipse",
+          "pageid": 28759,
+          "revision_id": 252688,
+          "timestamp": "2026-11-28T00:27:05Z"
+        },
+        {
+          "page": "Cathorn",
+          "pageid": 7726,
+          "revision_id": 253114,
+          "timestamp": "2026-11-29T08:13:10Z"
+        },
+        {
+          "page": "Propae",
+          "pageid": 12313,
+          "revision_id": 253525,
+          "timestamp": "2026-12-04T03:41:14Z"
+        },
+        {
+          "page": "Cynamoth",
+          "pageid": 18078,
+          "revision_id": 253116,
+          "timestamp": "2026-11-29T08:13:39Z"
+        },
+        {
+          "page": "Sumobito",
+          "pageid": 86468,
+          "revision_id": 243457,
+          "timestamp": "2026-04-07T03:35:27Z"
+        },
+        {
+          "page": "Twittle",
+          "pageid": 5618,
+          "revision_id": 252355,
+          "timestamp": "2026-11-24T07:06:59Z"
+        },
+        {
+          "page": "Paratweet",
+          "pageid": 5909,
+          "revision_id": 237114,
+          "timestamp": "2025-09-19T20:40:17Z"
+        },
+        {
+          "page": "Avitross",
+          "pageid": 11596,
+          "revision_id": 252272,
+          "timestamp": "2026-11-22T19:54:15Z"
+        },
+        {
+          "page": "Pyder",
+          "pageid": 7343,
+          "revision_id": 245541,
+          "timestamp": "2026-08-23T18:53:03Z"
+        },
+        {
+          "page": "Swolder",
+          "pageid": 7363,
+          "revision_id": 245542,
+          "timestamp": "2026-08-23T18:53:24Z"
+        },
+        {
+          "page": "Antsee",
+          "pageid": 9454,
+          "revision_id": 245539,
+          "timestamp": "2026-08-23T18:50:55Z"
+        },
+        {
+          "page": "Florant",
+          "pageid": 9475,
+          "revision_id": 252059,
+          "timestamp": "2026-11-21T07:18:50Z"
+        },
+        {
+          "page": "Grubby",
+          "pageid": 8600,
+          "revision_id": 236792,
+          "timestamp": "2025-09-09T17:21:33Z"
+        },
+        {
+          "page": "Coonucopia",
+          "pageid": 5603,
+          "revision_id": 236793,
+          "timestamp": "2025-09-09T17:21:39Z"
+        },
+        {
+          "page": "Terrafly",
+          "pageid": 8638,
+          "revision_id": 236795,
+          "timestamp": "2025-09-09T17:23:08Z"
+        },
+        {
+          "page": "Terraclaw",
+          "pageid": 63948,
+          "revision_id": 244744,
+          "timestamp": "2026-06-30T17:18:51Z"
+        },
+        {
+          "page": "Kleptyke",
+          "pageid": 6824,
+          "revision_id": 240388,
+          "timestamp": "2025-12-22T22:32:39Z"
+        },
+        {
+          "page": "Ragoon",
+          "pageid": 8783,
+          "revision_id": 242660,
+          "timestamp": "2026-02-16T02:03:09Z"
+        },
+        {
+          "page": "Babore",
+          "pageid": 9912,
+          "revision_id": 237116,
+          "timestamp": "2025-09-19T20:40:56Z"
+        },
+        {
+          "page": "Boarrok",
+          "pageid": 9980,
+          "revision_id": 237117,
+          "timestamp": "2025-09-19T20:41:03Z"
+        },
+        {
+          "page": "Geklow",
+          "pageid": 8455,
+          "revision_id": 245561,
+          "timestamp": "2026-08-24T20:59:37Z"
+        },
+        {
+          "page": "Eleguana",
+          "pageid": 31303,
+          "revision_id": 237119,
+          "timestamp": "2025-09-19T20:41:35Z"
+        },
+        {
+          "page": "Slugling",
+          "pageid": 20888,
+          "revision_id": 253632,
+          "timestamp": "2026-12-07T20:21:53Z"
+        },
+        {
+          "page": "Escargrow",
+          "pageid": 21083,
+          "revision_id": 253612,
+          "timestamp": "2026-12-07T07:26:12Z"
+        },
+        {
+          "page": "Gastroak",
+          "pageid": 20989,
+          "revision_id": 253624,
+          "timestamp": "2026-12-07T07:34:50Z"
+        },
+        {
+          "page": "Kabunga",
+          "pageid": 20801,
+          "revision_id": 253074,
+          "timestamp": "2026-11-29T06:08:12Z"
+        },
+        {
+          "page": "Wiki-Wiki",
+          "pageid": 20938,
+          "revision_id": 250813,
+          "timestamp": "2026-11-09T07:07:43Z"
+        },
+        {
+          "page": "Chartiki",
+          "pageid": 21276,
+          "revision_id": 239018,
+          "timestamp": "2025-10-31T03:49:50Z"
+        },
+        {
+          "page": "Waka-Laka",
+          "pageid": 78050,
+          "revision_id": 250764,
+          "timestamp": "2026-11-09T04:50:21Z"
+        },
+        {
+          "page": "Shawchi",
+          "pageid": 20312,
+          "revision_id": 250765,
+          "timestamp": "2026-11-09T04:50:33Z"
+        },
+        {
+          "page": "Rakrawla",
+          "pageid": 20897,
+          "revision_id": 237124,
+          "timestamp": "2025-09-19T20:46:18Z"
+        },
+        {
+          "page": "Sedimars",
+          "pageid": 20830,
+          "revision_id": 243337,
+          "timestamp": "2026-04-01T15:31:14Z"
+        },
+        {
+          "page": "Gumpod",
+          "pageid": 20693,
+          "revision_id": 245562,
+          "timestamp": "2026-08-24T20:59:48Z"
+        },
+        {
+          "page": "Ventacean",
+          "pageid": 20806,
+          "revision_id": 245240,
+          "timestamp": "2026-07-31T16:21:52Z"
+        },
+        {
+          "page": "Phancub",
+          "pageid": 22686,
+          "revision_id": 253061,
+          "timestamp": "2026-11-29T05:43:53Z"
+        },
+        {
+          "page": "Ursoul",
+          "pageid": 22924,
+          "revision_id": 239187,
+          "timestamp": "2025-11-03T16:33:53Z"
+        },
+        {
+          "page": "Ursnac",
+          "pageid": 81194,
+          "revision_id": 253241,
+          "timestamp": "2026-11-30T10:18:45Z"
+        },
+        {
+          "page": "Whispup",
+          "pageid": 22693,
+          "revision_id": 241902,
+          "timestamp": "2026-01-27T00:00:16Z"
+        },
+        {
+          "page": "Revenine",
+          "pageid": 23135,
+          "revision_id": 251739,
+          "timestamp": "2026-11-15T20:36:42Z"
+        },
+        {
+          "page": "Skilava",
+          "pageid": 19383,
+          "revision_id": 237491,
+          "timestamp": "2025-09-23T19:34:06Z"
+        },
+        {
+          "page": "Geksplode",
+          "pageid": 20739,
+          "revision_id": 237490,
+          "timestamp": "2025-09-23T19:34:02Z"
+        },
+        {
+          "page": "Eruptidon",
+          "pageid": 20759,
+          "revision_id": 252075,
+          "timestamp": "2026-11-21T07:31:05Z"
+        },
+        {
+          "page": "Craytal",
+          "pageid": 20408,
+          "revision_id": 243909,
+          "timestamp": "2026-04-22T05:22:50Z"
+        },
+        {
+          "page": "Krakaloa",
+          "pageid": 20820,
+          "revision_id": 252076,
+          "timestamp": "2026-11-21T07:31:17Z"
+        },
+        {
+          "page": "Volkaloa",
+          "pageid": 21271,
+          "revision_id": 237075,
+          "timestamp": "2025-09-17T00:31:26Z"
+        },
+        {
+          "page": "Festifir",
+          "pageid": 79299,
+          "revision_id": 245582,
+          "timestamp": "2026-08-24T21:49:33Z"
+        },
+        {
+          "page": "Igneol",
+          "pageid": 20260,
+          "revision_id": 253113,
+          "timestamp": "2026-11-29T08:12:39Z"
+        },
+        {
+          "page": "Chrysite",
+          "pageid": 20930,
+          "revision_id": 253111,
+          "timestamp": "2026-11-29T08:10:45Z"
+        },
+        {
+          "page": "Obsidrugon",
+          "pageid": 20958,
+          "revision_id": 253112,
+          "timestamp": "2026-11-29T08:12:29Z"
+        },
+        {
+          "page": "Cafnote",
+          "pageid": 29001,
+          "revision_id": 237214,
+          "timestamp": "2025-09-22T07:07:56Z"
+        },
+        {
+          "page": "Trumbull",
+          "pageid": 28763,
+          "revision_id": 237216,
+          "timestamp": "2025-09-22T07:10:00Z"
+        },
+        {
+          "page": "Mootune",
+          "pageid": 28680,
+          "revision_id": 237215,
+          "timestamp": "2025-09-22T07:09:15Z"
+        },
+        {
+          "page": "Gobbidemic",
+          "pageid": 28671,
+          "revision_id": 237217,
+          "timestamp": "2025-09-22T07:12:13Z"
+        },
+        {
+          "page": "Icigool",
+          "pageid": 30834,
+          "revision_id": 252077,
+          "timestamp": "2026-11-21T07:31:32Z"
+        },
+        {
+          "page": "Pyramind",
+          "pageid": 36774,
+          "revision_id": 250766,
+          "timestamp": "2026-11-09T04:50:43Z"
+        },
+        {
+          "page": "Pharoglyph",
+          "pageid": 37488,
+          "revision_id": 252689,
+          "timestamp": "2026-11-28T00:28:14Z"
+        },
+        {
+          "page": "Burroach",
+          "pageid": 55368,
+          "revision_id": 237550,
+          "timestamp": "2025-09-25T01:34:18Z"
+        },
+        {
+          "page": "Garbantis",
+          "pageid": 57038,
+          "revision_id": 237551,
+          "timestamp": "2025-09-25T01:35:01Z"
+        },
+        {
+          "page": "Whimpor",
+          "pageid": 39928,
+          "revision_id": 237380,
+          "timestamp": "2025-09-23T03:27:47Z"
+        },
+        {
+          "page": "Stratusoar",
+          "pageid": 56055,
+          "revision_id": 252078,
+          "timestamp": "2026-11-21T07:31:56Z"
+        },
+        {
+          "page": "Territi",
+          "pageid": 57153,
+          "revision_id": 253178,
+          "timestamp": "2026-11-30T01:20:39Z"
+        },
+        {
+          "page": "Dyeborg",
+          "pageid": 57131,
+          "revision_id": 251890,
+          "timestamp": "2026-11-18T01:23:09Z"
+        },
+        {
+          "page": "Operaptor",
+          "pageid": 56822,
+          "revision_id": 237763,
+          "timestamp": "2025-09-29T21:31:44Z"
+        },
+        {
+          "page": "Concredon",
+          "pageid": 57384,
+          "revision_id": 237762,
+          "timestamp": "2025-09-29T21:31:39Z"
+        },
+        {
+          "page": "Tyrecks",
+          "pageid": 56821,
+          "revision_id": 237761,
+          "timestamp": "2025-09-29T21:31:26Z"
+        },
+        {
+          "page": "Chompactor",
+          "pageid": 46813,
+          "revision_id": 237422,
+          "timestamp": "2025-09-23T05:34:21Z"
+        },
+        {
+          "page": "Munchweel",
+          "pageid": 57498,
+          "revision_id": 251898,
+          "timestamp": "2026-11-18T01:30:30Z"
+        },
+        {
+          "page": "Scorb",
+          "pageid": 55471,
+          "revision_id": 245600,
+          "timestamp": "2026-08-29T23:34:53Z"
+        },
+        {
+          "page": "Veylens",
+          "pageid": 56851,
+          "revision_id": 237766,
+          "timestamp": "2025-09-30T05:15:55Z"
+        },
+        {
+          "page": "Gardrone",
+          "pageid": 56232,
+          "revision_id": 237767,
+          "timestamp": "2025-09-30T05:16:01Z"
+        },
+        {
+          "page": "Poochrol",
+          "pageid": 56826,
+          "revision_id": 250467,
+          "timestamp": "2026-11-08T21:53:04Z"
+        },
+        {
+          "page": "Hunder",
+          "pageid": 57171,
+          "revision_id": 250515,
+          "timestamp": "2026-11-08T22:43:41Z"
+        },
+        {
+          "page": "Goppie",
+          "pageid": 75523,
+          "revision_id": 253194,
+          "timestamp": "2026-11-30T03:00:28Z"
+        },
+        {
+          "page": "Arapaigo",
+          "pageid": 79008,
+          "revision_id": 241563,
+          "timestamp": "2026-01-17T14:21:06Z"
+        },
+        {
+          "page": "Pyke",
+          "pageid": 78904,
+          "revision_id": 237426,
+          "timestamp": "2025-09-23T15:35:51Z"
+        },
+        {
+          "page": "Skelic",
+          "pageid": 78929,
+          "revision_id": 252065,
+          "timestamp": "2026-11-21T07:22:11Z"
+        },
+        {
+          "page": "Zaleo",
+          "pageid": 78913,
+          "revision_id": 241561,
+          "timestamp": "2026-01-17T14:10:11Z"
+        },
+        {
+          "page": "Joltooth",
+          "pageid": 78960,
+          "revision_id": 252079,
+          "timestamp": "2026-11-21T07:32:25Z"
+        },
+        {
+          "page": "Dobo",
+          "pageid": 78756,
+          "revision_id": 237799,
+          "timestamp": "2025-10-02T07:09:35Z"
+        },
+        {
+          "page": "Infernix",
+          "pageid": 78931,
+          "revision_id": 237800,
+          "timestamp": "2025-10-02T07:10:05Z"
+        },
+        {
+          "page": "Kyogo",
+          "pageid": 78726,
+          "revision_id": 237801,
+          "timestamp": "2025-10-02T07:11:51Z"
+        },
+        {
+          "page": "Dorogo",
+          "pageid": 79005,
+          "revision_id": 237802,
+          "timestamp": "2025-10-02T07:11:55Z"
+        },
+        {
+          "page": "Wiledile",
+          "pageid": 75690,
+          "revision_id": 241319,
+          "timestamp": "2026-01-14T07:03:53Z"
+        },
+        {
+          "page": "Mawamurk",
+          "pageid": 78916,
+          "revision_id": 238611,
+          "timestamp": "2025-10-13T00:52:33Z"
+        },
+        {
+          "page": "Ampole",
+          "pageid": 78707,
+          "revision_id": 250768,
+          "timestamp": "2026-11-09T04:51:04Z"
+        },
+        {
+          "page": "Amphiton",
+          "pageid": 79023,
+          "revision_id": 250769,
+          "timestamp": "2026-11-09T04:51:24Z"
+        },
+        {
+          "page": "Meditoad",
+          "pageid": 79013,
+          "revision_id": 250770,
+          "timestamp": "2026-11-09T04:51:33Z"
+        },
+        {
+          "page": "Pwuff",
+          "pageid": 78706,
+          "revision_id": 239615,
+          "timestamp": "2025-11-28T03:22:25Z"
+        },
+        {
+          "page": "Bloatox",
+          "pageid": 78861,
+          "revision_id": 252505,
+          "timestamp": "2026-11-26T02:08:32Z"
+        },
+        {
+          "page": "Barblast",
+          "pageid": 86471,
+          "revision_id": 252245,
+          "timestamp": "2026-11-22T07:56:36Z"
+        },
+        {
+          "page": "Swimp",
+          "pageid": 78992,
+          "revision_id": 237819,
+          "timestamp": "2025-10-02T23:30:07Z"
+        },
+        {
+          "page": "Snapr",
+          "pageid": 79026,
+          "revision_id": 237818,
+          "timestamp": "2025-10-02T23:29:56Z"
+        },
+        {
+          "page": "Garlash",
+          "pageid": 79028,
+          "revision_id": 251891,
+          "timestamp": "2026-11-18T01:23:58Z"
+        },
+        {
+          "page": "Hydrini",
+          "pageid": 80206,
+          "revision_id": 237400,
+          "timestamp": "2025-09-23T04:37:55Z"
+        },
+        {
+          "page": "Bezeldew",
+          "pageid": 80239,
+          "revision_id": 237401,
+          "timestamp": "2025-09-23T04:38:08Z"
+        },
+        {
+          "page": "Deludrix",
+          "pageid": 80250,
+          "revision_id": 251899,
+          "timestamp": "2026-11-18T01:30:47Z"
+        },
+        {
+          "page": "Ceratot",
+          "pageid": 80207,
+          "revision_id": 237822,
+          "timestamp": "2025-10-02T23:38:00Z"
+        },
+        {
+          "page": "Trepodon",
+          "pageid": 80247,
+          "revision_id": 237821,
+          "timestamp": "2025-10-02T23:37:54Z"
+        },
+        {
+          "page": "Colossotrops",
+          "pageid": 80255,
+          "revision_id": 237820,
+          "timestamp": "2025-10-02T23:37:31Z"
+        },
+        {
+          "page": "Cupoink",
+          "pageid": 80786,
+          "revision_id": 253060,
+          "timestamp": "2026-11-29T05:39:10Z"
+        },
+        {
+          "page": "Hoganosh",
+          "pageid": 80879,
+          "revision_id": 252080,
+          "timestamp": "2026-11-21T07:32:41Z"
+        },
+        {
+          "page": "Mochibi",
+          "pageid": 80789,
+          "revision_id": 253247,
+          "timestamp": "2026-12-01T00:38:12Z"
+        },
+        {
+          "page": "Totemochi",
+          "pageid": 80862,
+          "revision_id": 253099,
+          "timestamp": "2026-11-29T07:44:12Z"
+        },
+        {
+          "page": "Mocho",
+          "pageid": 80779,
+          "revision_id": 253479,
+          "timestamp": "2026-12-04T02:43:47Z"
+        },
+        {
+          "page": "Gwurm",
+          "pageid": 80778,
+          "revision_id": 253058,
+          "timestamp": "2026-11-29T05:36:20Z"
+        },
+        {
+          "page": "Odasho",
+          "pageid": 80818,
+          "revision_id": 253101,
+          "timestamp": "2026-11-29T07:51:38Z"
+        },
+        {
+          "page": "Spreezy",
+          "pageid": 80875,
+          "revision_id": 237437,
+          "timestamp": "2025-09-23T15:58:35Z"
+        },
+        {
+          "page": "Pipsee",
+          "pageid": 81384,
+          "revision_id": 237403,
+          "timestamp": "2025-09-23T04:45:54Z"
+        },
+        {
+          "page": "Dandylil",
+          "pageid": 81406,
+          "revision_id": 237404,
+          "timestamp": "2025-09-23T04:45:59Z"
+        },
+        {
+          "page": "Whippledriff",
+          "pageid": 81414,
+          "revision_id": 237405,
+          "timestamp": "2025-09-23T04:46:09Z"
+        },
+        {
+          "page": "Vari",
+          "pageid": 82900,
+          "revision_id": 252021,
+          "timestamp": "2026-11-21T02:25:52Z"
+        },
+        {
+          "page": "Cervolen",
+          "pageid": 82946,
+          "revision_id": 252022,
+          "timestamp": "2026-11-21T02:26:25Z"
+        },
+        {
+          "page": "Wendolen",
+          "pageid": 82947,
+          "revision_id": 252024,
+          "timestamp": "2026-11-21T02:27:23Z"
+        },
+        {
+          "page": "Kirolen",
+          "pageid": 83092,
+          "revision_id": 252025,
+          "timestamp": "2026-11-21T02:29:28Z"
+        },
+        {
+          "page": "Zepholen",
+          "pageid": 83250,
+          "revision_id": 252026,
+          "timestamp": "2026-11-21T02:29:51Z"
+        },
+        {
+          "page": "Venolen",
+          "pageid": 83394,
+          "revision_id": 252027,
+          "timestamp": "2026-11-21T02:30:16Z"
+        },
+        {
+          "page": "Wresolen",
+          "pageid": 84368,
+          "revision_id": 252028,
+          "timestamp": "2026-11-21T02:30:31Z"
+        },
+        {
+          "page": "Buzzolen",
+          "pageid": 84427,
+          "revision_id": 252029,
+          "timestamp": "2026-11-21T02:30:52Z"
+        },
+        {
+          "page": "Tundrolen",
+          "pageid": 85521,
+          "revision_id": 252032,
+          "timestamp": "2026-11-21T02:32:47Z"
+        },
+        {
+          "page": "Pyrolen",
+          "pageid": 87647,
+          "revision_id": 252030,
+          "timestamp": "2026-11-21T02:31:28Z"
+        },
+        {
+          "page": "Hydrolen",
+          "pageid": 90322,
+          "revision_id": 252031,
+          "timestamp": "2026-11-21T02:31:43Z"
+        },
+        {
+          "page": "Copling",
+          "pageid": 84206,
+          "revision_id": 241553,
+          "timestamp": "2026-01-17T06:49:21Z"
+        },
+        {
+          "page": "Copperage",
+          "pageid": 84205,
+          "revision_id": 241554,
+          "timestamp": "2026-01-17T06:54:58Z"
+        },
+        {
+          "page": "Oxidrake",
+          "pageid": 84186,
+          "revision_id": 241552,
+          "timestamp": "2026-01-17T02:08:33Z"
+        },
+        {
+          "page": "Spirivii",
+          "pageid": 84208,
+          "revision_id": 253071,
+          "timestamp": "2026-11-29T05:59:01Z"
+        },
+        {
+          "page": "Eidohusk",
+          "pageid": 84207,
+          "revision_id": 253070,
+          "timestamp": "2026-11-29T05:58:47Z"
+        },
+        {
+          "page": "Harvesect",
+          "pageid": 84192,
+          "revision_id": 251144,
+          "timestamp": "2026-11-12T04:53:52Z"
+        },
+        {
+          "page": "Snowl",
+          "pageid": 84210,
+          "revision_id": 252016,
+          "timestamp": "2026-11-21T02:08:30Z"
+        },
+        {
+          "page": "Stricicle",
+          "pageid": 84209,
+          "revision_id": 252017,
+          "timestamp": "2026-11-21T02:09:14Z"
+        },
+        {
+          "page": "Wintrix",
+          "pageid": 84188,
+          "revision_id": 252018,
+          "timestamp": "2026-11-21T02:10:02Z"
+        },
+        {
+          "page": "Snagull",
+          "pageid": 84176,
+          "revision_id": 241896,
+          "timestamp": "2026-01-26T23:58:27Z"
+        },
+        {
+          "page": "Snagulp",
+          "pageid": 86479,
+          "revision_id": 241416,
+          "timestamp": "2026-01-15T04:23:45Z"
+        },
+        {
+          "page": "Snagoop",
+          "pageid": 86463,
+          "revision_id": 241415,
+          "timestamp": "2026-01-15T04:23:35Z"
+        },
+        {
+          "page": "Makame",
+          "pageid": 86453,
+          "revision_id": 237849,
+          "timestamp": "2025-10-03T01:14:37Z"
+        },
+        {
+          "page": "Makoro",
+          "pageid": 86494,
+          "revision_id": 237848,
+          "timestamp": "2025-10-03T01:14:31Z"
+        },
+        {
+          "page": "Tsukame",
+          "pageid": 86495,
+          "revision_id": 237850,
+          "timestamp": "2025-10-03T01:14:47Z"
+        },
+        {
+          "page": "Cavenish",
+          "pageid": 86496,
+          "revision_id": 237851,
+          "timestamp": "2025-10-03T01:22:20Z"
+        },
+        {
+          "page": "Banfino",
+          "pageid": 86410,
+          "revision_id": 237852,
+          "timestamp": "2025-10-03T01:22:22Z"
+        },
+        {
+          "page": "Kanki",
+          "pageid": 86430,
+          "revision_id": 251151,
+          "timestamp": "2026-11-12T05:59:02Z"
+        },
+        {
+          "page": "Kanibo",
+          "pageid": 86411,
+          "revision_id": 251150,
+          "timestamp": "2026-11-12T05:58:51Z"
+        },
+        {
+          "page": "Sharpod",
+          "pageid": 86355,
+          "revision_id": 237856,
+          "timestamp": "2025-10-03T01:30:11Z"
+        },
+        {
+          "page": "Samarine",
+          "pageid": 86374,
+          "revision_id": 244827,
+          "timestamp": "2026-07-15T17:50:46Z"
+        },
+        {
+          "page": "Lumica",
+          "pageid": 86452,
+          "revision_id": 237863,
+          "timestamp": "2025-10-03T01:34:38Z"
+        },
+        {
+          "page": "Lumello",
+          "pageid": 86464,
+          "revision_id": 237858,
+          "timestamp": "2025-10-03T01:33:27Z"
+        },
+        {
+          "page": "Polypi",
+          "pageid": 86635,
+          "revision_id": 237459,
+          "timestamp": "2025-09-23T17:40:28Z"
+        },
+        {
+          "page": "Laphyra",
+          "pageid": 90345,
+          "revision_id": 237458,
+          "timestamp": "2025-09-23T17:40:16Z"
+        },
+        {
+          "page": "Jellusa",
+          "pageid": 87089,
+          "revision_id": 237457,
+          "timestamp": "2025-09-23T17:40:09Z"
+        },
+        {
+          "page": "Taoshi",
+          "pageid": 87091,
+          "revision_id": 253177,
+          "timestamp": "2026-11-30T01:20:21Z"
+        },
+        {
+          "page": "Taoshinu",
+          "pageid": 87092,
+          "revision_id": 237865,
+          "timestamp": "2025-10-03T01:38:59Z"
+        },
+        {
+          "page": "Kittone",
+          "pageid": 86977,
+          "revision_id": 237462,
+          "timestamp": "2025-09-23T17:46:47Z"
+        },
+        {
+          "page": "Lyricat",
+          "pageid": 87090,
+          "revision_id": 237461,
+          "timestamp": "2025-09-23T17:46:42Z"
+        },
+        {
+          "page": "Boonary",
+          "pageid": 87094,
+          "revision_id": 251152,
+          "timestamp": "2026-11-12T06:02:37Z"
+        },
+        {
+          "page": "Somata",
+          "pageid": 87085,
+          "revision_id": 237410,
+          "timestamp": "2025-09-23T04:59:08Z"
+        },
+        {
+          "page": "Clionae",
+          "pageid": 87093,
+          "revision_id": 237409,
+          "timestamp": "2025-09-23T04:59:04Z"
+        },
+        {
+          "page": "Cinnaboo",
+          "pageid": 87883,
+          "revision_id": 253209,
+          "timestamp": "2026-11-30T06:02:39Z"
+        },
+        {
+          "page": "Cinnogre",
+          "pageid": 87884,
+          "revision_id": 238349,
+          "timestamp": "2025-10-11T01:35:58Z"
+        },
+        {
+          "page": "Swirelle",
+          "pageid": 87950,
+          "revision_id": 253062,
+          "timestamp": "2026-11-29T05:46:11Z"
+        },
+        {
+          "page": "Swishy",
+          "pageid": 88043,
+          "revision_id": 253551,
+          "timestamp": "2026-12-05T03:33:24Z"
+        },
+        {
+          "page": "Fiscarna",
+          "pageid": 88044,
+          "revision_id": 245464,
+          "timestamp": "2026-08-14T05:05:47Z"
+        },
+        {
+          "page": "Bunpuff",
+          "pageid": 88096,
+          "revision_id": 253064,
+          "timestamp": "2026-11-29T05:47:32Z"
+        },
+        {
+          "page": "Bunnecki",
+          "pageid": 88103,
+          "revision_id": 238609,
+          "timestamp": "2025-10-13T00:51:16Z"
+        },
+        {
+          "page": "Dractus",
+          "pageid": 88163,
+          "revision_id": 253063,
+          "timestamp": "2026-11-29T05:47:15Z"
+        },
+        {
+          "page": "Frutress",
+          "pageid": 88164,
+          "revision_id": 238648,
+          "timestamp": "2025-10-13T01:07:22Z"
+        },
+        {
+          "page": "Seedrake",
+          "pageid": 88165,
+          "revision_id": 248222,
+          "timestamp": "2026-11-04T05:07:47Z"
+        },
+        {
+          "page": "Volpup",
+          "pageid": 88331,
+          "revision_id": 253072,
+          "timestamp": "2026-11-29T06:01:30Z"
+        },
+        {
+          "page": "Halvantic",
+          "pageid": 88335,
+          "revision_id": 252897,
+          "timestamp": "2026-11-28T09:21:18Z"
+        },
+        {
+          "page": "Impkin",
+          "pageid": 88328,
+          "revision_id": 253078,
+          "timestamp": "2026-11-29T06:20:42Z"
+        },
+        {
+          "page": "Grimmick",
+          "pageid": 88333,
+          "revision_id": 238784,
+          "timestamp": "2025-10-17T23:17:30Z"
+        },
+        {
+          "page": "Imperior",
+          "pageid": 88334,
+          "revision_id": 252081,
+          "timestamp": "2026-11-21T07:33:59Z"
+        },
+        {
+          "page": "Mistlebud",
+          "pageid": 88597,
+          "revision_id": 251145,
+          "timestamp": "2026-11-12T04:54:26Z"
+        },
+        {
+          "page": "Hollibunch",
+          "pageid": 88599,
+          "revision_id": 251146,
+          "timestamp": "2026-11-12T04:55:00Z"
+        },
+        {
+          "page": "Cryocub",
+          "pageid": 88596,
+          "revision_id": 241897,
+          "timestamp": "2026-01-26T23:59:10Z"
+        },
+        {
+          "page": "Barbadger",
+          "pageid": 88600,
+          "revision_id": 239435,
+          "timestamp": "2025-11-15T11:21:58Z"
+        },
+        {
+          "page": "Kyeggo",
+          "pageid": 89271,
+          "revision_id": 245112,
+          "timestamp": "2026-07-29T21:41:27Z"
+        },
+        {
+          "page": "Doreggo",
+          "pageid": 89284,
+          "revision_id": 248271,
+          "timestamp": "2026-11-04T09:30:29Z"
+        },
+        {
+          "page": "Dreggodyne",
+          "pageid": 89434,
+          "revision_id": 252068,
+          "timestamp": "2026-11-21T07:25:17Z"
+        },
+        {
+          "page": "Wispur",
+          "pageid": 89521,
+          "revision_id": 237793,
+          "timestamp": "2025-09-30T23:21:00Z"
+        },
+        {
+          "page": "Lampurge",
+          "pageid": 89522,
+          "revision_id": 243104,
+          "timestamp": "2026-02-26T23:01:46Z"
+        },
+        {
+          "page": "Charonyx",
+          "pageid": 89520,
+          "revision_id": 243105,
+          "timestamp": "2026-02-26T23:02:26Z"
+        },
+        {
+          "page": "Smoal",
+          "pageid": 89666,
+          "revision_id": 237407,
+          "timestamp": "2025-09-23T04:52:28Z"
+        },
+        {
+          "page": "Charkiln",
+          "pageid": 89669,
+          "revision_id": 237406,
+          "timestamp": "2025-09-23T04:52:19Z"
+        },
+        {
+          "page": "Billoforge",
+          "pageid": 89671,
+          "revision_id": 237408,
+          "timestamp": "2025-09-23T04:52:30Z"
+        },
+        {
+          "page": "Sherbot",
+          "pageid": 89825,
+          "revision_id": 237881,
+          "timestamp": "2025-10-03T05:13:18Z"
+        },
+        {
+          "page": "Llamba",
+          "pageid": 89909,
+          "revision_id": 251831,
+          "timestamp": "2026-11-17T04:38:27Z"
+        },
+        {
+          "page": "Choochew",
+          "pageid": 89912,
+          "revision_id": 252354,
+          "timestamp": "2026-11-24T07:06:45Z"
+        },
+        {
+          "page": "Loomala",
+          "pageid": 89913,
+          "revision_id": 250517,
+          "timestamp": "2026-11-08T22:44:07Z"
+        },
+        {
+          "page": "Fentern",
+          "pageid": 90169,
+          "revision_id": 237886,
+          "timestamp": "2025-10-03T05:21:14Z"
+        },
+        {
+          "page": "Weaselin",
+          "pageid": 90364,
+          "revision_id": 237885,
+          "timestamp": "2025-10-03T05:21:03Z"
+        },
+        {
+          "page": "Singeel",
+          "pageid": 90327,
+          "revision_id": 251139,
+          "timestamp": "2026-11-12T04:41:54Z"
+        },
+        {
+          "page": "Moreel",
+          "pageid": 90329,
+          "revision_id": 237481,
+          "timestamp": "2025-09-23T19:25:29Z"
+        },
+        {
+          "page": "Crabushi",
+          "pageid": 90324,
+          "revision_id": 237279,
+          "timestamp": "2025-09-22T23:16:54Z"
+        },
+        {
+          "page": "Crabtana",
+          "pageid": 90325,
+          "revision_id": 237278,
+          "timestamp": "2025-09-22T23:16:30Z"
+        },
+        {
+          "page": "Teripod",
+          "pageid": 90297,
+          "revision_id": 237466,
+          "timestamp": "2025-09-23T18:47:18Z"
+        },
+        {
+          "page": "Teridescent",
+          "pageid": 90282,
+          "revision_id": 242546,
+          "timestamp": "2026-02-01T15:22:51Z"
+        },
+        {
+          "page": "Skampi",
+          "pageid": 88252,
+          "revision_id": 251136,
+          "timestamp": "2026-11-12T04:37:05Z"
+        },
+        {
+          "page": "Prawnsu",
+          "pageid": 90321,
+          "revision_id": 237470,
+          "timestamp": "2025-09-23T18:57:34Z"
+        },
+        {
+          "page": "Shrimposte",
+          "pageid": 90318,
+          "revision_id": 237469,
+          "timestamp": "2025-09-23T18:57:30Z"
+        },
+        {
+          "page": "Dokan",
+          "pageid": 90314,
+          "revision_id": 237888,
+          "timestamp": "2025-10-03T05:22:44Z"
+        },
+        {
+          "page": "Dokumori",
+          "pageid": 90315,
+          "revision_id": 237887,
+          "timestamp": "2025-10-03T05:22:35Z"
+        },
+        {
+          "page": "Mirrami",
+          "pageid": 90842,
+          "revision_id": 253073,
+          "timestamp": "2026-11-29T06:05:49Z"
+        },
+        {
+          "page": "Mirraith",
+          "pageid": 90846,
+          "revision_id": 252739,
+          "timestamp": "2026-11-28T04:00:10Z"
+        },
+        {
+          "page": "Thawmin",
+          "pageid": 90835,
+          "revision_id": 237045,
+          "timestamp": "2025-09-16T05:23:22Z"
+        },
+        {
+          "page": "Leshent",
+          "pageid": 90832,
+          "revision_id": 246576,
+          "timestamp": "2026-10-31T08:06:06Z"
+        },
+        {
+          "page": "Kayute",
+          "pageid": 91178,
+          "revision_id": 241900,
+          "timestamp": "2026-01-26T23:59:46Z"
+        },
+        {
+          "page": "Kayappa",
+          "pageid": 91208,
+          "revision_id": 237538,
+          "timestamp": "2025-09-24T21:35:06Z"
+        },
+        {
+          "page": "Kramboss",
+          "pageid": 91209,
+          "revision_id": 252069,
+          "timestamp": "2026-11-21T07:26:00Z"
+        },
+        {
+          "page": "Leopaw",
+          "pageid": 91204,
+          "revision_id": 241894,
+          "timestamp": "2026-01-26T23:57:59Z"
+        },
+        {
+          "page": "Chienta",
+          "pageid": 91216,
+          "revision_id": 237542,
+          "timestamp": "2025-09-24T23:48:35Z"
+        },
+        {
+          "page": "Eyebrella",
+          "pageid": 91738,
+          "revision_id": 237471,
+          "timestamp": "2025-09-23T19:05:33Z"
+        },
+        {
+          "page": "Parasoul",
+          "pageid": 91737,
+          "revision_id": 237472,
+          "timestamp": "2025-09-23T19:05:43Z"
+        },
+        {
+          "page": "Lissen",
+          "pageid": 91755,
+          "revision_id": 250771,
+          "timestamp": "2026-11-09T04:52:00Z"
+        },
+        {
+          "page": "Biwarned",
+          "pageid": 91757,
+          "revision_id": 250772,
+          "timestamp": "2026-11-09T04:52:08Z"
+        },
+        {
+          "page": "Lantot",
+          "pageid": 91742,
+          "revision_id": 237895,
+          "timestamp": "2025-10-03T05:29:13Z"
+        },
+        {
+          "page": "Lantorch",
+          "pageid": 91740,
+          "revision_id": 237894,
+          "timestamp": "2025-10-03T05:29:01Z"
+        },
+        {
+          "page": "Milgoo",
+          "pageid": 91752,
+          "revision_id": 237355,
+          "timestamp": "2025-09-23T01:05:02Z"
+        },
+        {
+          "page": "Rancidor",
+          "pageid": 91741,
+          "revision_id": 237356,
+          "timestamp": "2025-09-23T01:05:36Z"
+        },
+        {
+          "page": "Nautling",
+          "pageid": 92053,
+          "revision_id": 251140,
+          "timestamp": "2026-11-12T04:42:33Z"
+        },
+        {
+          "page": "Nautillect",
+          "pageid": 92101,
+          "revision_id": 250773,
+          "timestamp": "2026-11-09T04:52:15Z"
+        },
+        {
+          "page": "Naukout",
+          "pageid": 92103,
+          "revision_id": 237896,
+          "timestamp": "2025-10-03T05:30:44Z"
+        },
+        {
+          "page": "Yutiny",
+          "pageid": 92108,
+          "revision_id": 237473,
+          "timestamp": "2025-09-23T19:07:59Z"
+        },
+        {
+          "page": "Yuteen",
+          "pageid": 92121,
+          "revision_id": 237474,
+          "timestamp": "2025-09-23T19:08:05Z"
+        },
+        {
+          "page": "Yutyphoon",
+          "pageid": 92123,
+          "revision_id": 245092,
+          "timestamp": "2026-07-29T15:56:52Z"
+        },
+        {
+          "page": "Venile",
+          "pageid": 92127,
+          "revision_id": 237545,
+          "timestamp": "2025-09-25T01:16:33Z"
+        },
+        {
+          "page": "Verinox",
+          "pageid": 92128,
+          "revision_id": 242661,
+          "timestamp": "2026-02-16T02:07:59Z"
+        },
+        {
+          "page": "Verinosaur",
+          "pageid": 92129,
+          "revision_id": 242656,
+          "timestamp": "2026-02-15T23:57:35Z"
+        },
+        {
+          "page": "Nymvolt",
+          "pageid": 92342,
+          "revision_id": 237373,
+          "timestamp": "2025-09-23T02:08:30Z"
+        },
+        {
+          "page": "Ohmbolt",
+          "pageid": 92363,
+          "revision_id": 237374,
+          "timestamp": "2025-09-23T02:08:32Z"
+        },
+        {
+          "page": "Plasmoth",
+          "pageid": 92364,
+          "revision_id": 239127,
+          "timestamp": "2025-11-02T03:03:39Z"
+        },
+        {
+          "page": "Cicalute",
+          "pageid": 92511,
+          "revision_id": 250774,
+          "timestamp": "2026-11-09T04:52:24Z"
+        },
+        {
+          "page": "Violana",
+          "pageid": 92518,
+          "revision_id": 250775,
+          "timestamp": "2026-11-09T04:52:31Z"
+        },
+        {
+          "page": "Goswing",
+          "pageid": 92521,
+          "revision_id": 237534,
+          "timestamp": "2025-09-24T21:14:48Z"
+        },
+        {
+          "page": "Ganderveil",
+          "pageid": 92522,
+          "revision_id": 237535,
+          "timestamp": "2025-09-24T21:14:55Z"
+        },
+        {
+          "page": "Banooh",
+          "pageid": 93036,
+          "revision_id": 253055,
+          "timestamp": "2026-11-29T05:26:29Z"
+        },
+        {
+          "page": "Banokey",
+          "pageid": 93038,
+          "revision_id": 246577,
+          "timestamp": "2026-10-31T08:06:41Z"
+        },
+        {
+          "page": "Spirwix",
+          "pageid": 93031,
+          "revision_id": 253109,
+          "timestamp": "2026-11-29T08:10:18Z"
+        },
+        {
+          "page": "Malevowax",
+          "pageid": 93033,
+          "revision_id": 253232,
+          "timestamp": "2026-11-30T07:01:57Z"
+        },
+        {
+          "page": "Grievestone",
+          "pageid": 93040,
+          "revision_id": 253340,
+          "timestamp": "2026-12-01T19:05:13Z"
+        },
+        {
+          "page": "Obelost",
+          "pageid": 93043,
+          "revision_id": 253341,
+          "timestamp": "2026-12-01T19:07:09Z"
+        },
+        {
+          "page": "Jimby",
+          "pageid": 93536,
+          "revision_id": 250776,
+          "timestamp": "2026-11-09T04:52:42Z"
+        },
+        {
+          "page": "Piccolio",
+          "pageid": 93537,
+          "revision_id": 250777,
+          "timestamp": "2026-11-09T04:52:55Z"
+        },
+        {
+          "page": "Wassel",
+          "pageid": 93538,
+          "revision_id": 251141,
+          "timestamp": "2026-11-12T04:43:49Z"
+        },
+        {
+          "page": "Borealisk",
+          "pageid": 93544,
+          "revision_id": 250790,
+          "timestamp": "2026-11-09T04:58:10Z"
+        },
+        {
+          "page": "Snicle",
+          "pageid": 93888,
+          "revision_id": 246581,
+          "timestamp": "2026-10-31T08:09:24Z"
+        },
+        {
+          "page": "Slivyce",
+          "pageid": 93891,
+          "revision_id": 249624,
+          "timestamp": "2026-11-07T20:40:57Z"
+        },
+        {
+          "page": "Nukichi",
+          "pageid": 94478,
+          "revision_id": 241002,
+          "timestamp": "2026-01-05T21:53:51Z"
+        },
+        {
+          "page": "Dainuki",
+          "pageid": 94479,
+          "revision_id": 242682,
+          "timestamp": "2026-02-17T00:12:17Z"
+        },
+        {
+          "page": "Terracolt",
+          "pageid": 95927,
+          "revision_id": 243135,
+          "timestamp": "2026-03-03T03:00:02Z"
+        },
+        {
+          "page": "Broncotta",
+          "pageid": 95929,
+          "revision_id": 246484,
+          "timestamp": "2026-10-31T00:33:01Z"
+        },
+        {
+          "page": "Minink",
+          "pageid": 96541,
+          "revision_id": 250739,
+          "timestamp": "2026-11-09T03:59:46Z"
+        },
+        {
+          "page": "Erspring",
+          "pageid": 96638,
+          "revision_id": 252960,
+          "timestamp": "2026-11-28T16:35:23Z"
+        },
+        {
+          "page": "Wolkin",
+          "pageid": 96571,
+          "revision_id": 251740,
+          "timestamp": "2026-11-15T20:38:58Z"
+        },
+        {
+          "page": "Fenreign",
+          "pageid": 96547,
+          "revision_id": 252408,
+          "timestamp": "2026-11-25T06:58:08Z"
+        },
+        {
+          "page": "Vermador",
+          "pageid": 95707,
+          "revision_id": 250282,
+          "timestamp": "2026-11-08T16:19:46Z"
+        },
+        {
+          "page": "Puppear",
+          "pageid": 96748,
+          "revision_id": 252497,
+          "timestamp": "2026-11-25T23:55:28Z"
+        },
+        {
+          "page": "Pubble",
+          "pageid": 96863,
+          "revision_id": 252496,
+          "timestamp": "2026-11-25T23:54:49Z"
+        },
+        {
+          "page": "Pompamol",
+          "pageid": 96747,
+          "revision_id": 252495,
+          "timestamp": "2026-11-25T23:51:29Z"
+        },
+        {
+          "page": "Cubscoot",
+          "pageid": 96746,
+          "revision_id": 249067,
+          "timestamp": "2026-11-07T06:39:36Z"
+        },
+        {
+          "page": "Grizzol",
+          "pageid": 96745,
+          "revision_id": 249070,
+          "timestamp": "2026-11-07T06:40:40Z"
+        },
+        {
+          "page": "Grizurus",
+          "pageid": 96693,
+          "revision_id": 252400,
+          "timestamp": "2026-11-25T06:51:36Z"
+        },
+        {
+          "page": "Larvoll",
+          "pageid": 96694,
+          "revision_id": 251932,
+          "timestamp": "2026-11-19T05:30:30Z"
+        },
+        {
+          "page": "Helmant",
+          "pageid": 96614,
+          "revision_id": 249133,
+          "timestamp": "2026-11-07T07:33:27Z"
+        },
+        {
+          "page": "Regaliant",
+          "pageid": 96570,
+          "revision_id": 251811,
+          "timestamp": "2026-11-16T19:49:34Z"
+        },
+        {
+          "page": "Spinette",
+          "pageid": 96749,
+          "revision_id": 250742,
+          "timestamp": "2026-11-09T04:02:03Z"
+        },
+        {
+          "page": "Spinder",
+          "pageid": 96750,
+          "revision_id": 249150,
+          "timestamp": "2026-11-07T08:11:12Z"
+        },
+        {
+          "page": "Silegant",
+          "pageid": 96751,
+          "revision_id": 252399,
+          "timestamp": "2026-11-25T01:27:01Z"
+        },
+        {
+          "page": "Trilobit",
+          "pageid": 96640,
+          "revision_id": 249229,
+          "timestamp": "2026-11-07T09:31:34Z"
+        },
+        {
+          "page": "Skirmapod",
+          "pageid": 96830,
+          "revision_id": 250519,
+          "timestamp": "2026-11-08T22:57:33Z"
+        },
+        {
+          "page": "Curccul",
+          "pageid": 96752,
+          "revision_id": 250743,
+          "timestamp": "2026-11-09T04:02:58Z"
+        },
+        {
+          "page": "Culstrum",
+          "pageid": 96755,
+          "revision_id": 249268,
+          "timestamp": "2026-11-07T10:18:45Z"
+        },
+        {
+          "page": "Culiosaur",
+          "pageid": 96689,
+          "revision_id": 252345,
+          "timestamp": "2026-11-24T06:55:02Z"
+        },
+        {
+          "page": "Esperae",
+          "pageid": 96623,
+          "revision_id": 252261,
+          "timestamp": "2026-11-22T18:17:54Z"
+        },
+        {
+          "page": "Infaella",
+          "pageid": 96624,
+          "revision_id": 252694,
+          "timestamp": "2026-11-28T00:30:44Z"
+        },
+        {
+          "page": "Ponite",
+          "pageid": 96612,
+          "revision_id": 250745,
+          "timestamp": "2026-11-09T04:03:23Z"
+        },
+        {
+          "page": "Krystallion",
+          "pageid": 96546,
+          "revision_id": 251275,
+          "timestamp": "2026-11-13T02:11:39Z"
+        },
+        {
+          "page": "Sylphairi",
+          "pageid": 96641,
+          "revision_id": 252703,
+          "timestamp": "2026-11-28T00:48:56Z"
+        },
+        {
+          "page": "Sylphae",
+          "pageid": 96616,
+          "revision_id": 252704,
+          "timestamp": "2026-11-28T00:49:33Z"
+        },
+        {
+          "page": "Sylphyr",
+          "pageid": 96627,
+          "revision_id": 252756,
+          "timestamp": "2026-11-28T05:22:00Z"
+        },
+        {
+          "page": "Humby",
+          "pageid": 96757,
+          "revision_id": 251255,
+          "timestamp": "2026-11-13T00:38:44Z"
+        },
+        {
+          "page": "Kolipeep",
+          "pageid": 96790,
+          "revision_id": 251254,
+          "timestamp": "2026-11-13T00:38:39Z"
+        },
+        {
+          "page": "Cubali",
+          "pageid": 95076,
+          "revision_id": 251816,
+          "timestamp": "2026-11-16T21:16:53Z"
+        },
+        {
+          "page": "Psygris",
+          "pageid": 96692,
+          "revision_id": 252402,
+          "timestamp": "2026-11-25T06:53:30Z"
+        },
+        {
+          "page": "Arketta",
+          "pageid": 96729,
+          "revision_id": 251887,
+          "timestamp": "2026-11-18T00:54:45Z"
+        },
+        {
+          "page": "Brawfin",
+          "pageid": 96731,
+          "revision_id": 252579,
+          "timestamp": "2026-11-26T09:39:23Z"
+        },
+        {
+          "page": "Gajahra",
+          "pageid": 96733,
+          "revision_id": 252403,
+          "timestamp": "2026-11-25T06:54:03Z"
+        },
+        {
+          "page": "Glintera",
+          "pageid": 95066,
+          "revision_id": 252280,
+          "timestamp": "2026-11-22T20:44:55Z"
+        },
+        {
+          "page": "Noctulite",
+          "pageid": 96759,
+          "revision_id": 248482,
+          "timestamp": "2026-11-04T23:57:52Z"
+        },
+        {
+          "page": "Bismyotis",
+          "pageid": 96760,
+          "revision_id": 252652,
+          "timestamp": "2026-11-27T10:10:21Z"
+        },
+        {
+          "page": "Pikbug",
+          "pageid": 96761,
+          "revision_id": 252665,
+          "timestamp": "2026-11-27T17:50:58Z"
+        },
+        {
+          "page": "Crawlley",
+          "pageid": 96816,
+          "revision_id": 249845,
+          "timestamp": "2026-11-08T00:36:27Z"
+        },
+        {
+          "page": "Carapede",
+          "pageid": 96817,
+          "revision_id": 252702,
+          "timestamp": "2026-11-28T00:47:59Z"
+        },
+        {
+          "page": "Kumiro",
+          "pageid": 96764,
+          "revision_id": 251767,
+          "timestamp": "2026-11-16T08:04:02Z"
+        },
+        {
+          "page": "Vixumi",
+          "pageid": 96766,
+          "revision_id": 250885,
+          "timestamp": "2026-11-10T05:57:35Z"
+        },
+        {
+          "page": "Vollops",
+          "pageid": 96767,
+          "revision_id": 252401,
+          "timestamp": "2026-11-25T06:53:26Z"
+        },
+        {
+          "page": "Snifflin",
+          "pageid": 96770,
+          "revision_id": 250178,
+          "timestamp": "2026-11-08T10:07:13Z"
+        },
+        {
+          "page": "Nostroll",
+          "pageid": 96619,
+          "revision_id": 252859,
+          "timestamp": "2026-11-28T07:23:28Z"
+        },
+        {
+          "page": "Svelpup",
+          "pageid": 94034,
+          "revision_id": 250746,
+          "timestamp": "2026-11-09T04:04:29Z"
+        },
+        {
+          "page": "Sigleo",
+          "pageid": 97088,
+          "revision_id": 250930,
+          "timestamp": "2026-11-10T07:37:26Z"
+        },
+        {
+          "page": "Berserus",
+          "pageid": 96604,
+          "revision_id": 252994,
+          "timestamp": "2026-11-28T18:04:22Z"
+        },
+        {
+          "page": "Tadplode",
+          "pageid": 96784,
+          "revision_id": 252667,
+          "timestamp": "2026-11-27T17:51:04Z"
+        },
+        {
+          "page": "Nitroad",
+          "pageid": 96786,
+          "revision_id": 250378,
+          "timestamp": "2026-11-08T20:16:14Z"
+        },
+        {
+          "page": "Snugguin",
+          "pageid": 96716,
+          "revision_id": 252498,
+          "timestamp": "2026-11-26T00:32:42Z"
+        },
+        {
+          "page": "Penguard",
+          "pageid": 96971,
+          "revision_id": 252499,
+          "timestamp": "2026-11-26T00:33:18Z"
+        },
+        {
+          "page": "Frigicrest",
+          "pageid": 96973,
+          "revision_id": 252500,
+          "timestamp": "2026-11-26T00:33:45Z"
+        },
+        {
+          "page": "Plasmite",
+          "pageid": 96567,
+          "revision_id": 252666,
+          "timestamp": "2026-11-27T17:51:00Z"
+        },
+        {
+          "page": "Coagulex",
+          "pageid": 96680,
+          "revision_id": 252406,
+          "timestamp": "2026-11-25T06:56:21Z"
+        },
+        {
+          "page": "Embryx",
+          "pageid": 96687,
+          "revision_id": 250475,
+          "timestamp": "2026-11-08T22:12:52Z"
+        },
+        {
+          "page": "Cocoonyx",
+          "pageid": 96678,
+          "revision_id": 250478,
+          "timestamp": "2026-11-08T22:14:03Z"
+        },
+        {
+          "page": "Archanox",
+          "pageid": 96679,
+          "revision_id": 252407,
+          "timestamp": "2026-11-25T06:56:46Z"
+        },
+        {
+          "page": "Koz-Moh",
+          "pageid": 96607,
+          "revision_id": 251032,
+          "timestamp": "2026-11-11T03:39:59Z"
+        },
+        {
+          "page": "Ohni-On",
+          "pageid": 96615,
+          "revision_id": 251031,
+          "timestamp": "2026-11-11T03:39:53Z"
+        },
+        {
+          "page": "Koz-Mech",
+          "pageid": 96631,
+          "revision_id": 253250,
+          "timestamp": "2026-12-01T03:08:37Z"
+        },
+        {
+          "page": "Navilite",
+          "pageid": 96566,
+          "revision_id": 250695,
+          "timestamp": "2026-11-09T03:11:21Z"
+        },
+        {
+          "page": "Xenark",
+          "pageid": 96569,
+          "revision_id": 252701,
+          "timestamp": "2026-11-28T00:47:20Z"
+        },
+        {
+          "page": "Radiarc",
+          "pageid": 96630,
+          "revision_id": 250697,
+          "timestamp": "2026-11-09T03:12:24Z"
+        },
+        {
+          "page": "Eagrim",
+          "pageid": 96665,
+          "revision_id": 250841,
+          "timestamp": "2026-11-09T22:01:16Z"
+        },
+        {
+          "page": "Fowlgur",
+          "pageid": 96832,
+          "revision_id": 250840,
+          "timestamp": "2026-11-09T22:01:06Z"
+        },
+        {
+          "page": "Fulgurath",
+          "pageid": 96827,
+          "revision_id": 251810,
+          "timestamp": "2026-11-16T19:18:00Z"
+        },
+        {
+          "page": "Sprigna",
+          "pageid": 97077,
+          "revision_id": 250843,
+          "timestamp": "2026-11-09T22:10:23Z"
+        },
+        {
+          "page": "Kelpos",
+          "pageid": 96822,
+          "revision_id": 250844,
+          "timestamp": "2026-11-09T22:10:28Z"
+        },
+        {
+          "page": "Slugoona",
+          "pageid": 96834,
+          "revision_id": 251273,
+          "timestamp": "2026-11-13T02:11:10Z"
+        },
+        {
+          "page": "Ignigrub",
+          "pageid": 96720,
+          "revision_id": 251281,
+          "timestamp": "2026-11-13T02:13:57Z"
+        },
+        {
+          "page": "Caranade",
+          "pageid": 96721,
+          "revision_id": 251279,
+          "timestamp": "2026-11-13T02:13:33Z"
+        },
+        {
+          "page": "Stagnite",
+          "pageid": 96738,
+          "revision_id": 252741,
+          "timestamp": "2026-11-28T04:05:15Z"
+        },
+        {
+          "page": "Mudmelo",
+          "pageid": 97747,
+          "revision_id": 253185,
+          "timestamp": "2026-11-30T02:34:49Z"
+        },
+        {
+          "page": "Chocolotl",
+          "pageid": 97748,
+          "revision_id": 253188,
+          "timestamp": "2026-11-30T02:35:55Z"
+        },
+        {
+          "page": "Smorasaur",
+          "pageid": 97749,
+          "revision_id": 253187,
+          "timestamp": "2026-11-30T02:35:43Z"
+        },
+        {
+          "page": "Steekey",
+          "pageid": 97737,
+          "revision_id": 253096,
+          "timestamp": "2026-11-29T07:17:32Z"
+        },
+        {
+          "page": "Clerimel",
+          "pageid": 97738,
+          "revision_id": 253035,
+          "timestamp": "2026-11-29T03:24:28Z"
+        },
+        {
+          "page": "Duskit",
+          "pageid": 8483,
+          "revision_id": 252900,
+          "timestamp": "2026-11-28T09:32:02Z"
+        },
+        {
+          "page": "Ikazune",
+          "pageid": 23048,
+          "revision_id": 251033,
+          "timestamp": "2026-11-11T03:51:56Z"
+        },
+        {
+          "page": "Protogon",
+          "pageid": 57377,
+          "revision_id": 253655,
+          "timestamp": "2026-12-08T03:15:24Z"
+        },
+        {
+          "page": "Dakuda",
+          "pageid": 90330,
+          "revision_id": 252071,
+          "timestamp": "2026-11-21T07:27:40Z"
+        },
+        {
+          "page": "Yamashkigal",
+          "pageid": 96551,
+          "revision_id": 253010,
+          "timestamp": "2026-11-28T22:01:47Z"
+        },
+        {
+          "page": "Cosmeleon",
+          "pageid": 92358,
+          "revision_id": 252901,
+          "timestamp": "2026-11-28T09:32:19Z"
+        },
+        {
+          "page": "Mutagon",
+          "pageid": 63344,
+          "revision_id": 250781,
+          "timestamp": "2026-11-09T04:55:55Z"
+        },
+        {
+          "page": "Cephalops",
+          "pageid": 78959,
+          "revision_id": 237773,
+          "timestamp": "2025-09-30T05:42:39Z"
+        },
+        {
+          "page": "Elephage",
+          "pageid": 87283,
+          "revision_id": 237378,
+          "timestamp": "2025-09-23T02:24:04Z"
+        },
+        {
+          "page": "Phagenaut",
+          "pageid": 88236,
+          "revision_id": 237377,
+          "timestamp": "2025-09-23T02:23:59Z"
+        },
+        {
+          "page": "Glacadia",
+          "pageid": 90338,
+          "revision_id": 250792,
+          "timestamp": "2026-11-09T04:58:34Z"
+        },
+        {
+          "page": "Arceros",
+          "pageid": 90334,
+          "revision_id": 237787,
+          "timestamp": "2025-09-30T06:13:25Z"
+        },
+        {
+          "page": "Novadeaus",
+          "pageid": 90335,
+          "revision_id": 251149,
+          "timestamp": "2026-11-12T05:42:49Z"
+        },
+        {
+          "page": "Morphezu",
+          "pageid": 92092,
+          "revision_id": 250782,
+          "timestamp": "2026-11-09T04:56:08Z"
+        },
+        {
+          "page": "Behemoroth",
+          "pageid": 92126,
+          "revision_id": 244229,
+          "timestamp": "2026-06-05T21:00:08Z"
+        },
+        {
+          "page": "Leviatross",
+          "pageid": 92109,
+          "revision_id": 244228,
+          "timestamp": "2026-06-05T20:59:57Z"
+        },
+        {
+          "page": "Cosmiore",
+          "pageid": 83626,
+          "revision_id": 250783,
+          "timestamp": "2026-11-09T04:56:21Z"
+        },
+        {
+          "page": "Solnecta",
+          "pageid": 94477,
+          "revision_id": 250784,
+          "timestamp": "2026-11-09T04:56:30Z"
+        },
+        {
+          "page": "Nymaurae",
+          "pageid": 80796,
+          "revision_id": 253082,
+          "timestamp": "2026-11-29T06:32:13Z"
+        },
+        {
+          "page": "Nymesis",
+          "pageid": 93042,
+          "revision_id": 253265,
+          "timestamp": "2026-12-01T09:07:23Z"
+        },
+        {
+          "page": "Metronette",
+          "pageid": 78039,
+          "revision_id": 253117,
+          "timestamp": "2026-11-29T08:17:32Z"
+        },
+        {
+          "page": "Nevermare",
+          "pageid": 84784,
+          "revision_id": 253083,
+          "timestamp": "2026-11-29T06:34:34Z"
+        },
+        {
+          "page": "Gargolem",
+          "pageid": 88403,
+          "revision_id": 253193,
+          "timestamp": "2026-11-30T02:53:59Z"
+        },
+        {
+          "page": "Odoyaga",
+          "pageid": 90826,
+          "revision_id": 253085,
+          "timestamp": "2026-11-29T06:38:48Z"
+        },
+        {
+          "page": "Gorgamat",
+          "pageid": 97740,
+          "revision_id": 253231,
+          "timestamp": "2026-11-30T06:56:27Z"
+        },
+        {
+          "page": "Wabalisc",
+          "pageid": 79295,
+          "revision_id": 252712,
+          "timestamp": "2026-11-28T01:32:27Z"
+        },
+        {
+          "page": "Akhalos",
+          "pageid": 85383,
+          "revision_id": 251834,
+          "timestamp": "2026-11-17T06:16:18Z"
+        },
+        {
+          "page": "Celesting",
+          "pageid": 88601,
+          "revision_id": 253240,
+          "timestamp": "2026-11-30T09:25:52Z"
+        },
+        {
+          "page": "Mimask",
+          "pageid": 91201,
+          "revision_id": 241909,
+          "timestamp": "2026-01-27T00:02:20Z"
+        },
+        {
+          "page": "Grimyuline",
+          "pageid": 93552,
+          "revision_id": 245554,
+          "timestamp": "2026-08-24T02:52:04Z"
+        }
+      ]
+    },
+    {
+      "page": "Rally Ranch",
+      "url": "https://loomian-legacy.fandom.com/wiki/Rally_Ranch",
+      "used_for": "rally mechanics and family-shared rule; the page does not provide an exhaustive move-by-family catalog, so individual Loomian move tables supply the actual move list",
+      "revision": {
+        "page": "Rally Ranch",
+        "pageid": 29650,
+        "revision_id": 252798,
+        "timestamp": "2026-11-28T06:42:12Z"
+      }
+    }
+  ],
+  "schema_notes": {
+    "move_ids": "assigned sequentially by case-insensitive alphabetical move name because wiki does not assign move IDs",
+    "loomian_ids": "current Loomian index IDs used; the old module differs for some Loomians and its IDs were not used",
+    "evolution_line_id": "minimum current index ID in each connected evolution component",
+    "multi_form_pages": "base/first form only is represented; alternate form labels and alternate-form typing/abilities are outside this schema",
+    "rally": "union of listed rally moves within an evolution line; disagreements are explicitly tagged needs_review and listed below",
+    "methods": "level_up, rally, manual (wiki tutor table), and scorb (extra source method not included in the original plan)",
+    "unknown_numeric_move_fields": "stored as null with the original wiki value in *_raw fields"
+  },
+  "validation": {
+    "loomian_count": 382,
+    "unique_loomian_ids": 382,
+    "loomian_id_gaps": [
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      372,
+      384
+    ],
+    "element_count": 17,
+    "move_count": 465,
+    "learnset_relation_count": 8959,
+    "evolution_edge_count": 210,
+    "duplicate_loomian_ids": [],
+    "duplicate_move_ids": [],
+    "unresolved_relation_count": 0,
+    "loomians_without_any_learnset_relation": 0,
+    "rally_family_disagreements": 5,
+    "current_index_vs_category_unmatched": [],
+    "stale_module_ID_mismatches": [
+      {
+        "name": "Duskit",
+        "old_module_id": 289,
+        "current_index_id": 367
+      },
+      {
+        "name": "Ikazune",
+        "old_module_id": 290,
+        "current_index_id": 368
+      },
+      {
+        "name": "Protogon",
+        "old_module_id": 291,
+        "current_index_id": 369
+      },
+      {
+        "name": "Dakuda",
+        "old_module_id": 292,
+        "current_index_id": 370
+      },
+      {
+        "name": "Cosmeleon",
+        "old_module_id": 295,
+        "current_index_id": 373
+      },
+      {
+        "name": "Mutagon",
+        "old_module_id": 296,
+        "current_index_id": 374
+      },
+      {
+        "name": "Cephalops",
+        "old_module_id": 297,
+        "current_index_id": 375
+      },
+      {
+        "name": "Elephage",
+        "old_module_id": 298,
+        "current_index_id": 376
+      },
+      {
+        "name": "Phagenaut",
+        "old_module_id": 299,
+        "current_index_id": 377
+      },
+      {
+        "name": "Glacadia",
+        "old_module_id": 300,
+        "current_index_id": 378
+      },
+      {
+        "name": "Arceros",
+        "old_module_id": 301,
+        "current_index_id": 379
+      },
+      {
+        "name": "Novadeaus",
+        "old_module_id": 302,
+        "current_index_id": 380
+      },
+      {
+        "name": "Morphezu",
+        "old_module_id": 303,
+        "current_index_id": 381
+      },
+      {
+        "name": "Behemoroth",
+        "old_module_id": 304,
+        "current_index_id": 382
+      },
+      {
+        "name": "Leviatross",
+        "old_module_id": 305,
+        "current_index_id": 383
+      },
+      {
+        "name": "Cosmiore",
+        "old_module_id": 307,
+        "current_index_id": 385
+      },
+      {
+        "name": "Solnecta",
+        "old_module_id": 308,
+        "current_index_id": 386
+      },
+      {
+        "name": "Nymaurae",
+        "old_module_id": 309,
+        "current_index_id": 387
+      },
+      {
+        "name": "Nymesis",
+        "old_module_id": 310,
+        "current_index_id": 388
+      },
+      {
+        "name": "Metronette",
+        "old_module_id": 311,
+        "current_index_id": 389
+      },
+      {
+        "name": "Nevermare",
+        "old_module_id": 312,
+        "current_index_id": 390
+      },
+      {
+        "name": "Gargolem",
+        "old_module_id": 313,
+        "current_index_id": 391
+      },
+      {
+        "name": "Odoyaga",
+        "old_module_id": 314,
+        "current_index_id": 392
+      },
+      {
+        "name": "Wabalisc",
+        "old_module_id": 315,
+        "current_index_id": 394
+      },
+      {
+        "name": "Akhalos",
+        "old_module_id": 316,
+        "current_index_id": 395
+      },
+      {
+        "name": "Celesting",
+        "old_module_id": 317,
+        "current_index_id": 396
+      },
+      {
+        "name": "Mimask",
+        "old_module_id": 318,
+        "current_index_id": 397
+      },
+      {
+        "name": "Grimyuline",
+        "old_module_id": 319,
+        "current_index_id": 398
+      }
+    ],
+    "page_templates_by_method": {
+      "level": 5846,
+      "rally": 3411,
+      "tutor": 2044,
+      "priorevo": 31,
+      "scorb": 68
+    },
+    "issues": [
+      {
+        "type": "rally_move_disagreement",
+        "count": 5,
+        "status": "needs_review",
+        "examples": [
+          {
+            "evolution_line_id": 50,
+            "members": {
+              "Kabunga": [
+                "Bag of Tricks",
+                "Coconut Bomb",
+                "Dissipate",
+                "Muck Blast",
+                "Nature's Force",
+                "Provoke",
+                "Psycho Blast",
+                "Scapegoat",
+                "Tear Down",
+                "Toxic Spores",
+                "Wonder Herb"
+              ],
+              "Wiki-Wiki": [
+                "Coconut Bomb",
+                "Muck Blast",
+                "Nature's Force",
+                "Provoke",
+                "Scapegoat",
+                "Tear Down",
+                "Toxic Spores",
+                "Wonder Herb"
+              ],
+              "Chartiki": [
+                "Coconut Bomb",
+                "Muck Blast",
+                "Nature's Force",
+                "Provoke",
+                "Scapegoat",
+                "Tear Down",
+                "Toxic Spores",
+                "Wonder Herb"
+              ],
+              "Waka-Laka": [
+                "Bag of Tricks",
+                "Dissipate",
+                "Muck Blast",
+                "Provoke",
+                "Psycho Blast",
+                "Scapegoat",
+                "Tear Down",
+                "Toxic Spores"
+              ],
+              "Thawmin": [
+                "Bag of Tricks",
+                "Dissipate",
+                "Muck Blast",
+                "Provoke",
+                "Psycho Blast",
+                "Scapegoat",
+                "Tear Down",
+                "Toxic Spores"
+              ]
+            },
+            "union": [
+              "Bag of Tricks",
+              "Coconut Bomb",
+              "Dissipate",
+              "Muck Blast",
+              "Nature's Force",
+              "Provoke",
+              "Psycho Blast",
+              "Scapegoat",
+              "Tear Down",
+              "Toxic Spores",
+              "Wonder Herb"
+            ]
+          },
+          {
+            "evolution_line_id": 37,
+            "members": {
+              "Grubby": [
+                "Baneful Bash",
+                "Provoke",
+                "Rough Up",
+                "Venom Chomp",
+                "Wing Slap"
+              ],
+              "Coonucopia": [
+                "Provoke",
+                "Rough Up",
+                "Venom Chomp",
+                "Wing Slap"
+              ],
+              "Terraclaw": [
+                "Baneful Bash",
+                "Provoke",
+                "Rough Up",
+                "Venom Chomp",
+                "Wing Slap"
+              ]
+            },
+            "union": [
+              "Baneful Bash",
+              "Provoke",
+              "Rough Up",
+              "Venom Chomp",
+              "Wing Slap"
+            ]
+          },
+          {
+            "evolution_line_id": 59,
+            "members": {
+              "Phancub": [
+                "Barbs",
+                "Final Ruse",
+                "Harrow",
+                "Provoke",
+                "Shadow Sprint",
+                "Shadowbox",
+                "Sharpen",
+                "Slap Down",
+                "Soul Storm"
+              ],
+              "Ursoul": [
+                "Barbs",
+                "Final Ruse",
+                "Harrow",
+                "Provoke",
+                "Shadow Sprint",
+                "Shadowbox",
+                "Slap Down",
+                "Soul Storm"
+              ],
+              "Ursnac": [
+                "Final Ruse",
+                "Shadow Sprint",
+                "Sharpen",
+                "Slap Down"
+              ]
+            },
+            "union": [
+              "Barbs",
+              "Final Ruse",
+              "Harrow",
+              "Provoke",
+              "Shadow Sprint",
+              "Shadowbox",
+              "Sharpen",
+              "Slap Down",
+              "Soul Storm"
+            ]
+          },
+          {
+            "evolution_line_id": 74,
+            "members": {
+              "Cafnote": [
+                "Battle Chime",
+                "Earthquake",
+                "Hullabaloo",
+                "Magnify",
+                "Mega Chomp",
+                "Peace of Mind",
+                "Provoke",
+                "Raging Howl",
+                "Raging Tackle",
+                "Rogue Assault",
+                "Tease"
+              ],
+              "Trumbull": [
+                "Battle Chime",
+                "Earthquake",
+                "Mega Chomp",
+                "Raging Tackle",
+                "Rogue Assault"
+              ],
+              "Mootune": [
+                "Hullabaloo",
+                "Magnify",
+                "Peace of Mind",
+                "Provoke",
+                "Raging Howl",
+                "Tease"
+              ]
+            },
+            "union": [
+              "Battle Chime",
+              "Earthquake",
+              "Hullabaloo",
+              "Magnify",
+              "Mega Chomp",
+              "Peace of Mind",
+              "Provoke",
+              "Raging Howl",
+              "Raging Tackle",
+              "Rogue Assault",
+              "Tease"
+            ]
+          },
+          {
+            "evolution_line_id": 67,
+            "members": {
+              "Craytal": [
+                "Blaze Rush",
+                "Blaze of Glory",
+                "Brawn Boost",
+                "Charred Claws",
+                "Earthquake",
+                "Fire Breath",
+                "Flare Blast",
+                "High-Pitch Screech",
+                "Mudslide",
+                "Phantom Slash",
+                "Raging Flame",
+                "Raging Tackle",
+                "Tear Down",
+                "Timber Thrash",
+                "Tricky Tactics",
+                "Vine Lash"
+              ],
+              "Krakaloa": [
+                "Blaze Rush",
+                "Blaze of Glory",
+                "Brawn Boost",
+                "Charred Claws",
+                "Fire Breath",
+                "Flare Blast",
+                "High-Pitch Screech",
+                "Mudslide",
+                "Phantom Slash",
+                "Raging Flame",
+                "Tear Down",
+                "Tricky Tactics"
+              ],
+              "Volkaloa": [
+                "Blaze Rush",
+                "Blaze of Glory",
+                "Brawn Boost",
+                "Charred Claws",
+                "Fire Breath",
+                "Flare Blast",
+                "High-Pitch Screech",
+                "Mudslide",
+                "Phantom Slash",
+                "Raging Flame",
+                "Tear Down",
+                "Tricky Tactics"
+              ],
+              "Festifir": [
+                "Brawn Boost",
+                "Earthquake",
+                "Raging Tackle",
+                "Timber Thrash",
+                "Tricky Tactics",
+                "Vine Lash"
+              ],
+              "Leshent": [
+                "Brawn Boost",
+                "Earthquake",
+                "Raging Tackle",
+                "Timber Thrash",
+                "Tricky Tactics",
+                "Vine Lash"
+              ]
+            },
+            "union": [
+              "Blaze Rush",
+              "Blaze of Glory",
+              "Brawn Boost",
+              "Charred Claws",
+              "Earthquake",
+              "Fire Breath",
+              "Flare Blast",
+              "High-Pitch Screech",
+              "Mudslide",
+              "Phantom Slash",
+              "Raging Flame",
+              "Raging Tackle",
+              "Tear Down",
+              "Timber Thrash",
+              "Tricky Tactics",
+              "Vine Lash"
+            ]
+          }
+        ]
+      }
+    ],
+    "detail_pages_missing_from_roster": []
+  },
+  "scope_notes": [
+    "The index table contains 382 numbered Loomian records; the article also reports two unobtainable species (Moldecca and the unnamed Loomian nicknamed Starla) that have no numbered roster entries and are excluded.",
+    "Alternate forms on multi-form pages are not separate records; the base/first form supplies the type and ability fields."
+  ],
+  "source_page_count": 382,
+  "rally_disagreements": [
+    {
+      "evolution_line_id": 50,
+      "members": {
+        "Kabunga": [
+          "Bag of Tricks",
+          "Coconut Bomb",
+          "Dissipate",
+          "Muck Blast",
+          "Nature's Force",
+          "Provoke",
+          "Psycho Blast",
+          "Scapegoat",
+          "Tear Down",
+          "Toxic Spores",
+          "Wonder Herb"
+        ],
+        "Wiki-Wiki": [
+          "Coconut Bomb",
+          "Muck Blast",
+          "Nature's Force",
+          "Provoke",
+          "Scapegoat",
+          "Tear Down",
+          "Toxic Spores",
+          "Wonder Herb"
+        ],
+        "Chartiki": [
+          "Coconut Bomb",
+          "Muck Blast",
+          "Nature's Force",
+          "Provoke",
+          "Scapegoat",
+          "Tear Down",
+          "Toxic Spores",
+          "Wonder Herb"
+        ],
+        "Waka-Laka": [
+          "Bag of Tricks",
+          "Dissipate",
+          "Muck Blast",
+          "Provoke",
+          "Psycho Blast",
+          "Scapegoat",
+          "Tear Down",
+          "Toxic Spores"
+        ],
+        "Thawmin": [
+          "Bag of Tricks",
+          "Dissipate",
+          "Muck Blast",
+          "Provoke",
+          "Psycho Blast",
+          "Scapegoat",
+          "Tear Down",
+          "Toxic Spores"
+        ]
+      },
+      "union": [
+        "Bag of Tricks",
+        "Coconut Bomb",
+        "Dissipate",
+        "Muck Blast",
+        "Nature's Force",
+        "Provoke",
+        "Psycho Blast",
+        "Scapegoat",
+        "Tear Down",
+        "Toxic Spores",
+        "Wonder Herb"
+      ]
+    },
+    {
+      "evolution_line_id": 37,
+      "members": {
+        "Grubby": [
+          "Baneful Bash",
+          "Provoke",
+          "Rough Up",
+          "Venom Chomp",
+          "Wing Slap"
+        ],
+        "Coonucopia": [
+          "Provoke",
+          "Rough Up",
+          "Venom Chomp",
+          "Wing Slap"
+        ],
+        "Terraclaw": [
+          "Baneful Bash",
+          "Provoke",
+          "Rough Up",
+          "Venom Chomp",
+          "Wing Slap"
+        ]
+      },
+      "union": [
+        "Baneful Bash",
+        "Provoke",
+        "Rough Up",
+        "Venom Chomp",
+        "Wing Slap"
+      ]
+    },
+    {
+      "evolution_line_id": 59,
+      "members": {
+        "Phancub": [
+          "Barbs",
+          "Final Ruse",
+          "Harrow",
+          "Provoke",
+          "Shadow Sprint",
+          "Shadowbox",
+          "Sharpen",
+          "Slap Down",
+          "Soul Storm"
+        ],
+        "Ursoul": [
+          "Barbs",
+          "Final Ruse",
+          "Harrow",
+          "Provoke",
+          "Shadow Sprint",
+          "Shadowbox",
+          "Slap Down",
+          "Soul Storm"
+        ],
+        "Ursnac": [
+          "Final Ruse",
+          "Shadow Sprint",
+          "Sharpen",
+          "Slap Down"
+        ]
+      },
+      "union": [
+        "Barbs",
+        "Final Ruse",
+        "Harrow",
+        "Provoke",
+        "Shadow Sprint",
+        "Shadowbox",
+        "Sharpen",
+        "Slap Down",
+        "Soul Storm"
+      ]
+    },
+    {
+      "evolution_line_id": 74,
+      "members": {
+        "Cafnote": [
+          "Battle Chime",
+          "Earthquake",
+          "Hullabaloo",
+          "Magnify",
+          "Mega Chomp",
+          "Peace of Mind",
+          "Provoke",
+          "Raging Howl",
+          "Raging Tackle",
+          "Rogue Assault",
+          "Tease"
+        ],
+        "Trumbull": [
+          "Battle Chime",
+          "Earthquake",
+          "Mega Chomp",
+          "Raging Tackle",
+          "Rogue Assault"
+        ],
+        "Mootune": [
+          "Hullabaloo",
+          "Magnify",
+          "Peace of Mind",
+          "Provoke",
+          "Raging Howl",
+          "Tease"
+        ]
+      },
+      "union": [
+        "Battle Chime",
+        "Earthquake",
+        "Hullabaloo",
+        "Magnify",
+        "Mega Chomp",
+        "Peace of Mind",
+        "Provoke",
+        "Raging Howl",
+        "Raging Tackle",
+        "Rogue Assault",
+        "Tease"
+      ]
+    },
+    {
+      "evolution_line_id": 67,
+      "members": {
+        "Craytal": [
+          "Blaze Rush",
+          "Blaze of Glory",
+          "Brawn Boost",
+          "Charred Claws",
+          "Earthquake",
+          "Fire Breath",
+          "Flare Blast",
+          "High-Pitch Screech",
+          "Mudslide",
+          "Phantom Slash",
+          "Raging Flame",
+          "Raging Tackle",
+          "Tear Down",
+          "Timber Thrash",
+          "Tricky Tactics",
+          "Vine Lash"
+        ],
+        "Krakaloa": [
+          "Blaze Rush",
+          "Blaze of Glory",
+          "Brawn Boost",
+          "Charred Claws",
+          "Fire Breath",
+          "Flare Blast",
+          "High-Pitch Screech",
+          "Mudslide",
+          "Phantom Slash",
+          "Raging Flame",
+          "Tear Down",
+          "Tricky Tactics"
+        ],
+        "Volkaloa": [
+          "Blaze Rush",
+          "Blaze of Glory",
+          "Brawn Boost",
+          "Charred Claws",
+          "Fire Breath",
+          "Flare Blast",
+          "High-Pitch Screech",
+          "Mudslide",
+          "Phantom Slash",
+          "Raging Flame",
+          "Tear Down",
+          "Tricky Tactics"
+        ],
+        "Festifir": [
+          "Brawn Boost",
+          "Earthquake",
+          "Raging Tackle",
+          "Timber Thrash",
+          "Tricky Tactics",
+          "Vine Lash"
+        ],
+        "Leshent": [
+          "Brawn Boost",
+          "Earthquake",
+          "Raging Tackle",
+          "Timber Thrash",
+          "Tricky Tactics",
+          "Vine Lash"
+        ]
+      },
+      "union": [
+        "Blaze Rush",
+        "Blaze of Glory",
+        "Brawn Boost",
+        "Charred Claws",
+        "Earthquake",
+        "Fire Breath",
+        "Flare Blast",
+        "High-Pitch Screech",
+        "Mudslide",
+        "Phantom Slash",
+        "Raging Flame",
+        "Raging Tackle",
+        "Tear Down",
+        "Timber Thrash",
+        "Tricky Tactics",
+        "Vine Lash"
+      ]
+    }
+  ],
+  "unresolved_evolutions": [],
+  "type_mismatches": [],
+  "ability_mismatches": [],
+  "missing_move_names": [],
+  "empty_learnsets": [],
+  "spot_checks": [
+    {
+      "case": "Embit / Gust",
+      "status": "checked_no_relation_found",
+      "details": "Embit detail page lists no Gust level-up, rally, or manual entry; the dataset contains Gust relations for its listed learners but none for Embit or evolution_line_id 1."
+    }
+  ]
+}

@@ -1,0 +1,1930 @@
+[
+  {
+    "loomian_id": 26,
+    "evolves_into": 27,
+    "requirement": {
+      "type": "level",
+      "value": 8
+    },
+    "source_page": "Cathorn"
+  },
+  {
+    "loomian_id": 26,
+    "evolves_into": 29,
+    "requirement": {
+      "type": "level",
+      "value": 16
+    },
+    "source_page": "Cathorn"
+  },
+  {
+    "loomian_id": 13,
+    "evolves_into": 14,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Dimpire"
+  },
+  {
+    "loomian_id": 14,
+    "evolves_into": 15,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Dimpire"
+  },
+  {
+    "loomian_id": 4,
+    "evolves_into": 5,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Dripple"
+  },
+  {
+    "loomian_id": 5,
+    "evolves_into": 6,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Dripple"
+  },
+  {
+    "loomian_id": 10,
+    "evolves_into": 11,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Eaglit"
+  },
+  {
+    "loomian_id": 11,
+    "evolves_into": 12,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Eaglit"
+  },
+  {
+    "loomian_id": 1,
+    "evolves_into": 2,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Embit"
+  },
+  {
+    "loomian_id": 2,
+    "evolves_into": 3,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Embit"
+  },
+  {
+    "loomian_id": 7,
+    "evolves_into": 8,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Felver"
+  },
+  {
+    "loomian_id": 8,
+    "evolves_into": 9,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Felver"
+  },
+  {
+    "loomian_id": 16,
+    "evolves_into": 17,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Himbrr"
+  },
+  {
+    "loomian_id": 17,
+    "evolves_into": 18,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Himbrr"
+  },
+  {
+    "loomian_id": 22,
+    "evolves_into": 23,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Luxoar"
+  },
+  {
+    "loomian_id": 22,
+    "evolves_into": 24,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Luxoar"
+  },
+  {
+    "loomian_id": 22,
+    "evolves_into": 25,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Luxoar"
+  },
+  {
+    "loomian_id": 19,
+    "evolves_into": 20,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Stozap"
+  },
+  {
+    "loomian_id": 20,
+    "evolves_into": 21,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Stozap"
+  },
+  {
+    "loomian_id": 30,
+    "evolves_into": 31,
+    "requirement": {
+      "type": "level",
+      "value": 16
+    },
+    "source_page": "Twittle"
+  },
+  {
+    "loomian_id": 31,
+    "evolves_into": 32,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Twittle"
+  },
+  {
+    "loomian_id": 35,
+    "evolves_into": 36,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Antsee"
+  },
+  {
+    "loomian_id": 43,
+    "evolves_into": 44,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Babore"
+  },
+  {
+    "loomian_id": 50,
+    "evolves_into": 51,
+    "requirement": {
+      "type": "special",
+      "value": "Trade"
+    },
+    "source_page": "Chartiki"
+  },
+  {
+    "loomian_id": 50,
+    "evolves_into": 52,
+    "requirement": {
+      "type": "item",
+      "value": "Craytal",
+      "raw": "Trade for [[Craytal]]"
+    },
+    "source_page": "Chartiki"
+  },
+  {
+    "loomian_id": 37,
+    "evolves_into": 38,
+    "requirement": {
+      "type": "level",
+      "value": 10
+    },
+    "source_page": "Coonucopia"
+  },
+  {
+    "loomian_id": 37,
+    "evolves_into": 40,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Coonucopia"
+  },
+  {
+    "loomian_id": 45,
+    "evolves_into": 46,
+    "requirement": {
+      "type": "item",
+      "value": "Thunderfruit",
+      "raw": "Thunderfruit"
+    },
+    "source_page": "Eleguana"
+  },
+  {
+    "loomian_id": 47,
+    "evolves_into": 48,
+    "requirement": {
+      "type": "level",
+      "value": 20
+    },
+    "source_page": "Escargrow"
+  },
+  {
+    "loomian_id": 48,
+    "evolves_into": 49,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Escargrow"
+  },
+  {
+    "loomian_id": 57,
+    "evolves_into": 58,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Gumpod"
+  },
+  {
+    "loomian_id": 50,
+    "evolves_into": 53,
+    "requirement": {
+      "type": "item",
+      "value": "Nightmare Orb",
+      "raw": "Trade while holding [[Nightmare Orb]]"
+    },
+    "source_page": "Kabunga"
+  },
+  {
+    "loomian_id": 50,
+    "evolves_into": 233,
+    "requirement": {
+      "type": "item",
+      "value": "Craytal",
+      "raw": "Trade for Holiday [[Craytal]]"
+    },
+    "source_page": "Kabunga"
+  },
+  {
+    "loomian_id": 41,
+    "evolves_into": 42,
+    "requirement": {
+      "type": "level",
+      "value": 24
+    },
+    "source_page": "Kleptyke"
+  },
+  {
+    "loomian_id": 59,
+    "evolves_into": 60,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Phancub"
+  },
+  {
+    "loomian_id": 59,
+    "evolves_into": 61,
+    "requirement": {
+      "type": "item",
+      "value": "Sweets Jar",
+      "raw": "Sweets Jar"
+    },
+    "source_page": "Phancub"
+  },
+  {
+    "loomian_id": 33,
+    "evolves_into": 34,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Pyder"
+  },
+  {
+    "loomian_id": 55,
+    "evolves_into": 56,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Rakrawla"
+  },
+  {
+    "loomian_id": 81,
+    "evolves_into": 82,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Burroach"
+  },
+  {
+    "loomian_id": 74,
+    "evolves_into": 75,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Cafnote"
+  },
+  {
+    "loomian_id": 74,
+    "evolves_into": 76,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Cafnote"
+  },
+  {
+    "loomian_id": 90,
+    "evolves_into": 91,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Chompactor"
+  },
+  {
+    "loomian_id": 71,
+    "evolves_into": 72,
+    "requirement": {
+      "type": "level",
+      "value": 24
+    },
+    "source_page": "Chrysite"
+  },
+  {
+    "loomian_id": 72,
+    "evolves_into": 73,
+    "requirement": {
+      "type": "level",
+      "value": 40
+    },
+    "source_page": "Chrysite"
+  },
+  {
+    "loomian_id": 87,
+    "evolves_into": 88,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Concredon"
+  },
+  {
+    "loomian_id": 88,
+    "evolves_into": 89,
+    "requirement": {
+      "type": "level",
+      "value": 40
+    },
+    "source_page": "Concredon"
+  },
+  {
+    "loomian_id": 67,
+    "evolves_into": 68,
+    "requirement": {
+      "type": "special",
+      "value": "Trade"
+    },
+    "source_page": "Craytal"
+  },
+  {
+    "loomian_id": 67,
+    "evolves_into": 69,
+    "requirement": {
+      "type": "item",
+      "value": "Kabunga",
+      "raw": "Trade For [[Kabunga]]"
+    },
+    "source_page": "Craytal"
+  },
+  {
+    "loomian_id": 67,
+    "evolves_into": 70,
+    "requirement": {
+      "type": "item",
+      "value": "Decorative Lights",
+      "raw": "Trade while holding [[Decorative Lights]]"
+    },
+    "source_page": "Craytal"
+  },
+  {
+    "loomian_id": 67,
+    "evolves_into": 234,
+    "requirement": {
+      "type": "item",
+      "value": "Kabunga",
+      "raw": "Trade for Halloween [[Kabunga]]"
+    },
+    "source_page": "Craytal"
+  },
+  {
+    "loomian_id": 85,
+    "evolves_into": 86,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Dyeborg"
+  },
+  {
+    "loomian_id": 64,
+    "evolves_into": 65,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Eruptidon"
+  },
+  {
+    "loomian_id": 65,
+    "evolves_into": 66,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Eruptidon"
+  },
+  {
+    "loomian_id": 79,
+    "evolves_into": 80,
+    "requirement": {
+      "type": "item",
+      "value": "Ancient Scepter",
+      "raw": "Ancient Scepter"
+    },
+    "source_page": "Pharoglyph"
+  },
+  {
+    "loomian_id": 62,
+    "evolves_into": 63,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Revenine"
+  },
+  {
+    "loomian_id": 83,
+    "evolves_into": 84,
+    "requirement": {
+      "type": "condition",
+      "value": "Level up with perfect bond"
+    },
+    "source_page": "Stratusoar"
+  },
+  {
+    "loomian_id": 109,
+    "evolves_into": 110,
+    "requirement": {
+      "type": "level",
+      "value": 20
+    },
+    "source_page": "Amphiton"
+  },
+  {
+    "loomian_id": 110,
+    "evolves_into": 111,
+    "requirement": {
+      "type": "item",
+      "value": "Thunderfruit",
+      "raw": "Thunderfruit"
+    },
+    "source_page": "Amphiton"
+  },
+  {
+    "loomian_id": 97,
+    "evolves_into": 98,
+    "requirement": {
+      "type": "item",
+      "value": "Glimmering Scale",
+      "raw": "Glimmering Scale"
+    },
+    "source_page": "Arapaigo"
+  },
+  {
+    "loomian_id": 112,
+    "evolves_into": 113,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Barblast"
+  },
+  {
+    "loomian_id": 112,
+    "evolves_into": 114,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Barblast"
+  },
+  {
+    "loomian_id": 118,
+    "evolves_into": 119,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Bezeldew"
+  },
+  {
+    "loomian_id": 119,
+    "evolves_into": 120,
+    "requirement": {
+      "type": "level",
+      "value": 37
+    },
+    "source_page": "Bezeldew"
+  },
+  {
+    "loomian_id": 103,
+    "evolves_into": 104,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Dobo"
+  },
+  {
+    "loomian_id": 105,
+    "evolves_into": 106,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Dorogo"
+  },
+  {
+    "loomian_id": 92,
+    "evolves_into": 93,
+    "requirement": {
+      "type": "item",
+      "value": "File:Power Core.png|link=Power Core",
+      "raw": "[[File:Power Core.png|link=Power Core]] '''x1'''[[File:Spare Cable.png|link=Spare Cable]] '''x3"
+    },
+    "source_page": "Gardrone"
+  },
+  {
+    "loomian_id": 93,
+    "evolves_into": 94,
+    "requirement": {
+      "type": "item",
+      "value": "File:Power Core.png|link=Power Core",
+      "raw": "[[File:Power Core.png|link=Power Core]] '''x3''' [[File:Quantum Core.png|link=Quantum Core]] '''x1"
+    },
+    "source_page": "Gardrone"
+  },
+  {
+    "loomian_id": 115,
+    "evolves_into": 116,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Garlash"
+  },
+  {
+    "loomian_id": 116,
+    "evolves_into": 117,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Garlash"
+  },
+  {
+    "loomian_id": 95,
+    "evolves_into": 96,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Hunder"
+  },
+  {
+    "loomian_id": 101,
+    "evolves_into": 102,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Joltooth"
+  },
+  {
+    "loomian_id": 107,
+    "evolves_into": 108,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Mawamurk"
+  },
+  {
+    "loomian_id": 99,
+    "evolves_into": 100,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Pyke"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 142,
+    "requirement": {
+      "type": "item",
+      "value": "Florant",
+      "raw": "Check bond after receiving pollen from a [[Florant]] with a [[Loomian Bond|perfect bond]]"
+    },
+    "source_page": "Buzzolen"
+  },
+  {
+    "loomian_id": 121,
+    "evolves_into": 122,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Ceratot"
+  },
+  {
+    "loomian_id": 122,
+    "evolves_into": 123,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Ceratot"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 136,
+    "requirement": {
+      "type": "level",
+      "value": 20
+    },
+    "source_page": "Cervolen"
+  },
+  {
+    "loomian_id": 153,
+    "evolves_into": 154,
+    "requirement": {
+      "type": "level",
+      "value": 29
+    },
+    "source_page": "Copling"
+  },
+  {
+    "loomian_id": 154,
+    "evolves_into": 155,
+    "requirement": {
+      "type": "item",
+      "value": "Copper Nugget",
+      "raw": "Copper Nugget"
+    },
+    "source_page": "Copling"
+  },
+  {
+    "loomian_id": 124,
+    "evolves_into": 125,
+    "requirement": {
+      "type": "item",
+      "value": "Birthday Candle",
+      "raw": "Birthday Candle"
+    },
+    "source_page": "Cupoink"
+  },
+  {
+    "loomian_id": 132,
+    "evolves_into": 133,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Dandylil"
+  },
+  {
+    "loomian_id": 133,
+    "evolves_into": 134,
+    "requirement": {
+      "type": "level",
+      "value": 37
+    },
+    "source_page": "Dandylil"
+  },
+  {
+    "loomian_id": 156,
+    "evolves_into": 157,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Eidohusk"
+  },
+  {
+    "loomian_id": 157,
+    "evolves_into": 158,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Eidohusk"
+  },
+  {
+    "loomian_id": 129,
+    "evolves_into": 130,
+    "requirement": {
+      "type": "level",
+      "value": 14
+    },
+    "source_page": "Gwurm"
+  },
+  {
+    "loomian_id": 130,
+    "evolves_into": 131,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Gwurm"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 145,
+    "requirement": {
+      "type": "item",
+      "value": "Aranatta Trench",
+      "raw": "Level up in [[Aranatta Trench]]"
+    },
+    "source_page": "Hydrolen"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 138,
+    "requirement": {
+      "type": "item",
+      "value": "Petrolith",
+      "raw": "Revive a [[Petrolith]]"
+    },
+    "source_page": "Kirolen"
+  },
+  {
+    "loomian_id": 126,
+    "evolves_into": 127,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Mochibi"
+  },
+  {
+    "loomian_id": 127,
+    "evolves_into": 128,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Mochibi"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 144,
+    "requirement": {
+      "type": "item",
+      "value": "Coal",
+      "raw": "Toss a piece of [[Coal]] or a [[Mystic Wand]] while on a lava rock in [[Igneus Hollow]]"
+    },
+    "source_page": "Pyrolen"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 143,
+    "requirement": {
+      "type": "item",
+      "value": ":Category:Snowy Locations|a snowy area",
+      "raw": "Level up in [[:Category:Snowy Locations|a snowy area]]"
+    },
+    "source_page": "Tundrolen"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 140,
+    "requirement": {
+      "type": "item",
+      "value": "Sepharite Junkyard",
+      "raw": "Fall asleep in tall grass at [[Sepharite Junkyard]]"
+    },
+    "source_page": "Venolen"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 137,
+    "requirement": {
+      "type": "item",
+      "value": "Heiwa Cemetery",
+      "raw": "Faint in [[Heiwa Cemetery]]"
+    },
+    "source_page": "Wendolen"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 141,
+    "requirement": {
+      "type": "item",
+      "value": "Sepharite City",
+      "raw": "Knock out a Heavy Bag at Gym Rats in [[Sepharite City]]"
+    },
+    "source_page": "Wresolen"
+  },
+  {
+    "loomian_id": 135,
+    "evolves_into": 139,
+    "requirement": {
+      "type": "item",
+      "value": "Strong Gusts",
+      "raw": "Level up under [[Strong Gusts]]"
+    },
+    "source_page": "Zepholen"
+  },
+  {
+    "loomian_id": 168,
+    "evolves_into": 169,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Banfino"
+  },
+  {
+    "loomian_id": 186,
+    "evolves_into": 187,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Cinnaboo"
+  },
+  {
+    "loomian_id": 184,
+    "evolves_into": 185,
+    "requirement": {
+      "type": "level",
+      "value": 27
+    },
+    "source_page": "Clionae"
+  },
+  {
+    "loomian_id": 176,
+    "evolves_into": 177,
+    "requirement": {
+      "type": "level",
+      "value": 20
+    },
+    "source_page": "Jellusa"
+  },
+  {
+    "loomian_id": 177,
+    "evolves_into": 178,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Jellusa"
+  },
+  {
+    "loomian_id": 170,
+    "evolves_into": 171,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Kanibo"
+  },
+  {
+    "loomian_id": 181,
+    "evolves_into": 182,
+    "requirement": {
+      "type": "level",
+      "value": 27
+    },
+    "source_page": "Kittone"
+  },
+  {
+    "loomian_id": 174,
+    "evolves_into": 175,
+    "requirement": {
+      "type": "level",
+      "value": 19
+    },
+    "source_page": "Lumello"
+  },
+  {
+    "loomian_id": 165,
+    "evolves_into": 166,
+    "requirement": {
+      "type": "level",
+      "value": 17
+    },
+    "source_page": "Makame"
+  },
+  {
+    "loomian_id": 166,
+    "evolves_into": 167,
+    "requirement": {
+      "type": "level",
+      "value": 37
+    },
+    "source_page": "Makame"
+  },
+  {
+    "loomian_id": 172,
+    "evolves_into": 173,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Samarine"
+  },
+  {
+    "loomian_id": 162,
+    "evolves_into": 163,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Snagoop"
+  },
+  {
+    "loomian_id": 163,
+    "evolves_into": 164,
+    "requirement": {
+      "type": "level",
+      "value": 33
+    },
+    "source_page": "Snagoop"
+  },
+  {
+    "loomian_id": 159,
+    "evolves_into": 160,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Snowl"
+  },
+  {
+    "loomian_id": 160,
+    "evolves_into": 161,
+    "requirement": {
+      "type": "level",
+      "value": 37
+    },
+    "source_page": "Snowl"
+  },
+  {
+    "loomian_id": 179,
+    "evolves_into": 180,
+    "requirement": {
+      "type": "level",
+      "value": 27
+    },
+    "source_page": "Taoshi"
+  },
+  {
+    "loomian_id": 203,
+    "evolves_into": 204,
+    "requirement": {
+      "type": "item",
+      "value": "Brawn Boost",
+      "raw": "Level up knowing [[Brawn Boost]]"
+    },
+    "source_page": "Barbadger"
+  },
+  {
+    "loomian_id": 211,
+    "evolves_into": 212,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Billoforge"
+  },
+  {
+    "loomian_id": 212,
+    "evolves_into": 213,
+    "requirement": {
+      "type": "level",
+      "value": 37
+    },
+    "source_page": "Billoforge"
+  },
+  {
+    "loomian_id": 191,
+    "evolves_into": 192,
+    "requirement": {
+      "type": "level",
+      "value": 27
+    },
+    "source_page": "Bunnecki"
+  },
+  {
+    "loomian_id": 208,
+    "evolves_into": 209,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Charonyx"
+  },
+  {
+    "loomian_id": 209,
+    "evolves_into": 210,
+    "requirement": {
+      "type": "level",
+      "value": 37
+    },
+    "source_page": "Charonyx"
+  },
+  {
+    "loomian_id": 215,
+    "evolves_into": 216,
+    "requirement": {
+      "type": "level",
+      "value": 18
+    },
+    "source_page": "Choochew"
+  },
+  {
+    "loomian_id": 216,
+    "evolves_into": 217,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Choochew"
+  },
+  {
+    "loomian_id": 205,
+    "evolves_into": 206,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Doreggo"
+  },
+  {
+    "loomian_id": 206,
+    "evolves_into": 207,
+    "requirement": {
+      "type": "item",
+      "value": "Fractured Crown",
+      "raw": "Fractured Crown"
+    },
+    "source_page": "Doreggo"
+  },
+  {
+    "loomian_id": 193,
+    "evolves_into": 194,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Dractus"
+  },
+  {
+    "loomian_id": 194,
+    "evolves_into": 195,
+    "requirement": {
+      "type": "level",
+      "value": 50
+    },
+    "source_page": "Dractus"
+  },
+  {
+    "loomian_id": 189,
+    "evolves_into": 190,
+    "requirement": {
+      "type": "item",
+      "value": "Training Gummy",
+      "raw": "Use a [[Training Gummy]] with 40+ [[Training Point]]s"
+    },
+    "source_page": "Fiscarna"
+  },
+  {
+    "loomian_id": 198,
+    "evolves_into": 199,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Grimmick"
+  },
+  {
+    "loomian_id": 199,
+    "evolves_into": 200,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Grimmick"
+  },
+  {
+    "loomian_id": 196,
+    "evolves_into": 197,
+    "requirement": {
+      "type": "level",
+      "value": 29
+    },
+    "source_page": "Halvantic"
+  },
+  {
+    "loomian_id": 201,
+    "evolves_into": 202,
+    "requirement": {
+      "type": "item",
+      "value": "Decorative Lights",
+      "raw": "Decorative Lights"
+    },
+    "source_page": "Hollibunch"
+  },
+  {
+    "loomian_id": 242,
+    "evolves_into": 243,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Biwarned"
+  },
+  {
+    "loomian_id": 238,
+    "evolves_into": 239,
+    "requirement": {
+      "type": "item",
+      "value": "Blindspot Batter",
+      "raw": "Level up knowing [[Blindspot Batter]]"
+    },
+    "source_page": "Chienta"
+  },
+  {
+    "loomian_id": 222,
+    "evolves_into": 223,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Crabtana"
+  },
+  {
+    "loomian_id": 229,
+    "evolves_into": 230,
+    "requirement": {
+      "type": "level",
+      "value": 33
+    },
+    "source_page": "Dokan"
+  },
+  {
+    "loomian_id": 240,
+    "evolves_into": 241,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Eyebrella"
+  },
+  {
+    "loomian_id": 218,
+    "evolves_into": 219,
+    "requirement": {
+      "type": "item",
+      "value": "Kabunga Coffee",
+      "raw": "Level up holding [[Kabunga Coffee]]"
+    },
+    "source_page": "Fentern"
+  },
+  {
+    "loomian_id": 235,
+    "evolves_into": 236,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Kayappa"
+  },
+  {
+    "loomian_id": 236,
+    "evolves_into": 237,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Kayappa"
+  },
+  {
+    "loomian_id": 244,
+    "evolves_into": 245,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Lantorch"
+  },
+  {
+    "loomian_id": 246,
+    "evolves_into": 247,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Milgoo"
+  },
+  {
+    "loomian_id": 231,
+    "evolves_into": 232,
+    "requirement": {
+      "type": "level",
+      "value": 35
+    },
+    "source_page": "Mirraith"
+  },
+  {
+    "loomian_id": 220,
+    "evolves_into": 221,
+    "requirement": {
+      "type": "level",
+      "value": 20
+    },
+    "source_page": "Moreel"
+  },
+  {
+    "loomian_id": 226,
+    "evolves_into": 227,
+    "requirement": {
+      "type": "level",
+      "value": 30
+    },
+    "source_page": "Prawnsu"
+  },
+  {
+    "loomian_id": 226,
+    "evolves_into": 228,
+    "requirement": {
+      "type": "level",
+      "value": 35
+    },
+    "source_page": "Prawnsu"
+  },
+  {
+    "loomian_id": 224,
+    "evolves_into": 225,
+    "requirement": {
+      "type": "level",
+      "value": 31
+    },
+    "source_page": "Teridescent"
+  },
+  {
+    "loomian_id": 264,
+    "evolves_into": 265,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Banokey"
+  },
+  {
+    "loomian_id": 272,
+    "evolves_into": 273,
+    "requirement": {
+      "type": "item",
+      "value": "Undermine",
+      "raw": "Level up knowing [[Undermine]]"
+    },
+    "source_page": "Borealisk"
+  },
+  {
+    "loomian_id": 260,
+    "evolves_into": 261,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Cicalute"
+  },
+  {
+    "loomian_id": 276,
+    "evolves_into": 277,
+    "requirement": {
+      "type": "level",
+      "value": 27
+    },
+    "source_page": "Dainuki"
+  },
+  {
+    "loomian_id": 262,
+    "evolves_into": 263,
+    "requirement": {
+      "type": "level",
+      "value": 29
+    },
+    "source_page": "Ganderveil"
+  },
+  {
+    "loomian_id": 268,
+    "evolves_into": 269,
+    "requirement": {
+      "type": "condition",
+      "value": "Level up with a perfect bond"
+    },
+    "source_page": "Grievestone"
+  },
+  {
+    "loomian_id": 270,
+    "evolves_into": 271,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Jimby"
+  },
+  {
+    "loomian_id": 266,
+    "evolves_into": 267,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Malevowax"
+  },
+  {
+    "loomian_id": 248,
+    "evolves_into": 249,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Naukout"
+  },
+  {
+    "loomian_id": 248,
+    "evolves_into": 250,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Naukout"
+  },
+  {
+    "loomian_id": 257,
+    "evolves_into": 258,
+    "requirement": {
+      "type": "level",
+      "value": 23
+    },
+    "source_page": "Nymvolt"
+  },
+  {
+    "loomian_id": 258,
+    "evolves_into": 259,
+    "requirement": {
+      "type": "level",
+      "value": 37
+    },
+    "source_page": "Nymvolt"
+  },
+  {
+    "loomian_id": 274,
+    "evolves_into": 275,
+    "requirement": {
+      "type": "item",
+      "value": "Glimmering Scale",
+      "raw": "Glimmering Scale"
+    },
+    "source_page": "Slivyce"
+  },
+  {
+    "loomian_id": 254,
+    "evolves_into": 255,
+    "requirement": {
+      "type": "level",
+      "value": 24
+    },
+    "source_page": "Venile"
+  },
+  {
+    "loomian_id": 255,
+    "evolves_into": 256,
+    "requirement": {
+      "type": "level",
+      "value": 40
+    },
+    "source_page": "Venile"
+  },
+  {
+    "loomian_id": 251,
+    "evolves_into": 252,
+    "requirement": {
+      "type": "level",
+      "value": 24
+    },
+    "source_page": "Yuteen"
+  },
+  {
+    "loomian_id": 252,
+    "evolves_into": 253,
+    "requirement": {
+      "type": "level",
+      "value": 40
+    },
+    "source_page": "Yuteen"
+  },
+  {
+    "loomian_id": 278,
+    "evolves_into": 279,
+    "requirement": {
+      "type": "level",
+      "value": 27
+    },
+    "source_page": "Broncotta"
+  },
+  {
+    "loomian_id": 288,
+    "evolves_into": 289,
+    "requirement": {
+      "type": "level",
+      "value": 24
+    },
+    "source_page": "Cubscoot"
+  },
+  {
+    "loomian_id": 289,
+    "evolves_into": 290,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Cubscoot"
+  },
+  {
+    "loomian_id": 299,
+    "evolves_into": 300,
+    "requirement": {
+      "type": "level",
+      "value": 20
+    },
+    "source_page": "Culiosaur"
+  },
+  {
+    "loomian_id": 300,
+    "evolves_into": 301,
+    "requirement": {
+      "type": "item",
+      "value": "Primal Slash",
+      "raw": "Level up knowing [[Primal Slash]]"
+    },
+    "source_page": "Culiosaur"
+  },
+  {
+    "loomian_id": 280,
+    "evolves_into": 281,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Erspring"
+  },
+  {
+    "loomian_id": 302,
+    "evolves_into": 303,
+    "requirement": {
+      "type": "condition",
+      "value": "Level up with perfect bond"
+    },
+    "source_page": "Esperae"
+  },
+  {
+    "loomian_id": 282,
+    "evolves_into": 283,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Fenreign"
+  },
+  {
+    "loomian_id": 291,
+    "evolves_into": 292,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Helmant"
+  },
+  {
+    "loomian_id": 291,
+    "evolves_into": 293,
+    "requirement": {
+      "type": "level",
+      "value": 26
+    },
+    "source_page": "Helmant"
+  },
+  {
+    "loomian_id": 304,
+    "evolves_into": 305,
+    "requirement": {
+      "type": "condition",
+      "value": "Level up with perfect bond"
+    },
+    "source_page": "Krystallion"
+  },
+  {
+    "loomian_id": 285,
+    "evolves_into": 286,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Pompamol"
+  },
+  {
+    "loomian_id": 286,
+    "evolves_into": 287,
+    "requirement": {
+      "type": "level",
+      "value": 38
+    },
+    "source_page": "Pompamol"
+  },
+  {
+    "loomian_id": 294,
+    "evolves_into": 295,
+    "requirement": {
+      "type": "level",
+      "value": 16
+    },
+    "source_page": "Silegant"
+  },
+  {
+    "loomian_id": 295,
+    "evolves_into": 296,
+    "requirement": {
+      "type": "level",
+      "value": 33
+    },
+    "source_page": "Silegant"
+  },
+  {
+    "loomian_id": 297,
+    "evolves_into": 298,
+    "requirement": {
+      "type": "level",
+      "value": 28
+    },
+    "source_page": "Skirmapod"
+  },
+  {
+    "loomian_id": 306,
+    "evolves_into": 307,
+    "requirement": {
+      "type": "level",
+      "value": 24
+    },
+    "source_page": "Sylphae"
+  },
+  {
+    "loomian_id": 307,
+    "evolves_into": 308,
+    "requirement": {
+      "type": "level",
+      "value": 41
+    },
+    "source_page": "Sylphae"
+  },
+  {
+    "loomian_id": 313,
+    "evolves_into": 314,
+    "requirement": {
+      "type": "level",
+      "value": 24
+    },
+    "source_page": "Arketta"
+  },
+  {
+    "loomian_id": 314,
+    "evolves_into": 315,
+    "requirement": {
+      "type": "item",
+      "value": "Gamma Pulse",
+      "raw": "Level up knowing [[Gamma Pulse]]"
+    },
+    "source_page": "Arketta"
+  },
+  {
+    "loomian_id": 327,
+    "evolves_into": 328,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Berserus"
+  },
+  {
+    "loomian_id": 328,
+    "evolves_into": 329,
+    "requirement": {
+      "type": "level",
+      "value": 35
+    },
+    "source_page": "Berserus"
+  },
+  {
+    "loomian_id": 317,
+    "evolves_into": 318,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Bismyotis"
+  },
+  {
+    "loomian_id": 319,
+    "evolves_into": 320,
+    "requirement": {
+      "type": "item",
+      "value": "Coal",
+      "raw": "Level up holding [[Coal]], [[Petrolith]], or [[Fossilized Shard]]"
+    },
+    "source_page": "Carapede"
+  },
+  {
+    "loomian_id": 320,
+    "evolves_into": 321,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Carapede"
+  },
+  {
+    "loomian_id": 335,
+    "evolves_into": 336,
+    "requirement": {
+      "type": "item",
+      "value": "Health",
+      "raw": "Leech 50 [[Health]] and/or [[Energy]] in battle"
+    },
+    "source_page": "Coagulex"
+  },
+  {
+    "loomian_id": 311,
+    "evolves_into": 312,
+    "requirement": {
+      "type": "level",
+      "value": 33
+    },
+    "source_page": "Cubali"
+  },
+  {
+    "loomian_id": 337,
+    "evolves_into": 338,
+    "requirement": {
+      "type": "level",
+      "value": 20
+    },
+    "source_page": "Embryx"
+  },
+  {
+    "loomian_id": 338,
+    "evolves_into": 339,
+    "requirement": {
+      "type": "level",
+      "value": 50
+    },
+    "source_page": "Embryx"
+  },
+  {
+    "loomian_id": 332,
+    "evolves_into": 333,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Frigicrest"
+  },
+  {
+    "loomian_id": 333,
+    "evolves_into": 334,
+    "requirement": {
+      "type": "level",
+      "value": 35
+    },
+    "source_page": "Frigicrest"
+  },
+  {
+    "loomian_id": 309,
+    "evolves_into": 310,
+    "requirement": {
+      "type": "level",
+      "value": 29
+    },
+    "source_page": "Humby"
+  },
+  {
+    "loomian_id": 322,
+    "evolves_into": 323,
+    "requirement": {
+      "type": "level",
+      "value": 33
+    },
+    "source_page": "Kumiro"
+  },
+  {
+    "loomian_id": 330,
+    "evolves_into": 331,
+    "requirement": {
+      "type": "item",
+      "value": "Burn Up",
+      "raw": "Use [[Burn Up]] three times in a battle"
+    },
+    "source_page": "Nitroad"
+  },
+  {
+    "loomian_id": 325,
+    "evolves_into": 326,
+    "requirement": {
+      "type": "level",
+      "value": 32
+    },
+    "source_page": "Nostroll"
+  },
+  {
+    "loomian_id": 352,
+    "evolves_into": 353,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Caranade"
+  },
+  {
+    "loomian_id": 353,
+    "evolves_into": 354,
+    "requirement": {
+      "type": "level",
+      "value": 42
+    },
+    "source_page": "Caranade"
+  },
+  {
+    "loomian_id": 355,
+    "evolves_into": 356,
+    "requirement": {
+      "type": "level",
+      "value": 16
+    },
+    "source_page": "Chocolotl"
+  },
+  {
+    "loomian_id": 356,
+    "evolves_into": 357,
+    "requirement": {
+      "type": "level",
+      "value": 36
+    },
+    "source_page": "Chocolotl"
+  },
+  {
+    "loomian_id": 358,
+    "evolves_into": 359,
+    "requirement": {
+      "type": "level",
+      "value": 27
+    },
+    "source_page": "Clerimel"
+  },
+  {
+    "loomian_id": 346,
+    "evolves_into": 347,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Eagrim"
+  },
+  {
+    "loomian_id": 347,
+    "evolves_into": 348,
+    "requirement": {
+      "type": "level",
+      "value": 42
+    },
+    "source_page": "Eagrim"
+  },
+  {
+    "loomian_id": 349,
+    "evolves_into": 350,
+    "requirement": {
+      "type": "level",
+      "value": 25
+    },
+    "source_page": "Kelpos"
+  },
+  {
+    "loomian_id": 350,
+    "evolves_into": 351,
+    "requirement": {
+      "type": "level",
+      "value": 42
+    },
+    "source_page": "Kelpos"
+  },
+  {
+    "loomian_id": 340,
+    "evolves_into": 341,
+    "requirement": {
+      "type": "level",
+      "value": 22
+    },
+    "source_page": "Koz-Mech"
+  },
+  {
+    "loomian_id": 341,
+    "evolves_into": 342,
+    "requirement": {
+      "type": "level",
+      "value": 34
+    },
+    "source_page": "Koz-Mech"
+  },
+  {
+    "loomian_id": 343,
+    "evolves_into": 344,
+    "requirement": {
+      "type": "level",
+      "value": 33
+    },
+    "source_page": "Navilite"
+  },
+  {
+    "loomian_id": 343,
+    "evolves_into": 345,
+    "requirement": {
+      "type": "level",
+      "value": 33
+    },
+    "source_page": "Navilite"
+  },
+  {
+    "loomian_id": 376,
+    "evolves_into": 377,
+    "requirement": {
+      "type": "item",
+      "value": "Sepharite City",
+      "raw": "Get a score of 2,500 at the Tetris board in [[Sepharite City]]"
+    },
+    "source_page": "Elephage"
+  }
+]

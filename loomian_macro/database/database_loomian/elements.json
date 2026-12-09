@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "name": "Fire"
+  },
+  {
+    "id": 2,
+    "name": "Water"
+  },
+  {
+    "id": 3,
+    "name": "Plant"
+  },
+  {
+    "id": 4,
+    "name": "Light"
+  },
+  {
+    "id": 5,
+    "name": "Dark"
+  },
+  {
+    "id": 6,
+    "name": "Ice"
+  },
+  {
+    "id": 7,
+    "name": "Electric"
+  },
+  {
+    "id": 8,
+    "name": "Air"
+  },
+  {
+    "id": 9,
+    "name": "Bug"
+  },
+  {
+    "id": 10,
+    "name": "Earth"
+  },
+  {
+    "id": 11,
+    "name": "Toxic"
+  },
+  {
+    "id": 12,
+    "name": "Metal"
+  },
+  {
+    "id": 13,
+    "name": "Ancient"
+  },
+  {
+    "id": 14,
+    "name": "Spirit"
+  },
+  {
+    "id": 15,
+    "name": "Brawler"
+  },
+  {
+    "id": 16,
+    "name": "Mind"
+  },
+  {
+    "id": 17,
+    "name": "Simple"
+  }
+]

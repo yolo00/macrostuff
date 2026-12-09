@@ -1,0 +1,6970 @@
+[
+  {
+    "id": 1,
+    "name": "Embit",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Terrifying"
+      ]
+    },
+    "evolution_line_id": 1,
+    "is_ralliable": true
+  },
+  {
+    "id": 2,
+    "name": "Rabburn",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Terrifying"
+      ]
+    },
+    "evolution_line_id": 1,
+    "is_ralliable": true
+  },
+  {
+    "id": 3,
+    "name": "Searknight",
+    "elements": [
+      1,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Terrifying"
+      ]
+    },
+    "evolution_line_id": 1,
+    "is_ralliable": true
+  },
+  {
+    "id": 4,
+    "name": "Dripple",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Power Napper"
+      ]
+    },
+    "evolution_line_id": 4,
+    "is_ralliable": true
+  },
+  {
+    "id": 5,
+    "name": "Reptide",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Power Napper"
+      ]
+    },
+    "evolution_line_id": 4,
+    "is_ralliable": true
+  },
+  {
+    "id": 6,
+    "name": "Luminami",
+    "elements": [
+      2,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Power Napper"
+      ]
+    },
+    "evolution_line_id": 4,
+    "is_ralliable": true
+  },
+  {
+    "id": 7,
+    "name": "Fevine",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Thriving Pace"
+      ]
+    },
+    "evolution_line_id": 7,
+    "is_ralliable": true
+  },
+  {
+    "id": 8,
+    "name": "Felver",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Thriving Pace"
+      ]
+    },
+    "evolution_line_id": 7,
+    "is_ralliable": true
+  },
+  {
+    "id": 9,
+    "name": "Tahtab",
+    "elements": [
+      3,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Thriving Pace"
+      ]
+    },
+    "evolution_line_id": 7,
+    "is_ralliable": true
+  },
+  {
+    "id": 10,
+    "name": "Eaglit",
+    "elements": [
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Applied Frustration"
+      ]
+    },
+    "evolution_line_id": 10,
+    "is_ralliable": true
+  },
+  {
+    "id": 11,
+    "name": "Torprey",
+    "elements": [
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Applied Frustration"
+      ]
+    },
+    "evolution_line_id": 10,
+    "is_ralliable": true
+  },
+  {
+    "id": 12,
+    "name": "Falkyrie",
+    "elements": [
+      4,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Applied Frustration"
+      ]
+    },
+    "evolution_line_id": 10,
+    "is_ralliable": true
+  },
+  {
+    "id": 13,
+    "name": "Vambat",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Demanding"
+      ]
+    },
+    "evolution_line_id": 13,
+    "is_ralliable": true
+  },
+  {
+    "id": 14,
+    "name": "Dimpire",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Demanding"
+      ]
+    },
+    "evolution_line_id": 13,
+    "is_ralliable": true
+  },
+  {
+    "id": 15,
+    "name": "Vesperatu",
+    "elements": [
+      5,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Demanding"
+      ]
+    },
+    "evolution_line_id": 13,
+    "is_ralliable": true
+  },
+  {
+    "id": 16,
+    "name": "Snocub",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Staunch"
+      ]
+    },
+    "evolution_line_id": 16,
+    "is_ralliable": true
+  },
+  {
+    "id": 17,
+    "name": "Snowki",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Staunch"
+      ]
+    },
+    "evolution_line_id": 16,
+    "is_ralliable": true
+  },
+  {
+    "id": 18,
+    "name": "Himbrr",
+    "elements": [
+      6,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Staunch"
+      ]
+    },
+    "evolution_line_id": 16,
+    "is_ralliable": true
+  },
+  {
+    "id": 19,
+    "name": "Weevolt",
+    "elements": [
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Brute Force"
+      ]
+    },
+    "evolution_line_id": 19,
+    "is_ralliable": true
+  },
+  {
+    "id": 20,
+    "name": "Stozap",
+    "elements": [
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Brute Force"
+      ]
+    },
+    "evolution_line_id": 19,
+    "is_ralliable": true
+  },
+  {
+    "id": 21,
+    "name": "Zuelong",
+    "elements": [
+      7,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Awakening"
+      ],
+      "secret": [
+        "Brute Force"
+      ]
+    },
+    "evolution_line_id": 19,
+    "is_ralliable": true
+  },
+  {
+    "id": 22,
+    "name": "Twilat",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Territorial",
+        "Confidence"
+      ],
+      "secret": [
+        "Neutralize"
+      ]
+    },
+    "evolution_line_id": 22,
+    "is_ralliable": true
+  },
+  {
+    "id": 23,
+    "name": "Umbrat",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Dusk",
+        "Confidence"
+      ],
+      "secret": [
+        "Overshadow"
+      ]
+    },
+    "evolution_line_id": 22,
+    "is_ralliable": true
+  },
+  {
+    "id": 24,
+    "name": "Luxoar",
+    "elements": [
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Dawn",
+        "Confidence"
+      ],
+      "secret": [
+        "Illuminate"
+      ]
+    },
+    "evolution_line_id": 22,
+    "is_ralliable": true
+  },
+  {
+    "id": 25,
+    "name": "Tiklipse",
+    "elements": [
+      4,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Circadian"
+      ],
+      "secret": [
+        "Total Eclipse"
+      ]
+    },
+    "evolution_line_id": 22,
+    "is_ralliable": true
+  },
+  {
+    "id": 26,
+    "name": "Cathorn",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Hasty"
+      ],
+      "secret": [
+        "Defensive Priority"
+      ]
+    },
+    "evolution_line_id": 26,
+    "is_ralliable": true
+  },
+  {
+    "id": 27,
+    "name": "Propae",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Hasty"
+      ],
+      "secret": [
+        "Defensive Priority"
+      ]
+    },
+    "evolution_line_id": 26,
+    "is_ralliable": true
+  },
+  {
+    "id": 28,
+    "name": "Cynamoth",
+    "elements": [
+      9,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Mystery Toxins"
+      ],
+      "secret": [
+        "Flutter"
+      ]
+    },
+    "evolution_line_id": 28,
+    "is_ralliable": true
+  },
+  {
+    "id": 29,
+    "name": "Sumobito",
+    "elements": [
+      9,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Guru"
+      ],
+      "secret": [
+        "Double Strike"
+      ]
+    },
+    "evolution_line_id": 26,
+    "is_ralliable": true
+  },
+  {
+    "id": 30,
+    "name": "Twittle",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Confidence",
+        "Madcap"
+      ],
+      "secret": [
+        "Rev Up"
+      ]
+    },
+    "evolution_line_id": 30,
+    "is_ralliable": true
+  },
+  {
+    "id": 31,
+    "name": "Paratweet",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Confidence",
+        "Madcap"
+      ],
+      "secret": [
+        "Rev Up"
+      ]
+    },
+    "evolution_line_id": 30,
+    "is_ralliable": true
+  },
+  {
+    "id": 32,
+    "name": "Avitross",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Confidence",
+        "Madcap"
+      ],
+      "secret": [
+        "Rev Up"
+      ]
+    },
+    "evolution_line_id": 30,
+    "is_ralliable": true
+  },
+  {
+    "id": 33,
+    "name": "Pyder",
+    "elements": [
+      9,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Apprehension",
+        "Webbing"
+      ],
+      "secret": [
+        "Coursing Venom"
+      ]
+    },
+    "evolution_line_id": 33,
+    "is_ralliable": true
+  },
+  {
+    "id": 34,
+    "name": "Swolder",
+    "elements": [
+      9,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Apprehension",
+        "Webbing"
+      ],
+      "secret": [
+        "Coursing Venom"
+      ]
+    },
+    "evolution_line_id": 33,
+    "is_ralliable": true
+  },
+  {
+    "id": 35,
+    "name": "Antsee",
+    "elements": [
+      3,
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Mystery Toxins",
+        "Woodsman"
+      ],
+      "secret": [
+        "Drainage"
+      ]
+    },
+    "evolution_line_id": 35,
+    "is_ralliable": true
+  },
+  {
+    "id": 36,
+    "name": "Florant",
+    "elements": [
+      3,
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Mystery Toxins",
+        "Woodsman"
+      ],
+      "secret": [
+        "Drainage"
+      ]
+    },
+    "evolution_line_id": 35,
+    "is_ralliable": true
+  },
+  {
+    "id": 37,
+    "name": "Grubby",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Odd Husk",
+        "Premonition"
+      ],
+      "secret": [
+        "Defensive Priority"
+      ]
+    },
+    "evolution_line_id": 37,
+    "is_ralliable": true
+  },
+  {
+    "id": 38,
+    "name": "Coonucopia",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Odd Husk",
+        "Premonition"
+      ],
+      "secret": [
+        "Defensive Priority"
+      ]
+    },
+    "evolution_line_id": 37,
+    "is_ralliable": true
+  },
+  {
+    "id": 39,
+    "name": "Terrafly",
+    "elements": [
+      9,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Hotfoot",
+        "Ambush"
+      ],
+      "secret": [
+        "Bug Fever"
+      ]
+    },
+    "evolution_line_id": 39,
+    "is_ralliable": true
+  },
+  {
+    "id": 40,
+    "name": "Terraclaw",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Hotfoot",
+        "Pincer Trap"
+      ],
+      "secret": [
+        "Slick Shell"
+      ]
+    },
+    "evolution_line_id": 37,
+    "is_ralliable": true
+  },
+  {
+    "id": 41,
+    "name": "Kleptyke",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Burglar",
+        "Apprehension"
+      ],
+      "secret": [
+        "Ability Thief"
+      ]
+    },
+    "evolution_line_id": 41,
+    "is_ralliable": true
+  },
+  {
+    "id": 42,
+    "name": "Ragoon",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Burglar",
+        "Apprehension"
+      ],
+      "secret": [
+        "Ability Thief"
+      ]
+    },
+    "evolution_line_id": 41,
+    "is_ralliable": true
+  },
+  {
+    "id": 43,
+    "name": "Babore",
+    "elements": [
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Boast"
+      ],
+      "secret": [
+        "Resilience"
+      ]
+    },
+    "evolution_line_id": 43,
+    "is_ralliable": true
+  },
+  {
+    "id": 44,
+    "name": "Boarrok",
+    "elements": [
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Boast"
+      ],
+      "secret": [
+        "Resilience"
+      ]
+    },
+    "evolution_line_id": 43,
+    "is_ralliable": true
+  },
+  {
+    "id": 45,
+    "name": "Geklow",
+    "elements": [
+      7,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Lightning Rod",
+        "Radiance"
+      ],
+      "secret": [
+        "Prismatic"
+      ]
+    },
+    "evolution_line_id": 45,
+    "is_ralliable": true
+  },
+  {
+    "id": 46,
+    "name": "Eleguana",
+    "elements": [
+      7,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Lightning Rod",
+        "Radiance"
+      ],
+      "secret": [
+        "Prismatic"
+      ]
+    },
+    "evolution_line_id": 45,
+    "is_ralliable": true
+  },
+  {
+    "id": 47,
+    "name": "Slugling",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Mystery Toxins",
+        "Ungracious Host"
+      ],
+      "secret": [
+        "Slimy"
+      ]
+    },
+    "evolution_line_id": 47,
+    "is_ralliable": true
+  },
+  {
+    "id": 48,
+    "name": "Escargrow",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Mystery Toxins",
+        "Ungracious Host"
+      ],
+      "secret": [
+        "Slimy"
+      ]
+    },
+    "evolution_line_id": 47,
+    "is_ralliable": true
+  },
+  {
+    "id": 49,
+    "name": "Gastroak",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Mystery Toxins",
+        "Ungracious Host"
+      ],
+      "secret": [
+        "Slimy"
+      ]
+    },
+    "evolution_line_id": 47,
+    "is_ralliable": true
+  },
+  {
+    "id": 50,
+    "name": "Kabunga",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Territorial"
+      ],
+      "secret": [
+        "Noxious Weeds"
+      ]
+    },
+    "evolution_line_id": 50,
+    "is_ralliable": true
+  },
+  {
+    "id": 51,
+    "name": "Wiki-Wiki",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Medic"
+      ],
+      "secret": [
+        "Noxious Weeds"
+      ]
+    },
+    "evolution_line_id": 50,
+    "is_ralliable": true
+  },
+  {
+    "id": 52,
+    "name": "Chartiki",
+    "elements": [
+      3,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Inferno"
+      ],
+      "secret": [
+        "Combustible"
+      ]
+    },
+    "evolution_line_id": 50,
+    "is_ralliable": true
+  },
+  {
+    "id": 53,
+    "name": "Waka-Laka",
+    "elements": [
+      3,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Expertise"
+      ],
+      "secret": [
+        "Mycotic"
+      ]
+    },
+    "evolution_line_id": 50,
+    "is_ralliable": true
+  },
+  {
+    "id": 54,
+    "name": "Shawchi",
+    "elements": [
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Enchant",
+        "Disenchant"
+      ],
+      "secret": [
+        "Sharp Focus"
+      ]
+    },
+    "evolution_line_id": 54,
+    "is_ralliable": true
+  },
+  {
+    "id": 55,
+    "name": "Rakrawla",
+    "elements": [
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Hasty",
+        "Insulated"
+      ],
+      "secret": [
+        "Lazy"
+      ]
+    },
+    "evolution_line_id": 55,
+    "is_ralliable": true
+  },
+  {
+    "id": 56,
+    "name": "Sedimars",
+    "elements": [
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Hasty",
+        "Insulated"
+      ],
+      "secret": [
+        "Lazy"
+      ]
+    },
+    "evolution_line_id": 55,
+    "is_ralliable": true
+  },
+  {
+    "id": 57,
+    "name": "Gumpod",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Protective Shell"
+      ],
+      "secret": [
+        "Sharp Edges"
+      ]
+    },
+    "evolution_line_id": 57,
+    "is_ralliable": true
+  },
+  {
+    "id": 58,
+    "name": "Ventacean",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Protective Shell"
+      ],
+      "secret": [
+        "Sharp Edges"
+      ]
+    },
+    "evolution_line_id": 57,
+    "is_ralliable": true
+  },
+  {
+    "id": 59,
+    "name": "Phancub",
+    "elements": [
+      14,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Prowler"
+      ],
+      "secret": [
+        "Adorable"
+      ]
+    },
+    "evolution_line_id": 59,
+    "is_ralliable": true
+  },
+  {
+    "id": 60,
+    "name": "Ursoul",
+    "elements": [
+      14,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Prowler"
+      ],
+      "secret": [
+        "Terrifying"
+      ]
+    },
+    "evolution_line_id": 59,
+    "is_ralliable": true
+  },
+  {
+    "id": 61,
+    "name": "Ursnac",
+    "elements": [
+      14,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Tank"
+      ],
+      "secret": [
+        "Bursting Seams"
+      ]
+    },
+    "evolution_line_id": 59,
+    "is_ralliable": true
+  },
+  {
+    "id": 62,
+    "name": "Whispup",
+    "elements": [
+      14,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Temper",
+        "Scorching Skin"
+      ],
+      "secret": [
+        "Vengeance"
+      ]
+    },
+    "evolution_line_id": 62,
+    "is_ralliable": true
+  },
+  {
+    "id": 63,
+    "name": "Revenine",
+    "elements": [
+      14,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Temper",
+        "Prowler"
+      ],
+      "secret": [
+        "Vengeance"
+      ]
+    },
+    "evolution_line_id": 62,
+    "is_ralliable": true
+  },
+  {
+    "id": 64,
+    "name": "Skilava",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Scorching Skin",
+        "Combustible"
+      ],
+      "secret": [
+        "Pyro"
+      ]
+    },
+    "evolution_line_id": 64,
+    "is_ralliable": true
+  },
+  {
+    "id": 65,
+    "name": "Geksplode",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Scorching Skin",
+        "Combustible"
+      ],
+      "secret": [
+        "Pyro"
+      ]
+    },
+    "evolution_line_id": 64,
+    "is_ralliable": true
+  },
+  {
+    "id": 66,
+    "name": "Eruptidon",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Scorching Skin",
+        "Combustible"
+      ],
+      "secret": [
+        "Pyro"
+      ]
+    },
+    "evolution_line_id": 64,
+    "is_ralliable": true
+  },
+  {
+    "id": 67,
+    "name": "Craytal",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Volcanic",
+        "Territorial"
+      ],
+      "secret": [
+        "Combustible"
+      ]
+    },
+    "evolution_line_id": 67,
+    "is_ralliable": true
+  },
+  {
+    "id": 68,
+    "name": "Krakaloa",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Volcanic",
+        "Scorching Skin"
+      ],
+      "secret": [
+        "Combustible"
+      ]
+    },
+    "evolution_line_id": 67,
+    "is_ralliable": true
+  },
+  {
+    "id": 69,
+    "name": "Volkaloa",
+    "elements": [
+      1,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Volcanic",
+        "Berserk"
+      ],
+      "secret": [
+        "Combustible"
+      ]
+    },
+    "evolution_line_id": 67,
+    "is_ralliable": true
+  },
+  {
+    "id": 70,
+    "name": "Festifir",
+    "elements": [
+      6,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Parting Gift",
+        "Chill"
+      ],
+      "secret": [
+        "Regift"
+      ]
+    },
+    "evolution_line_id": 67,
+    "is_ralliable": true
+  },
+  {
+    "id": 71,
+    "name": "Igneol",
+    "elements": [
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges",
+        "Premonition"
+      ],
+      "secret": [
+        "Resilience"
+      ]
+    },
+    "evolution_line_id": 71,
+    "is_ralliable": true
+  },
+  {
+    "id": 72,
+    "name": "Chrysite",
+    "elements": [
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges",
+        "Premonition"
+      ],
+      "secret": [
+        "Resilience"
+      ]
+    },
+    "evolution_line_id": 71,
+    "is_ralliable": true
+  },
+  {
+    "id": 73,
+    "name": "Obsidrugon",
+    "elements": [
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges",
+        "Sharp Claws"
+      ],
+      "secret": [
+        "Resilience"
+      ]
+    },
+    "evolution_line_id": 71,
+    "is_ralliable": true
+  },
+  {
+    "id": 74,
+    "name": "Cafnote",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Triumph",
+        "Virtuoso"
+      ],
+      "secret": [
+        "Brute Force"
+      ]
+    },
+    "evolution_line_id": 74,
+    "is_ralliable": true
+  },
+  {
+    "id": 75,
+    "name": "Trumbull",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Triumph",
+        "Virtuoso"
+      ],
+      "secret": [
+        "Brute Force"
+      ]
+    },
+    "evolution_line_id": 74,
+    "is_ralliable": true
+  },
+  {
+    "id": 76,
+    "name": "Mootune",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Virtuoso"
+      ],
+      "secret": [
+        "Tone Deaf"
+      ]
+    },
+    "evolution_line_id": 74,
+    "is_ralliable": true
+  },
+  {
+    "id": 77,
+    "name": "Gobbidemic",
+    "elements": [
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Immunized"
+      ],
+      "secret": [
+        "Baneful"
+      ]
+    },
+    "evolution_line_id": 77,
+    "is_ralliable": true
+  },
+  {
+    "id": 78,
+    "name": "Icigool",
+    "elements": [
+      14,
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Parting Gift",
+        "Expertise"
+      ],
+      "secret": [
+        "Power Jaw"
+      ]
+    },
+    "evolution_line_id": 78,
+    "is_ralliable": true
+  },
+  {
+    "id": 79,
+    "name": "Pyramind",
+    "elements": [
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Idiosyncratic",
+        "Temper"
+      ],
+      "secret": [
+        "Reign"
+      ]
+    },
+    "evolution_line_id": 79,
+    "is_ralliable": true
+  },
+  {
+    "id": 80,
+    "name": "Pharoglyph",
+    "elements": [
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Idiosyncratic",
+        "Temper"
+      ],
+      "secret": [
+        "Reign"
+      ]
+    },
+    "evolution_line_id": 79,
+    "is_ralliable": true
+  },
+  {
+    "id": 81,
+    "name": "Burroach",
+    "elements": [
+      9,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Trash Armor",
+        "Slimy"
+      ],
+      "secret": [
+        "Sharp Claws"
+      ]
+    },
+    "evolution_line_id": 81,
+    "is_ralliable": true
+  },
+  {
+    "id": 82,
+    "name": "Garbantis",
+    "elements": [
+      9,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Trash Armor",
+        "Slimy"
+      ],
+      "secret": [
+        "Sharp Claws"
+      ]
+    },
+    "evolution_line_id": 81,
+    "is_ralliable": true
+  },
+  {
+    "id": 83,
+    "name": "Whimpor",
+    "elements": [
+      12,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Clutch",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Toxic Filter"
+      ]
+    },
+    "evolution_line_id": 83,
+    "is_ralliable": true
+  },
+  {
+    "id": 84,
+    "name": "Stratusoar",
+    "elements": [
+      12,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Clutch",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Toxic Filter"
+      ]
+    },
+    "evolution_line_id": 83,
+    "is_ralliable": true
+  },
+  {
+    "id": 85,
+    "name": "Territi",
+    "elements": [
+      11,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Immunized",
+        "Confidence"
+      ],
+      "secret": [
+        "Handy"
+      ]
+    },
+    "evolution_line_id": 85,
+    "is_ralliable": true
+  },
+  {
+    "id": 86,
+    "name": "Dyeborg",
+    "elements": [
+      11,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Immunized",
+        "Tank"
+      ],
+      "secret": [
+        "Handy"
+      ]
+    },
+    "evolution_line_id": 85,
+    "is_ralliable": true
+  },
+  {
+    "id": 87,
+    "name": "Operaptor",
+    "elements": [
+      12,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Terrifying",
+        "Power Jaw"
+      ],
+      "secret": [
+        "Overclock"
+      ]
+    },
+    "evolution_line_id": 87,
+    "is_ralliable": true
+  },
+  {
+    "id": 88,
+    "name": "Concredon",
+    "elements": [
+      12,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Terrifying",
+        "Power Jaw"
+      ],
+      "secret": [
+        "Overclock"
+      ]
+    },
+    "evolution_line_id": 87,
+    "is_ralliable": true
+  },
+  {
+    "id": 89,
+    "name": "Tyrecks",
+    "elements": [
+      12,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Terrifying",
+        "Power Jaw"
+      ],
+      "secret": [
+        "Overclock"
+      ]
+    },
+    "evolution_line_id": 87,
+    "is_ralliable": true
+  },
+  {
+    "id": 90,
+    "name": "Chompactor",
+    "elements": [
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Salvage",
+        "Rev Up"
+      ],
+      "secret": [
+        "Specialization"
+      ]
+    },
+    "evolution_line_id": 90,
+    "is_ralliable": true
+  },
+  {
+    "id": 91,
+    "name": "Munchweel",
+    "elements": [
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Forge",
+        "Rev Up"
+      ],
+      "secret": [
+        "Specialization"
+      ]
+    },
+    "evolution_line_id": 90,
+    "is_ralliable": true
+  },
+  {
+    "id": 92,
+    "name": "Scorb",
+    "elements": [
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Hover"
+      ],
+      "secret": [
+        "Clutch"
+      ]
+    },
+    "evolution_line_id": 92,
+    "is_ralliable": false
+  },
+  {
+    "id": 93,
+    "name": "Veylens",
+    "elements": [
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Hover"
+      ],
+      "secret": [
+        "Clutch"
+      ]
+    },
+    "evolution_line_id": 92,
+    "is_ralliable": false
+  },
+  {
+    "id": 94,
+    "name": "Gardrone",
+    "elements": [
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Hover"
+      ],
+      "secret": [
+        "Clutch"
+      ]
+    },
+    "evolution_line_id": 92,
+    "is_ralliable": false
+  },
+  {
+    "id": 95,
+    "name": "Poochrol",
+    "elements": [
+      12,
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Brute Force"
+      ],
+      "secret": [
+        "Power Jaw"
+      ]
+    },
+    "evolution_line_id": 95,
+    "is_ralliable": true
+  },
+  {
+    "id": 96,
+    "name": "Hunder",
+    "elements": [
+      12,
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Brute Force"
+      ],
+      "secret": [
+        "Power Jaw"
+      ]
+    },
+    "evolution_line_id": 95,
+    "is_ralliable": true
+  },
+  {
+    "id": 97,
+    "name": "Goppie",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Rush",
+        "Finesse"
+      ],
+      "secret": [
+        "Quick Recovery"
+      ]
+    },
+    "evolution_line_id": 97,
+    "is_ralliable": true
+  },
+  {
+    "id": 98,
+    "name": "Arapaigo",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Rush",
+        "Finesse"
+      ],
+      "secret": [
+        "Quick Recovery"
+      ]
+    },
+    "evolution_line_id": 97,
+    "is_ralliable": true
+  },
+  {
+    "id": 99,
+    "name": "Pyke",
+    "elements": [
+      13,
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Bitter Touch",
+        "Combative"
+      ],
+      "secret": [
+        "Brute Force"
+      ]
+    },
+    "evolution_line_id": 99,
+    "is_ralliable": true
+  },
+  {
+    "id": 100,
+    "name": "Skelic",
+    "elements": [
+      13,
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Bitter Touch",
+        "Combative"
+      ],
+      "secret": [
+        "Brute Force"
+      ]
+    },
+    "evolution_line_id": 99,
+    "is_ralliable": true
+  },
+  {
+    "id": 101,
+    "name": "Zaleo",
+    "elements": [
+      13,
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Driven"
+      ],
+      "secret": [
+        "Overcharged"
+      ]
+    },
+    "evolution_line_id": 101,
+    "is_ralliable": false
+  },
+  {
+    "id": 102,
+    "name": "Joltooth",
+    "elements": [
+      13,
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Ambush",
+        "Driven"
+      ],
+      "secret": [
+        "Overcharged"
+      ]
+    },
+    "evolution_line_id": 101,
+    "is_ralliable": true
+  },
+  {
+    "id": 103,
+    "name": "Dobo",
+    "elements": [
+      13,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Hotfoot",
+        "Pyro"
+      ],
+      "secret": [
+        "Power Napper"
+      ]
+    },
+    "evolution_line_id": 103,
+    "is_ralliable": true
+  },
+  {
+    "id": 104,
+    "name": "Infernix",
+    "elements": [
+      13,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Hotfoot",
+        "Pyro"
+      ],
+      "secret": [
+        "Power Napper"
+      ]
+    },
+    "evolution_line_id": 103,
+    "is_ralliable": true
+  },
+  {
+    "id": 105,
+    "name": "Kyogo",
+    "elements": [
+      13,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Anomaly"
+      ],
+      "secret": [
+        "Surrogate"
+      ]
+    },
+    "evolution_line_id": 105,
+    "is_ralliable": false
+  },
+  {
+    "id": 106,
+    "name": "Dorogo",
+    "elements": [
+      13,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Anomaly"
+      ],
+      "secret": [
+        "Surrogate"
+      ]
+    },
+    "evolution_line_id": 105,
+    "is_ralliable": false
+  },
+  {
+    "id": 107,
+    "name": "Wiledile",
+    "elements": [
+      2,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Swampy"
+      ],
+      "secret": [
+        "Woodsman"
+      ]
+    },
+    "evolution_line_id": 107,
+    "is_ralliable": true
+  },
+  {
+    "id": 108,
+    "name": "Mawamurk",
+    "elements": [
+      2,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Swampy"
+      ],
+      "secret": [
+        "Woodsman"
+      ]
+    },
+    "evolution_line_id": 107,
+    "is_ralliable": true
+  },
+  {
+    "id": 109,
+    "name": "Ampole",
+    "elements": [
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Specialization"
+      ],
+      "secret": [
+        "Sly"
+      ]
+    },
+    "evolution_line_id": 109,
+    "is_ralliable": true
+  },
+  {
+    "id": 110,
+    "name": "Amphiton",
+    "elements": [
+      7,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Specialization"
+      ],
+      "secret": [
+        "Sly"
+      ]
+    },
+    "evolution_line_id": 109,
+    "is_ralliable": true
+  },
+  {
+    "id": 111,
+    "name": "Meditoad",
+    "elements": [
+      7,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Specialization"
+      ],
+      "secret": [
+        "Sly"
+      ]
+    },
+    "evolution_line_id": 109,
+    "is_ralliable": true
+  },
+  {
+    "id": 112,
+    "name": "Pwuff",
+    "elements": [
+      2,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Toxic Spines",
+        "Sharp Edges"
+      ],
+      "secret": [
+        "Baneful"
+      ]
+    },
+    "evolution_line_id": 112,
+    "is_ralliable": true
+  },
+  {
+    "id": 113,
+    "name": "Bloatox",
+    "elements": [
+      2,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Toxic Spines",
+        "Sharp Edges"
+      ],
+      "secret": [
+        "Baneful"
+      ]
+    },
+    "evolution_line_id": 112,
+    "is_ralliable": true
+  },
+  {
+    "id": 114,
+    "name": "Barblast",
+    "elements": [
+      2,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Toxic Spines",
+        "Parting Gift"
+      ],
+      "secret": [
+        "High Explosive"
+      ]
+    },
+    "evolution_line_id": 112,
+    "is_ralliable": true
+  },
+  {
+    "id": 115,
+    "name": "Swimp",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Apprehension",
+        "Power Jaw"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 115,
+    "is_ralliable": true
+  },
+  {
+    "id": 116,
+    "name": "Snapr",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Terrifying",
+        "Power Jaw"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 115,
+    "is_ralliable": true
+  },
+  {
+    "id": 117,
+    "name": "Garlash",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Terrifying",
+        "Power Jaw"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 115,
+    "is_ralliable": true
+  },
+  {
+    "id": 118,
+    "name": "Hydrini",
+    "elements": [
+      9,
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Summon",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "Aqua Body"
+      ]
+    },
+    "evolution_line_id": 118,
+    "is_ralliable": true
+  },
+  {
+    "id": 119,
+    "name": "Bezeldew",
+    "elements": [
+      9,
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Summon",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "Aqua Body"
+      ]
+    },
+    "evolution_line_id": 118,
+    "is_ralliable": true
+  },
+  {
+    "id": 120,
+    "name": "Deludrix",
+    "elements": [
+      9,
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Summon",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "Aqua Body"
+      ]
+    },
+    "evolution_line_id": 118,
+    "is_ralliable": true
+  },
+  {
+    "id": 121,
+    "name": "Ceratot",
+    "elements": [
+      13,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Staunch",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Vigorous"
+      ]
+    },
+    "evolution_line_id": 121,
+    "is_ralliable": true
+  },
+  {
+    "id": 122,
+    "name": "Trepodon",
+    "elements": [
+      13,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Staunch",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Vigorous"
+      ]
+    },
+    "evolution_line_id": 121,
+    "is_ralliable": true
+  },
+  {
+    "id": 123,
+    "name": "Colossotrops",
+    "elements": [
+      13,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Staunch",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Vigorous"
+      ]
+    },
+    "evolution_line_id": 121,
+    "is_ralliable": true
+  },
+  {
+    "id": 124,
+    "name": "Cupoink",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Caddie",
+        "Madcap"
+      ],
+      "secret": [
+        "Sweet Touch"
+      ]
+    },
+    "evolution_line_id": 124,
+    "is_ralliable": true
+  },
+  {
+    "id": 125,
+    "name": "Hoganosh",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Caddie",
+        "Madcap"
+      ],
+      "secret": [
+        "Sweet Touch"
+      ]
+    },
+    "evolution_line_id": 124,
+    "is_ralliable": true
+  },
+  {
+    "id": 126,
+    "name": "Mochibi",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Sugar Rush",
+        "Lucky"
+      ],
+      "secret": [
+        "Shakedown"
+      ]
+    },
+    "evolution_line_id": 126,
+    "is_ralliable": true
+  },
+  {
+    "id": 127,
+    "name": "Totemochi",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Sugar Rush",
+        "Lucky"
+      ],
+      "secret": [
+        "Shakedown"
+      ]
+    },
+    "evolution_line_id": 126,
+    "is_ralliable": true
+  },
+  {
+    "id": 128,
+    "name": "Mocho",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Sugar Rush",
+        "Lucky"
+      ],
+      "secret": [
+        "Shakedown"
+      ]
+    },
+    "evolution_line_id": 126,
+    "is_ralliable": true
+  },
+  {
+    "id": 129,
+    "name": "Gwurm",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Hard Candy",
+        "Clingy"
+      ],
+      "secret": [
+        "Defensive Priority"
+      ]
+    },
+    "evolution_line_id": 129,
+    "is_ralliable": true
+  },
+  {
+    "id": 130,
+    "name": "Odasho",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Hard Candy",
+        "Clingy"
+      ],
+      "secret": [
+        "Defensive Priority"
+      ]
+    },
+    "evolution_line_id": 129,
+    "is_ralliable": true
+  },
+  {
+    "id": 131,
+    "name": "Spreezy",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Hard Candy",
+        "Clingy"
+      ],
+      "secret": [
+        "Sugar Rush"
+      ]
+    },
+    "evolution_line_id": 129,
+    "is_ralliable": true
+  },
+  {
+    "id": 132,
+    "name": "Pipsee",
+    "elements": [
+      3,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Glide",
+        "Wind Summon"
+      ],
+      "secret": [
+        "Vigilant"
+      ]
+    },
+    "evolution_line_id": 132,
+    "is_ralliable": true
+  },
+  {
+    "id": 133,
+    "name": "Dandylil",
+    "elements": [
+      3,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Glide",
+        "Wind Summon"
+      ],
+      "secret": [
+        "Vigilant"
+      ]
+    },
+    "evolution_line_id": 132,
+    "is_ralliable": true
+  },
+  {
+    "id": 134,
+    "name": "Whippledriff",
+    "elements": [
+      3,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Glide",
+        "Wind Summon"
+      ],
+      "secret": [
+        "Vigilant"
+      ]
+    },
+    "evolution_line_id": 132,
+    "is_ralliable": true
+  },
+  {
+    "id": 135,
+    "name": "Vari",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Apprehension",
+        "Guardian"
+      ],
+      "secret": [
+        "Adorable"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 136,
+    "name": "Cervolen",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Staunch",
+        "Confidence"
+      ],
+      "secret": [
+        "Boneheaded"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 137,
+    "name": "Wendolen",
+    "elements": [
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Claws",
+        "Gloomy"
+      ],
+      "secret": [
+        "Finesse"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 138,
+    "name": "Kirolen",
+    "elements": [
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Hasty",
+        "Shakedown"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 139,
+    "name": "Zepholen",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Focus",
+        "Tumultuous"
+      ],
+      "secret": [
+        "Turbulent"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 140,
+    "name": "Venolen",
+    "elements": [
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Devious",
+        "Toxic Touch"
+      ],
+      "secret": [
+        "Baneful"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 141,
+    "name": "Wresolen",
+    "elements": [
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Aggressive",
+        "Ignorant"
+      ],
+      "secret": [
+        "Ace"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 142,
+    "name": "Buzzolen",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Vigorous",
+        "Marksman"
+      ],
+      "secret": [
+        "Sweet Aroma"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 143,
+    "name": "Tundrolen",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Insulated",
+        "Mysterious Cloak"
+      ],
+      "secret": [
+        "Resilience"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 144,
+    "name": "Pyrolen",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Fanning Flame",
+        "Volcanic"
+      ],
+      "secret": [
+        "Quick Recovery"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 145,
+    "name": "Hydrolen",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Hydrate",
+        "Vigilant"
+      ],
+      "secret": [
+        "Luck Of The Sea"
+      ]
+    },
+    "evolution_line_id": 135,
+    "is_ralliable": true
+  },
+  {
+    "id": 153,
+    "name": "Copling",
+    "elements": [
+      13,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Oxidize",
+        "Devious"
+      ],
+      "secret": [
+        "Playful"
+      ]
+    },
+    "evolution_line_id": 153,
+    "is_ralliable": true
+  },
+  {
+    "id": 154,
+    "name": "Copperage",
+    "elements": [
+      13,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Oxidize",
+        "Devious"
+      ],
+      "secret": [
+        "Playful"
+      ]
+    },
+    "evolution_line_id": 153,
+    "is_ralliable": true
+  },
+  {
+    "id": 155,
+    "name": "Oxidrake",
+    "elements": [
+      13,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Oxidize",
+        "Devious"
+      ],
+      "secret": [
+        "Combative"
+      ]
+    },
+    "evolution_line_id": 153,
+    "is_ralliable": true
+  },
+  {
+    "id": 156,
+    "name": "Spirivii",
+    "elements": [
+      9,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Life Force"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 156,
+    "is_ralliable": true
+  },
+  {
+    "id": 157,
+    "name": "Eidohusk",
+    "elements": [
+      9,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Life Force"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 156,
+    "is_ralliable": true
+  },
+  {
+    "id": 158,
+    "name": "Harvesect",
+    "elements": [
+      9,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Life Force"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 156,
+    "is_ralliable": true
+  },
+  {
+    "id": 159,
+    "name": "Snowl",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Wise",
+        "Chill"
+      ],
+      "secret": [
+        "Glide"
+      ]
+    },
+    "evolution_line_id": 159,
+    "is_ralliable": true
+  },
+  {
+    "id": 160,
+    "name": "Stricicle",
+    "elements": [
+      6,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Wise",
+        "Chill"
+      ],
+      "secret": [
+        "Glide"
+      ]
+    },
+    "evolution_line_id": 159,
+    "is_ralliable": true
+  },
+  {
+    "id": 161,
+    "name": "Wintrix",
+    "elements": [
+      6,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Wise",
+        "Chill"
+      ],
+      "secret": [
+        "Glide"
+      ]
+    },
+    "evolution_line_id": 159,
+    "is_ralliable": true
+  },
+  {
+    "id": 162,
+    "name": "Snagull",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Clingy",
+        "Immunized"
+      ],
+      "secret": [
+        "Marksman"
+      ]
+    },
+    "evolution_line_id": 162,
+    "is_ralliable": false
+  },
+  {
+    "id": 163,
+    "name": "Snagulp",
+    "elements": [
+      8,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Clingy",
+        "Immunized"
+      ],
+      "secret": [
+        "Marksman"
+      ]
+    },
+    "evolution_line_id": 162,
+    "is_ralliable": false
+  },
+  {
+    "id": 164,
+    "name": "Snagoop",
+    "elements": [
+      8,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Clingy",
+        "Immunized"
+      ],
+      "secret": [
+        "Marksman"
+      ]
+    },
+    "evolution_line_id": 162,
+    "is_ralliable": true
+  },
+  {
+    "id": 165,
+    "name": "Makame",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Tone Deaf",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Quick Recovery"
+      ]
+    },
+    "evolution_line_id": 165,
+    "is_ralliable": true
+  },
+  {
+    "id": 166,
+    "name": "Makoro",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Tone Deaf",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Quick Recovery"
+      ]
+    },
+    "evolution_line_id": 165,
+    "is_ralliable": true
+  },
+  {
+    "id": 167,
+    "name": "Tsukame",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Tone Deaf",
+        "Frail Armor"
+      ],
+      "secret": [
+        "Quick Recovery"
+      ]
+    },
+    "evolution_line_id": 165,
+    "is_ralliable": true
+  },
+  {
+    "id": 168,
+    "name": "Cavenish",
+    "elements": [
+      2,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Bully",
+        "Conspire"
+      ],
+      "secret": [
+        "Sly"
+      ]
+    },
+    "evolution_line_id": 168,
+    "is_ralliable": true
+  },
+  {
+    "id": 169,
+    "name": "Banfino",
+    "elements": [
+      2,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Bully",
+        "Conspire"
+      ],
+      "secret": [
+        "Sly"
+      ]
+    },
+    "evolution_line_id": 168,
+    "is_ralliable": true
+  },
+  {
+    "id": 170,
+    "name": "Kanki",
+    "elements": [
+      2,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Madcap",
+        "Aggressive"
+      ],
+      "secret": [
+        "Ambush"
+      ]
+    },
+    "evolution_line_id": 170,
+    "is_ralliable": true
+  },
+  {
+    "id": 171,
+    "name": "Kanibo",
+    "elements": [
+      2,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Madcap",
+        "Aggressive"
+      ],
+      "secret": [
+        "Ambush"
+      ]
+    },
+    "evolution_line_id": 170,
+    "is_ralliable": true
+  },
+  {
+    "id": 172,
+    "name": "Sharpod",
+    "elements": [
+      2,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Rev Up",
+        "Terrifying"
+      ],
+      "secret": [
+        "Frenzy"
+      ]
+    },
+    "evolution_line_id": 172,
+    "is_ralliable": true
+  },
+  {
+    "id": 173,
+    "name": "Samarine",
+    "elements": [
+      2,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Rev Up",
+        "Terrifying"
+      ],
+      "secret": [
+        "Frenzy"
+      ]
+    },
+    "evolution_line_id": 172,
+    "is_ralliable": true
+  },
+  {
+    "id": 174,
+    "name": "Lumica",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges",
+        "Premonition"
+      ],
+      "secret": [
+        "Repugnant"
+      ]
+    },
+    "evolution_line_id": 174,
+    "is_ralliable": true
+  },
+  {
+    "id": 175,
+    "name": "Lumello",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges",
+        "Premonition"
+      ],
+      "secret": [
+        "Repugnant"
+      ]
+    },
+    "evolution_line_id": 174,
+    "is_ralliable": true
+  },
+  {
+    "id": 176,
+    "name": "Polypi",
+    "elements": [
+      2,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Temper",
+        "Enchanted Coat"
+      ],
+      "secret": [
+        "Incandescent"
+      ]
+    },
+    "evolution_line_id": 176,
+    "is_ralliable": true
+  },
+  {
+    "id": 177,
+    "name": "Laphyra",
+    "elements": [
+      2,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Temper",
+        "Enchanted Coat"
+      ],
+      "secret": [
+        "Incandescent"
+      ]
+    },
+    "evolution_line_id": 176,
+    "is_ralliable": true
+  },
+  {
+    "id": 178,
+    "name": "Jellusa",
+    "elements": [
+      2,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Temper",
+        "Enchanted Coat"
+      ],
+      "secret": [
+        "Incandescent"
+      ]
+    },
+    "evolution_line_id": 176,
+    "is_ralliable": true
+  },
+  {
+    "id": 179,
+    "name": "Taoshi",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Enchanted Coat",
+        "Adorable"
+      ],
+      "secret": [
+        "Sendoff"
+      ]
+    },
+    "evolution_line_id": 179,
+    "is_ralliable": true
+  },
+  {
+    "id": 180,
+    "name": "Taoshinu",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Enchanted Coat",
+        "Guardian"
+      ],
+      "secret": [
+        "Sendoff"
+      ]
+    },
+    "evolution_line_id": 179,
+    "is_ralliable": true
+  },
+  {
+    "id": 181,
+    "name": "Kittone",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Tone Deaf",
+        "Adorable"
+      ],
+      "secret": [
+        "Shakedown"
+      ]
+    },
+    "evolution_line_id": 181,
+    "is_ralliable": true
+  },
+  {
+    "id": 182,
+    "name": "Lyricat",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Tone Deaf",
+        "Burglar"
+      ],
+      "secret": [
+        "Shakedown"
+      ]
+    },
+    "evolution_line_id": 181,
+    "is_ralliable": true
+  },
+  {
+    "id": 183,
+    "name": "Boonary",
+    "elements": [
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Two Face"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 183,
+    "is_ralliable": false
+  },
+  {
+    "id": 184,
+    "name": "Somata",
+    "elements": [
+      2,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Guardian",
+        "Repugnant"
+      ],
+      "secret": [
+        "Adorable"
+      ]
+    },
+    "evolution_line_id": 184,
+    "is_ralliable": true
+  },
+  {
+    "id": 185,
+    "name": "Clionae",
+    "elements": [
+      2,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Guardian",
+        "Repugnant"
+      ],
+      "secret": [
+        "Persistence"
+      ]
+    },
+    "evolution_line_id": 184,
+    "is_ralliable": true
+  },
+  {
+    "id": 186,
+    "name": "Cinnaboo",
+    "elements": [
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Sweet Touch",
+        "Playful"
+      ],
+      "secret": [
+        "Shakedown"
+      ]
+    },
+    "evolution_line_id": 186,
+    "is_ralliable": true
+  },
+  {
+    "id": 187,
+    "name": "Cinnogre",
+    "elements": [
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Sweet Touch",
+        "Ignorant"
+      ],
+      "secret": [
+        "Shakedown"
+      ]
+    },
+    "evolution_line_id": 186,
+    "is_ralliable": true
+  },
+  {
+    "id": 188,
+    "name": "Swirelle",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Appetite"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 188,
+    "is_ralliable": true
+  },
+  {
+    "id": 189,
+    "name": "Swishy",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Regift",
+        "Gummy"
+      ],
+      "secret": [
+        "Viscid"
+      ]
+    },
+    "evolution_line_id": 189,
+    "is_ralliable": true
+  },
+  {
+    "id": 190,
+    "name": "Fiscarna",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Regift",
+        "Gummy"
+      ],
+      "secret": [
+        "Viscid"
+      ]
+    },
+    "evolution_line_id": 189,
+    "is_ralliable": true
+  },
+  {
+    "id": 191,
+    "name": "Bunpuff",
+    "elements": [
+      3,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Noxious Weeds"
+      ],
+      "secret": [
+        "Glutton"
+      ]
+    },
+    "evolution_line_id": 191,
+    "is_ralliable": true
+  },
+  {
+    "id": 192,
+    "name": "Bunnecki",
+    "elements": [
+      3,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Noxious Weeds"
+      ],
+      "secret": [
+        "Glutton"
+      ]
+    },
+    "evolution_line_id": 191,
+    "is_ralliable": true
+  },
+  {
+    "id": 193,
+    "name": "Dractus",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Protective Shell",
+        "Insulated"
+      ],
+      "secret": [
+        "Anomaly"
+      ]
+    },
+    "evolution_line_id": 193,
+    "is_ralliable": true
+  },
+  {
+    "id": 194,
+    "name": "Frutress",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges",
+        "Insulated"
+      ],
+      "secret": [
+        "Anomaly"
+      ]
+    },
+    "evolution_line_id": 193,
+    "is_ralliable": true
+  },
+  {
+    "id": 195,
+    "name": "Seedrake",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges",
+        "Insulated"
+      ],
+      "secret": [
+        "Anomaly"
+      ]
+    },
+    "evolution_line_id": 193,
+    "is_ralliable": true
+  },
+  {
+    "id": 196,
+    "name": "Volpup",
+    "elements": [
+      7,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Aggressive",
+        "Pitch-Black"
+      ],
+      "secret": [
+        "Mystery Toxins"
+      ]
+    },
+    "evolution_line_id": 196,
+    "is_ralliable": true
+  },
+  {
+    "id": 197,
+    "name": "Halvantic",
+    "elements": [
+      7,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Aggressive",
+        "Pitch-Black"
+      ],
+      "secret": [
+        "Mystery Toxins"
+      ]
+    },
+    "evolution_line_id": 196,
+    "is_ralliable": true
+  },
+  {
+    "id": 198,
+    "name": "Impkin",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Resentful",
+        "Devious"
+      ],
+      "secret": [
+        "Handy"
+      ]
+    },
+    "evolution_line_id": 198,
+    "is_ralliable": true
+  },
+  {
+    "id": 199,
+    "name": "Grimmick",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Resentful",
+        "Devious"
+      ],
+      "secret": [
+        "Handy"
+      ]
+    },
+    "evolution_line_id": 198,
+    "is_ralliable": true
+  },
+  {
+    "id": 200,
+    "name": "Imperior",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Resentful",
+        "Devious"
+      ],
+      "secret": [
+        "Handy"
+      ]
+    },
+    "evolution_line_id": 198,
+    "is_ralliable": true
+  },
+  {
+    "id": 201,
+    "name": "Mistlebud",
+    "elements": [
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Festive Spirit"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 201,
+    "is_ralliable": true
+  },
+  {
+    "id": 202,
+    "name": "Hollibunch",
+    "elements": [
+      3,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Festive Spirit"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 201,
+    "is_ralliable": true
+  },
+  {
+    "id": 203,
+    "name": "Cryocub",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Communication"
+      ],
+      "secret": [
+        "Mysterious Cloak"
+      ]
+    },
+    "evolution_line_id": 203,
+    "is_ralliable": true
+  },
+  {
+    "id": 204,
+    "name": "Barbadger",
+    "elements": [
+      6,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Dauntless",
+        "Communication"
+      ],
+      "secret": [
+        "Mysterious Cloak"
+      ]
+    },
+    "evolution_line_id": 203,
+    "is_ralliable": true
+  },
+  {
+    "id": 205,
+    "name": "Kyeggo",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Anomaly",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "Vicious"
+      ]
+    },
+    "evolution_line_id": 205,
+    "is_ralliable": true
+  },
+  {
+    "id": 206,
+    "name": "Doreggo",
+    "elements": [
+      5,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Anomaly",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "Vicious"
+      ]
+    },
+    "evolution_line_id": 205,
+    "is_ralliable": false
+  },
+  {
+    "id": 207,
+    "name": "Dreggodyne",
+    "elements": [
+      5,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Staunch",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "Vicious"
+      ]
+    },
+    "evolution_line_id": 205,
+    "is_ralliable": false
+  },
+  {
+    "id": 208,
+    "name": "Wispur",
+    "elements": [
+      14,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Radiance",
+        "Fog Summon"
+      ],
+      "secret": [
+        "Captivating"
+      ]
+    },
+    "evolution_line_id": 208,
+    "is_ralliable": true
+  },
+  {
+    "id": 209,
+    "name": "Lampurge",
+    "elements": [
+      14,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Radiance",
+        "Fog Summon"
+      ],
+      "secret": [
+        "Captivating"
+      ]
+    },
+    "evolution_line_id": 208,
+    "is_ralliable": true
+  },
+  {
+    "id": 210,
+    "name": "Charonyx",
+    "elements": [
+      14,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Radiance",
+        "Fog Summon"
+      ],
+      "secret": [
+        "Reaper"
+      ]
+    },
+    "evolution_line_id": 208,
+    "is_ralliable": true
+  },
+  {
+    "id": 211,
+    "name": "Smoal",
+    "elements": [
+      1,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Heat Summon",
+        "Scorching Skin"
+      ],
+      "secret": [
+        "Blistering Heat"
+      ]
+    },
+    "evolution_line_id": 211,
+    "is_ralliable": true
+  },
+  {
+    "id": 212,
+    "name": "Charkiln",
+    "elements": [
+      1,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Heat Summon",
+        "Scorching Skin"
+      ],
+      "secret": [
+        "Blistering Heat"
+      ]
+    },
+    "evolution_line_id": 211,
+    "is_ralliable": true
+  },
+  {
+    "id": 213,
+    "name": "Billoforge",
+    "elements": [
+      1,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Heat Summon",
+        "Scorching Skin"
+      ],
+      "secret": [
+        "Blistering Heat"
+      ]
+    },
+    "evolution_line_id": 211,
+    "is_ralliable": true
+  },
+  {
+    "id": 214,
+    "name": "Sherbot",
+    "elements": [
+      6,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Overclock",
+        "Sugar Rush"
+      ],
+      "secret": [
+        "Chill"
+      ]
+    },
+    "evolution_line_id": 214,
+    "is_ralliable": true
+  },
+  {
+    "id": 215,
+    "name": "Llamba",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Playful",
+        "Regurgitate"
+      ],
+      "secret": [
+        "Wholesome"
+      ]
+    },
+    "evolution_line_id": 215,
+    "is_ralliable": true
+  },
+  {
+    "id": 216,
+    "name": "Choochew",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Playful",
+        "Regurgitate"
+      ],
+      "secret": [
+        "Wholesome"
+      ]
+    },
+    "evolution_line_id": 215,
+    "is_ralliable": true
+  },
+  {
+    "id": 217,
+    "name": "Loomala",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Herd Behavior",
+        "Regurgitate"
+      ],
+      "secret": [
+        "Wholesome"
+      ]
+    },
+    "evolution_line_id": 215,
+    "is_ralliable": true
+  },
+  {
+    "id": 218,
+    "name": "Fentern",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Intern",
+        "Rush Hour"
+      ],
+      "secret": [
+        "Trader"
+      ]
+    },
+    "evolution_line_id": 218,
+    "is_ralliable": true
+  },
+  {
+    "id": 219,
+    "name": "Weaselin",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Partnership",
+        "Rush Hour"
+      ],
+      "secret": [
+        "Trader"
+      ]
+    },
+    "evolution_line_id": 218,
+    "is_ralliable": true
+  },
+  {
+    "id": 220,
+    "name": "Singeel",
+    "elements": [
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Safety Pot"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 220,
+    "is_ralliable": true
+  },
+  {
+    "id": 221,
+    "name": "Moreel",
+    "elements": [
+      7,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "One of Many"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 220,
+    "is_ralliable": true
+  },
+  {
+    "id": 222,
+    "name": "Crabushi",
+    "elements": [
+      12,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Vengeance",
+        "Power Claw"
+      ],
+      "secret": [
+        "Razor Sharp"
+      ]
+    },
+    "evolution_line_id": 222,
+    "is_ralliable": true
+  },
+  {
+    "id": 223,
+    "name": "Crabtana",
+    "elements": [
+      12,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Vengeance",
+        "Power Claw"
+      ],
+      "secret": [
+        "Razor Sharp"
+      ]
+    },
+    "evolution_line_id": 222,
+    "is_ralliable": true
+  },
+  {
+    "id": 224,
+    "name": "Teripod",
+    "elements": [
+      13,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Illuminate"
+      ],
+      "secret": [
+        "Mesmerizing"
+      ]
+    },
+    "evolution_line_id": 224,
+    "is_ralliable": true
+  },
+  {
+    "id": 225,
+    "name": "Teridescent",
+    "elements": [
+      13,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Illuminate"
+      ],
+      "secret": [
+        "Mesmerizing"
+      ]
+    },
+    "evolution_line_id": 224,
+    "is_ralliable": true
+  },
+  {
+    "id": 226,
+    "name": "Skampi",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Protective Shell",
+        "Clutch"
+      ],
+      "secret": [
+        "Trash Armor"
+      ]
+    },
+    "evolution_line_id": 226,
+    "is_ralliable": true
+  },
+  {
+    "id": 227,
+    "name": "Prawnsu",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Applied Frustration",
+        "Clutch"
+      ],
+      "secret": [
+        "Vicious"
+      ]
+    },
+    "evolution_line_id": 226,
+    "is_ralliable": true
+  },
+  {
+    "id": 228,
+    "name": "Shrimposte",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Combative",
+        "Clutch"
+      ],
+      "secret": [
+        "Vicious"
+      ]
+    },
+    "evolution_line_id": 226,
+    "is_ralliable": true
+  },
+  {
+    "id": 229,
+    "name": "Dokan",
+    "elements": [
+      10,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Spine Break",
+        "Immunized"
+      ],
+      "secret": [
+        "Sponge"
+      ]
+    },
+    "evolution_line_id": 229,
+    "is_ralliable": true
+  },
+  {
+    "id": 230,
+    "name": "Dokumori",
+    "elements": [
+      10,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Spine Break",
+        "Immunized"
+      ],
+      "secret": [
+        "Sponge"
+      ]
+    },
+    "evolution_line_id": 229,
+    "is_ralliable": true
+  },
+  {
+    "id": 231,
+    "name": "Mirrami",
+    "elements": [
+      14,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Reflective",
+        "Mimic"
+      ],
+      "secret": [
+        "Analyze"
+      ]
+    },
+    "evolution_line_id": 231,
+    "is_ralliable": true
+  },
+  {
+    "id": 232,
+    "name": "Mirraith",
+    "elements": [
+      14,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Reflective",
+        "Mimic"
+      ],
+      "secret": [
+        "Analyze"
+      ]
+    },
+    "evolution_line_id": 231,
+    "is_ralliable": true
+  },
+  {
+    "id": 233,
+    "name": "Thawmin",
+    "elements": [
+      6,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Expertise"
+      ],
+      "secret": [
+        "Foresight"
+      ]
+    },
+    "evolution_line_id": 50,
+    "is_ralliable": true
+  },
+  {
+    "id": 234,
+    "name": "Leshent",
+    "elements": [
+      3,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Gloomy"
+      ],
+      "secret": [
+        "Petrifying"
+      ]
+    },
+    "evolution_line_id": 67,
+    "is_ralliable": true
+  },
+  {
+    "id": 235,
+    "name": "Kayute",
+    "elements": [
+      6,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Ravenous",
+        "Playful"
+      ],
+      "secret": [
+        "Designated Chompers"
+      ]
+    },
+    "evolution_line_id": 235,
+    "is_ralliable": true
+  },
+  {
+    "id": 236,
+    "name": "Kayappa",
+    "elements": [
+      6,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Ravenous",
+        "Playful"
+      ],
+      "secret": [
+        "Designated Chompers"
+      ]
+    },
+    "evolution_line_id": 235,
+    "is_ralliable": true
+  },
+  {
+    "id": 237,
+    "name": "Kramboss",
+    "elements": [
+      6,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Ravenous",
+        "Battle Armor"
+      ],
+      "secret": [
+        "Designated Chompers"
+      ]
+    },
+    "evolution_line_id": 235,
+    "is_ralliable": true
+  },
+  {
+    "id": 238,
+    "name": "Leopaw",
+    "elements": [
+      4,
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Claws",
+        "Mesmerizing"
+      ],
+      "secret": [
+        "Prismatic"
+      ]
+    },
+    "evolution_line_id": 238,
+    "is_ralliable": true
+  },
+  {
+    "id": 239,
+    "name": "Chienta",
+    "elements": [
+      4,
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Claws",
+        "Mesmerizing"
+      ],
+      "secret": [
+        "Prismatic"
+      ]
+    },
+    "evolution_line_id": 238,
+    "is_ralliable": true
+  },
+  {
+    "id": 240,
+    "name": "Eyebrella",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Hydro Vortex",
+        "Do or Die"
+      ],
+      "secret": [
+        "Pluvial"
+      ]
+    },
+    "evolution_line_id": 240,
+    "is_ralliable": true
+  },
+  {
+    "id": 241,
+    "name": "Parasoul",
+    "elements": [
+      2,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Hydro Vortex",
+        "Do or Die"
+      ],
+      "secret": [
+        "Pluvial"
+      ]
+    },
+    "evolution_line_id": 240,
+    "is_ralliable": true
+  },
+  {
+    "id": 242,
+    "name": "Lissen",
+    "elements": [
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Motivational",
+        "Do or Die"
+      ],
+      "secret": [
+        "Virtuoso"
+      ]
+    },
+    "evolution_line_id": 242,
+    "is_ralliable": true
+  },
+  {
+    "id": 243,
+    "name": "Biwarned",
+    "elements": [
+      16,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Motivational",
+        "Do or Die"
+      ],
+      "secret": [
+        "Virtuoso"
+      ]
+    },
+    "evolution_line_id": 242,
+    "is_ralliable": true
+  },
+  {
+    "id": 244,
+    "name": "Lantot",
+    "elements": [
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Wildfire",
+        "Do or Die"
+      ],
+      "secret": [
+        "Sendoff"
+      ]
+    },
+    "evolution_line_id": 244,
+    "is_ralliable": true
+  },
+  {
+    "id": 245,
+    "name": "Lantorch",
+    "elements": [
+      1,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Wildfire",
+        "Do or Die"
+      ],
+      "secret": [
+        "Sendoff"
+      ]
+    },
+    "evolution_line_id": 244,
+    "is_ralliable": true
+  },
+  {
+    "id": 246,
+    "name": "Milgoo",
+    "elements": [
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Soul Siphon",
+        "Do or Die"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 246,
+    "is_ralliable": true
+  },
+  {
+    "id": 247,
+    "name": "Rancidor",
+    "elements": [
+      11,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Soul Siphon",
+        "Do or Die"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 246,
+    "is_ralliable": true
+  },
+  {
+    "id": 248,
+    "name": "Nautling",
+    "elements": [
+      13,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Protective Shell"
+      ],
+      "secret": [
+        "Viscid"
+      ]
+    },
+    "evolution_line_id": 248,
+    "is_ralliable": false
+  },
+  {
+    "id": 249,
+    "name": "Nautillect",
+    "elements": [
+      13,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Wise"
+      ],
+      "secret": [
+        "Viscid"
+      ]
+    },
+    "evolution_line_id": 248,
+    "is_ralliable": false
+  },
+  {
+    "id": 250,
+    "name": "Naukout",
+    "elements": [
+      13,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Watcher",
+        "Assertive"
+      ],
+      "secret": [
+        "Viscid"
+      ]
+    },
+    "evolution_line_id": 248,
+    "is_ralliable": false
+  },
+  {
+    "id": 251,
+    "name": "Yutiny",
+    "elements": [
+      13,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Triumph",
+        "Petrifying"
+      ],
+      "secret": [
+        "Tumultuous"
+      ]
+    },
+    "evolution_line_id": 251,
+    "is_ralliable": true
+  },
+  {
+    "id": 252,
+    "name": "Yuteen",
+    "elements": [
+      13,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Triumph",
+        "Petrifying"
+      ],
+      "secret": [
+        "Tumultuous"
+      ]
+    },
+    "evolution_line_id": 251,
+    "is_ralliable": true
+  },
+  {
+    "id": 253,
+    "name": "Yutyphoon",
+    "elements": [
+      13,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Triumph",
+        "Petrifying"
+      ],
+      "secret": [
+        "Tumultuous"
+      ]
+    },
+    "evolution_line_id": 251,
+    "is_ralliable": true
+  },
+  {
+    "id": 254,
+    "name": "Venile",
+    "elements": [
+      13,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Power Claw",
+        "Venomous"
+      ],
+      "secret": [
+        "Brutal Wrath"
+      ]
+    },
+    "evolution_line_id": 254,
+    "is_ralliable": true
+  },
+  {
+    "id": 255,
+    "name": "Verinox",
+    "elements": [
+      13,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Power Claw",
+        "Venomous"
+      ],
+      "secret": [
+        "Brutal Wrath"
+      ]
+    },
+    "evolution_line_id": 254,
+    "is_ralliable": true
+  },
+  {
+    "id": 256,
+    "name": "Verinosaur",
+    "elements": [
+      13,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Power Claw",
+        "Venomous"
+      ],
+      "secret": [
+        "Brutal Wrath"
+      ]
+    },
+    "evolution_line_id": 254,
+    "is_ralliable": true
+  },
+  {
+    "id": 257,
+    "name": "Nymvolt",
+    "elements": [
+      7,
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Thunder Summon",
+        "Recurrent"
+      ],
+      "secret": [
+        "Charged Arc"
+      ]
+    },
+    "evolution_line_id": 257,
+    "is_ralliable": true
+  },
+  {
+    "id": 258,
+    "name": "Ohmbolt",
+    "elements": [
+      7,
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Thunder Summon",
+        "Recurrent"
+      ],
+      "secret": [
+        "Charged Arc"
+      ]
+    },
+    "evolution_line_id": 257,
+    "is_ralliable": true
+  },
+  {
+    "id": 259,
+    "name": "Plasmoth",
+    "elements": [
+      7,
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Thunder Summon",
+        "Recurrent"
+      ],
+      "secret": [
+        "Charged Arc"
+      ]
+    },
+    "evolution_line_id": 257,
+    "is_ralliable": true
+  },
+  {
+    "id": 260,
+    "name": "Cicalute",
+    "elements": [
+      9,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Metamorphosis",
+        "Mesmerizing"
+      ],
+      "secret": [
+        "Expertise"
+      ]
+    },
+    "evolution_line_id": 260,
+    "is_ralliable": true
+  },
+  {
+    "id": 261,
+    "name": "Violana",
+    "elements": [
+      9,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Metamorphosis",
+        "Mesmerizing"
+      ],
+      "secret": [
+        "Expertise"
+      ]
+    },
+    "evolution_line_id": 260,
+    "is_ralliable": true
+  },
+  {
+    "id": 262,
+    "name": "Goswing",
+    "elements": [
+      8,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Compliant",
+        "Burglar"
+      ],
+      "secret": [
+        "Hydrate"
+      ]
+    },
+    "evolution_line_id": 262,
+    "is_ralliable": true
+  },
+  {
+    "id": 263,
+    "name": "Ganderveil",
+    "elements": [
+      8,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Compliant",
+        "Burglar"
+      ],
+      "secret": [
+        "Hydrate"
+      ]
+    },
+    "evolution_line_id": 262,
+    "is_ralliable": true
+  },
+  {
+    "id": 264,
+    "name": "Banooh",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Shakedown",
+        "Assertive"
+      ],
+      "secret": [
+        "Berserk"
+      ]
+    },
+    "evolution_line_id": 264,
+    "is_ralliable": true
+  },
+  {
+    "id": 265,
+    "name": "Banokey",
+    "elements": [
+      17,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Shakedown",
+        "Assertive"
+      ],
+      "secret": [
+        "Berserk"
+      ]
+    },
+    "evolution_line_id": 264,
+    "is_ralliable": true
+  },
+  {
+    "id": 266,
+    "name": "Spirwix",
+    "elements": [
+      1,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Disenchant",
+        "Raging Fire"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 266,
+    "is_ralliable": true
+  },
+  {
+    "id": 267,
+    "name": "Malevowax",
+    "elements": [
+      1,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Disenchant",
+        "Raging Fire"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 266,
+    "is_ralliable": true
+  },
+  {
+    "id": 268,
+    "name": "Grievestone",
+    "elements": [
+      10,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Sob",
+        "Bitter Touch"
+      ],
+      "secret": [
+        "Seize"
+      ]
+    },
+    "evolution_line_id": 268,
+    "is_ralliable": true
+  },
+  {
+    "id": 269,
+    "name": "Obelost",
+    "elements": [
+      10,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Wail",
+        "Bitter Touch"
+      ],
+      "secret": [
+        "Seize"
+      ]
+    },
+    "evolution_line_id": 268,
+    "is_ralliable": true
+  },
+  {
+    "id": 270,
+    "name": "Jimby",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Fortissimo",
+        "Carol"
+      ],
+      "secret": [
+        "Virtuoso"
+      ]
+    },
+    "evolution_line_id": 270,
+    "is_ralliable": true
+  },
+  {
+    "id": 271,
+    "name": "Piccolio",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Fortissimo",
+        "Carol"
+      ],
+      "secret": [
+        "Virtuoso"
+      ]
+    },
+    "evolution_line_id": 270,
+    "is_ralliable": true
+  },
+  {
+    "id": 272,
+    "name": "Wassel",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable"
+      ],
+      "secret": [
+        "Elusive"
+      ]
+    },
+    "evolution_line_id": 272,
+    "is_ralliable": true
+  },
+  {
+    "id": 273,
+    "name": "Borealisk",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Upper Hand"
+      ],
+      "secret": [
+        "Elusive"
+      ]
+    },
+    "evolution_line_id": 272,
+    "is_ralliable": true
+  },
+  {
+    "id": 274,
+    "name": "Snicle",
+    "elements": [
+      6,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Puncture"
+      ],
+      "secret": [
+        "Toxic Sac"
+      ]
+    },
+    "evolution_line_id": 274,
+    "is_ralliable": true
+  },
+  {
+    "id": 275,
+    "name": "Slivyce",
+    "elements": [
+      6,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Puncture"
+      ],
+      "secret": [
+        "Toxic Sac"
+      ]
+    },
+    "evolution_line_id": 274,
+    "is_ralliable": true
+  },
+  {
+    "id": 276,
+    "name": "Nukichi",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Lucky",
+        "Sly"
+      ],
+      "secret": [
+        "Handy"
+      ]
+    },
+    "evolution_line_id": 276,
+    "is_ralliable": true
+  },
+  {
+    "id": 277,
+    "name": "Dainuki",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Lucky",
+        "Sly"
+      ],
+      "secret": [
+        "Handy"
+      ]
+    },
+    "evolution_line_id": 276,
+    "is_ralliable": true
+  },
+  {
+    "id": 278,
+    "name": "Terracolt",
+    "elements": [
+      1,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Power Legs",
+        "Rush Hour"
+      ],
+      "secret": [
+        "Confidence"
+      ]
+    },
+    "evolution_line_id": 278,
+    "is_ralliable": true
+  },
+  {
+    "id": 279,
+    "name": "Broncotta",
+    "elements": [
+      1,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Power Legs",
+        "Rush Hour"
+      ],
+      "secret": [
+        "Confidence"
+      ]
+    },
+    "evolution_line_id": 278,
+    "is_ralliable": true
+  },
+  {
+    "id": 280,
+    "name": "Minink",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Aggressive",
+        "Ambush"
+      ],
+      "secret": [
+        "Rush Hour"
+      ]
+    },
+    "evolution_line_id": 280,
+    "is_ralliable": true
+  },
+  {
+    "id": 281,
+    "name": "Erspring",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Aggressive",
+        "Ambush"
+      ],
+      "secret": [
+        "Rush Hour"
+      ]
+    },
+    "evolution_line_id": 280,
+    "is_ralliable": true
+  },
+  {
+    "id": 282,
+    "name": "Wolkin",
+    "elements": [
+      17,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Dust Devil",
+        "Finesse"
+      ],
+      "secret": [
+        "Combative"
+      ]
+    },
+    "evolution_line_id": 282,
+    "is_ralliable": true
+  },
+  {
+    "id": 283,
+    "name": "Fenreign",
+    "elements": [
+      12,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Dust Devil",
+        "Finesse"
+      ],
+      "secret": [
+        "Combative"
+      ]
+    },
+    "evolution_line_id": 282,
+    "is_ralliable": true
+  },
+  {
+    "id": 284,
+    "name": "Vermador",
+    "elements": [
+      15,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Power Claw",
+        "Clingy"
+      ],
+      "secret": [
+        "Devious"
+      ]
+    },
+    "evolution_line_id": 284,
+    "is_ralliable": true
+  },
+  {
+    "id": 285,
+    "name": "Puppear",
+    "elements": [
+      3,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Dirt Dash"
+      ],
+      "secret": [
+        "Repugnant"
+      ]
+    },
+    "evolution_line_id": 285,
+    "is_ralliable": true
+  },
+  {
+    "id": 286,
+    "name": "Pubble",
+    "elements": [
+      3,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Claws",
+        "Dirt Dash"
+      ],
+      "secret": [
+        "Repugnant"
+      ]
+    },
+    "evolution_line_id": 285,
+    "is_ralliable": true
+  },
+  {
+    "id": 287,
+    "name": "Pompamol",
+    "elements": [
+      3,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Claws",
+        "Dirt Dash"
+      ],
+      "secret": [
+        "Repugnant"
+      ]
+    },
+    "evolution_line_id": 285,
+    "is_ralliable": true
+  },
+  {
+    "id": 288,
+    "name": "Cubscoot",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Vigorous",
+        "Confidence"
+      ],
+      "secret": [
+        "Finesse"
+      ]
+    },
+    "evolution_line_id": 288,
+    "is_ralliable": true
+  },
+  {
+    "id": 289,
+    "name": "Grizzol",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Vigorous",
+        "Confidence"
+      ],
+      "secret": [
+        "Finesse"
+      ]
+    },
+    "evolution_line_id": 288,
+    "is_ralliable": true
+  },
+  {
+    "id": 290,
+    "name": "Grizurus",
+    "elements": [
+      17,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Vigorous",
+        "Confidence"
+      ],
+      "secret": [
+        "Finesse"
+      ]
+    },
+    "evolution_line_id": 288,
+    "is_ralliable": true
+  },
+  {
+    "id": 291,
+    "name": "Larvoll",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Sob",
+        "Odd Husk"
+      ],
+      "secret": [
+        "Premonition"
+      ]
+    },
+    "evolution_line_id": 291,
+    "is_ralliable": true
+  },
+  {
+    "id": 292,
+    "name": "Helmant",
+    "elements": [
+      9,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Puncture",
+        "Battle Armor"
+      ],
+      "secret": [
+        "Combative"
+      ]
+    },
+    "evolution_line_id": 291,
+    "is_ralliable": true
+  },
+  {
+    "id": 293,
+    "name": "Regaliant",
+    "elements": [
+      9,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Mesmerizing",
+        "Battle Armor"
+      ],
+      "secret": [
+        "Wise"
+      ]
+    },
+    "evolution_line_id": 291,
+    "is_ralliable": true
+  },
+  {
+    "id": 294,
+    "name": "Spinette",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Sticky"
+      ],
+      "secret": [
+        "Demanding"
+      ]
+    },
+    "evolution_line_id": 294,
+    "is_ralliable": true
+  },
+  {
+    "id": 295,
+    "name": "Spinder",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Sticky"
+      ],
+      "secret": [
+        "Demanding"
+      ]
+    },
+    "evolution_line_id": 294,
+    "is_ralliable": true
+  },
+  {
+    "id": 296,
+    "name": "Silegant",
+    "elements": [
+      9,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Adorable",
+        "Sticky"
+      ],
+      "secret": [
+        "Demanding"
+      ]
+    },
+    "evolution_line_id": 294,
+    "is_ralliable": true
+  },
+  {
+    "id": 297,
+    "name": "Trilobit",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Combative",
+        "Stoked"
+      ],
+      "secret": [
+        "Protective Shell"
+      ]
+    },
+    "evolution_line_id": 297,
+    "is_ralliable": true
+  },
+  {
+    "id": 298,
+    "name": "Skirmapod",
+    "elements": [
+      9,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Combative",
+        "Stoked"
+      ],
+      "secret": [
+        "Protective Shell"
+      ]
+    },
+    "evolution_line_id": 297,
+    "is_ralliable": true
+  },
+  {
+    "id": 299,
+    "name": "Curccul",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Glide",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "High-Strung"
+      ]
+    },
+    "evolution_line_id": 299,
+    "is_ralliable": true
+  },
+  {
+    "id": 300,
+    "name": "Culstrum",
+    "elements": [
+      9
+    ],
+    "abilities": {
+      "regular": [
+        "Extended Reach",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "High-Strung"
+      ]
+    },
+    "evolution_line_id": 299,
+    "is_ralliable": true
+  },
+  {
+    "id": 301,
+    "name": "Culiosaur",
+    "elements": [
+      9,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Extended Reach",
+        "Vivid Sight"
+      ],
+      "secret": [
+        "High-Strung"
+      ]
+    },
+    "evolution_line_id": 299,
+    "is_ralliable": true
+  },
+  {
+    "id": 302,
+    "name": "Esperae",
+    "elements": [
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Quick Recovery",
+        "Expertise"
+      ],
+      "secret": [
+        "Sendoff"
+      ]
+    },
+    "evolution_line_id": 302,
+    "is_ralliable": true
+  },
+  {
+    "id": 303,
+    "name": "Infaella",
+    "elements": [
+      16,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Quick Recovery",
+        "Medic"
+      ],
+      "secret": [
+        "Sendoff"
+      ]
+    },
+    "evolution_line_id": 302,
+    "is_ralliable": true
+  },
+  {
+    "id": 304,
+    "name": "Ponite",
+    "elements": [
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Radiance",
+        "Surrogate"
+      ],
+      "secret": [
+        "Seize"
+      ]
+    },
+    "evolution_line_id": 304,
+    "is_ralliable": true
+  },
+  {
+    "id": 305,
+    "name": "Krystallion",
+    "elements": [
+      4,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Dauntless",
+        "Surrogate"
+      ],
+      "secret": [
+        "Seize"
+      ]
+    },
+    "evolution_line_id": 304,
+    "is_ralliable": true
+  },
+  {
+    "id": 306,
+    "name": "Sylphairi",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Air Guard"
+      ],
+      "secret": [
+        "Locked In"
+      ]
+    },
+    "evolution_line_id": 306,
+    "is_ralliable": true
+  },
+  {
+    "id": 307,
+    "name": "Sylphae",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Air Guard"
+      ],
+      "secret": [
+        "Locked In"
+      ]
+    },
+    "evolution_line_id": 306,
+    "is_ralliable": true
+  },
+  {
+    "id": 308,
+    "name": "Sylphyr",
+    "elements": [
+      8,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Air Guard"
+      ],
+      "secret": [
+        "Locked In"
+      ]
+    },
+    "evolution_line_id": 306,
+    "is_ralliable": true
+  },
+  {
+    "id": 309,
+    "name": "Humby",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Combative",
+        "Finesse"
+      ],
+      "secret": [
+        "Confidence"
+      ]
+    },
+    "evolution_line_id": 309,
+    "is_ralliable": true
+  },
+  {
+    "id": 310,
+    "name": "Kolipeep",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Combative",
+        "Finesse"
+      ],
+      "secret": [
+        "Confidence"
+      ]
+    },
+    "evolution_line_id": 309,
+    "is_ralliable": true
+  },
+  {
+    "id": 311,
+    "name": "Cubali",
+    "elements": [
+      16,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Confidence",
+        "Brave Cub"
+      ],
+      "secret": [
+        "Wise"
+      ]
+    },
+    "evolution_line_id": 311,
+    "is_ralliable": true
+  },
+  {
+    "id": 312,
+    "name": "Psygris",
+    "elements": [
+      16,
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Confidence",
+        "Elder Mane"
+      ],
+      "secret": [
+        "Wise"
+      ]
+    },
+    "evolution_line_id": 311,
+    "is_ralliable": true
+  },
+  {
+    "id": 313,
+    "name": "Arketta",
+    "elements": [
+      2,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Upper Hand"
+      ],
+      "secret": [
+        "Guardian"
+      ]
+    },
+    "evolution_line_id": 313,
+    "is_ralliable": true
+  },
+  {
+    "id": 314,
+    "name": "Brawfin",
+    "elements": [
+      2,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Upper Hand"
+      ],
+      "secret": [
+        "Guardian"
+      ]
+    },
+    "evolution_line_id": 313,
+    "is_ralliable": true
+  },
+  {
+    "id": 315,
+    "name": "Gajahra",
+    "elements": [
+      4,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Upper Hand"
+      ],
+      "secret": [
+        "Guardian"
+      ]
+    },
+    "evolution_line_id": 313,
+    "is_ralliable": true
+  },
+  {
+    "id": 316,
+    "name": "Glintera",
+    "elements": [
+      10,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Clutch",
+        "Tank"
+      ],
+      "secret": [
+        "Combative"
+      ]
+    },
+    "evolution_line_id": 316,
+    "is_ralliable": true
+  },
+  {
+    "id": 317,
+    "name": "Noctulite",
+    "elements": [
+      12,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Reflective",
+        "Sharp Focus"
+      ],
+      "secret": [
+        "Finesse"
+      ]
+    },
+    "evolution_line_id": 317,
+    "is_ralliable": true
+  },
+  {
+    "id": 318,
+    "name": "Bismyotis",
+    "elements": [
+      12,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Reflective",
+        "Sharp Focus"
+      ],
+      "secret": [
+        "Finesse"
+      ]
+    },
+    "evolution_line_id": 317,
+    "is_ralliable": true
+  },
+  {
+    "id": 319,
+    "name": "Pikbug",
+    "elements": [
+      9,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Earthmover",
+        "Illuminate"
+      ],
+      "secret": [
+        "Overclock"
+      ]
+    },
+    "evolution_line_id": 319,
+    "is_ralliable": true
+  },
+  {
+    "id": 320,
+    "name": "Crawlley",
+    "elements": [
+      9,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Earthmover",
+        "Illuminate"
+      ],
+      "secret": [
+        "Overclock"
+      ]
+    },
+    "evolution_line_id": 319,
+    "is_ralliable": true
+  },
+  {
+    "id": 321,
+    "name": "Carapede",
+    "elements": [
+      9,
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Earthmover",
+        "Illuminate"
+      ],
+      "secret": [
+        "Overclock"
+      ]
+    },
+    "evolution_line_id": 319,
+    "is_ralliable": true
+  },
+  {
+    "id": 322,
+    "name": "Kumiro",
+    "elements": [
+      6,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Dead of Winter"
+      ],
+      "secret": [
+        "Sob"
+      ]
+    },
+    "evolution_line_id": 322,
+    "is_ralliable": true
+  },
+  {
+    "id": 323,
+    "name": "Vixumi",
+    "elements": [
+      6,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Dead of Winter"
+      ],
+      "secret": [
+        "Soul Hoarder"
+      ]
+    },
+    "evolution_line_id": 322,
+    "is_ralliable": true
+  },
+  {
+    "id": 324,
+    "name": "Vollops",
+    "elements": [
+      14,
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Rush Hour",
+        "Shifty"
+      ],
+      "secret": [
+        "Hover"
+      ]
+    },
+    "evolution_line_id": 324,
+    "is_ralliable": true
+  },
+  {
+    "id": 325,
+    "name": "Snifflin",
+    "elements": [
+      6,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Greed",
+        "Clingy"
+      ],
+      "secret": [
+        "Lazy"
+      ]
+    },
+    "evolution_line_id": 325,
+    "is_ralliable": true
+  },
+  {
+    "id": 326,
+    "name": "Nostroll",
+    "elements": [
+      6,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Greed",
+        "Clingy"
+      ],
+      "secret": [
+        "Lazy"
+      ]
+    },
+    "evolution_line_id": 325,
+    "is_ralliable": true
+  },
+  {
+    "id": 327,
+    "name": "Svelpup",
+    "elements": [
+      2,
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Insulated",
+        "Sob"
+      ],
+      "secret": [
+        "Rain Rush"
+      ]
+    },
+    "evolution_line_id": 327,
+    "is_ralliable": true
+  },
+  {
+    "id": 328,
+    "name": "Sigleo",
+    "elements": [
+      2,
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Insulated",
+        "Hasty"
+      ],
+      "secret": [
+        "Rain Rush"
+      ]
+    },
+    "evolution_line_id": 327,
+    "is_ralliable": true
+  },
+  {
+    "id": 329,
+    "name": "Berserus",
+    "elements": [
+      2,
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Insulated",
+        "Hasty"
+      ],
+      "secret": [
+        "Spoils of War"
+      ]
+    },
+    "evolution_line_id": 327,
+    "is_ralliable": true
+  },
+  {
+    "id": 330,
+    "name": "Tadplode",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Detonate",
+        "Combustible"
+      ],
+      "secret": [
+        "High Explosive"
+      ]
+    },
+    "evolution_line_id": 330,
+    "is_ralliable": true
+  },
+  {
+    "id": 331,
+    "name": "Nitroad",
+    "elements": [
+      6,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Detonate",
+        "Combustible"
+      ],
+      "secret": [
+        "High Explosive"
+      ]
+    },
+    "evolution_line_id": 330,
+    "is_ralliable": true
+  },
+  {
+    "id": 332,
+    "name": "Snugguin",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Snowball"
+      ],
+      "secret": [
+        "Snow Glider"
+      ]
+    },
+    "evolution_line_id": 332,
+    "is_ralliable": true
+  },
+  {
+    "id": 333,
+    "name": "Penguard",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Recruit"
+      ],
+      "secret": [
+        "Snow Glider"
+      ]
+    },
+    "evolution_line_id": 332,
+    "is_ralliable": true
+  },
+  {
+    "id": 334,
+    "name": "Frigicrest",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Veteran"
+      ],
+      "secret": [
+        "Snow Glider"
+      ]
+    },
+    "evolution_line_id": 332,
+    "is_ralliable": true
+  },
+  {
+    "id": 335,
+    "name": "Plasmite",
+    "elements": [
+      9,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Energy-Feeding",
+        "Gain-Feeding"
+      ],
+      "secret": [
+        "Self-Destruct"
+      ]
+    },
+    "evolution_line_id": 335,
+    "is_ralliable": true
+  },
+  {
+    "id": 336,
+    "name": "Coagulex",
+    "elements": [
+      9,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Energy-Feeding",
+        "Gain-Feeding"
+      ],
+      "secret": [
+        "Self-Destruct"
+      ]
+    },
+    "evolution_line_id": 335,
+    "is_ralliable": true
+  },
+  {
+    "id": 337,
+    "name": "Embryx",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Conditioned"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 337,
+    "is_ralliable": true
+  },
+  {
+    "id": 338,
+    "name": "Cocoonyx",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Conditioned"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 337,
+    "is_ralliable": true
+  },
+  {
+    "id": 339,
+    "name": "Archanox",
+    "elements": [
+      5,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Black Heart"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 337,
+    "is_ralliable": true
+  },
+  {
+    "id": 340,
+    "name": "Koz-Moh",
+    "elements": [
+      12,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Hover",
+        "Apprehension"
+      ],
+      "secret": [
+        "Caddie"
+      ]
+    },
+    "evolution_line_id": 340,
+    "is_ralliable": true
+  },
+  {
+    "id": 341,
+    "name": "Ohni-On",
+    "elements": [
+      12,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Hover",
+        "Extended Reach"
+      ],
+      "secret": [
+        "Caddie"
+      ]
+    },
+    "evolution_line_id": 340,
+    "is_ralliable": true
+  },
+  {
+    "id": 342,
+    "name": "Koz-Mech",
+    "elements": [
+      12,
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Hover",
+        "Extended Reach"
+      ],
+      "secret": [
+        "Caddie"
+      ]
+    },
+    "evolution_line_id": 340,
+    "is_ralliable": true
+  },
+  {
+    "id": 343,
+    "name": "Navilite",
+    "elements": [
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Solar-Powered"
+      ],
+      "secret": [
+        "Extraterrestrial"
+      ]
+    },
+    "evolution_line_id": 343,
+    "is_ralliable": true
+  },
+  {
+    "id": 344,
+    "name": "Xenark",
+    "elements": [
+      12,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Remorseless",
+        "Solar-Powered"
+      ],
+      "secret": [
+        "Extraterrestrial"
+      ]
+    },
+    "evolution_line_id": 343,
+    "is_ralliable": true
+  },
+  {
+    "id": 345,
+    "name": "Radiarc",
+    "elements": [
+      12,
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Communication",
+        "Solar-Powered"
+      ],
+      "secret": [
+        "Extraterrestrial"
+      ]
+    },
+    "evolution_line_id": 343,
+    "is_ralliable": true
+  },
+  {
+    "id": 346,
+    "name": "Eagrim",
+    "elements": [
+      7,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Glide",
+        "Turbulent"
+      ],
+      "secret": [
+        "Wind Summon"
+      ]
+    },
+    "evolution_line_id": 346,
+    "is_ralliable": true
+  },
+  {
+    "id": 347,
+    "name": "Fowlgur",
+    "elements": [
+      7,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Glide",
+        "Turbulent"
+      ],
+      "secret": [
+        "Wind Summon"
+      ]
+    },
+    "evolution_line_id": 346,
+    "is_ralliable": true
+  },
+  {
+    "id": 348,
+    "name": "Fulgurath",
+    "elements": [
+      7,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Glide",
+        "Turbulent"
+      ],
+      "secret": [
+        "Wind Summon"
+      ]
+    },
+    "evolution_line_id": 346,
+    "is_ralliable": true
+  },
+  {
+    "id": 349,
+    "name": "Sprigna",
+    "elements": [
+      6,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Rush",
+        "High Pressure"
+      ],
+      "secret": [
+        "Slick Scales"
+      ]
+    },
+    "evolution_line_id": 349,
+    "is_ralliable": true
+  },
+  {
+    "id": 350,
+    "name": "Kelpos",
+    "elements": [
+      6,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Rush",
+        "High Pressure"
+      ],
+      "secret": [
+        "Slick Scales"
+      ]
+    },
+    "evolution_line_id": 349,
+    "is_ralliable": true
+  },
+  {
+    "id": 351,
+    "name": "Slugoona",
+    "elements": [
+      6,
+      3
+    ],
+    "abilities": {
+      "regular": [
+        "Rain Rush",
+        "High Pressure"
+      ],
+      "secret": [
+        "Slick Scales"
+      ]
+    },
+    "evolution_line_id": 349,
+    "is_ralliable": true
+  },
+  {
+    "id": 352,
+    "name": "Ignigrub",
+    "elements": [
+      9,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Premonition",
+        "Scorching Skin"
+      ],
+      "secret": [
+        "Upper Hand"
+      ]
+    },
+    "evolution_line_id": 352,
+    "is_ralliable": true
+  },
+  {
+    "id": 353,
+    "name": "Caranade",
+    "elements": [
+      9,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Rev Up",
+        "Scorching Skin"
+      ],
+      "secret": [
+        "Upper Hand"
+      ]
+    },
+    "evolution_line_id": 352,
+    "is_ralliable": true
+  },
+  {
+    "id": 354,
+    "name": "Stagnite",
+    "elements": [
+      9,
+      1
+    ],
+    "abilities": {
+      "regular": [
+        "Rev Up",
+        "Pugilist"
+      ],
+      "secret": [
+        "Upper Hand"
+      ]
+    },
+    "evolution_line_id": 352,
+    "is_ralliable": true
+  },
+  {
+    "id": 355,
+    "name": "Mudmelo",
+    "elements": [
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Frail Armor",
+        "Toasty"
+      ],
+      "secret": [
+        "Charred Skin"
+      ]
+    },
+    "evolution_line_id": 355,
+    "is_ralliable": true
+  },
+  {
+    "id": 356,
+    "name": "Chocolotl",
+    "elements": [
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Frail Armor",
+        "Toasty"
+      ],
+      "secret": [
+        "Charred Skin"
+      ]
+    },
+    "evolution_line_id": 355,
+    "is_ralliable": true
+  },
+  {
+    "id": 357,
+    "name": "Smorasaur",
+    "elements": [
+      10,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Frail Armor",
+        "Toasty"
+      ],
+      "secret": [
+        "Charred Skin"
+      ]
+    },
+    "evolution_line_id": 355,
+    "is_ralliable": true
+  },
+  {
+    "id": 358,
+    "name": "Steekey",
+    "elements": [
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Conspire",
+        "Caddie"
+      ],
+      "secret": [
+        "Burglar"
+      ]
+    },
+    "evolution_line_id": 358,
+    "is_ralliable": true
+  },
+  {
+    "id": 359,
+    "name": "Clerimel",
+    "elements": [
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Conspire",
+        "Caddie"
+      ],
+      "secret": [
+        "Burglar"
+      ]
+    },
+    "evolution_line_id": 358,
+    "is_ralliable": true
+  },
+  {
+    "id": 367,
+    "name": "Duskit",
+    "elements": [
+      14,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Harmonize"
+      ],
+      "secret": [
+        "Mean Spirited"
+      ]
+    },
+    "evolution_line_id": 367,
+    "is_ralliable": true
+  },
+  {
+    "id": 368,
+    "name": "Ikazune",
+    "elements": [
+      1,
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Raging Fire"
+      ],
+      "secret": [
+        "Rechargeable"
+      ]
+    },
+    "evolution_line_id": 368,
+    "is_ralliable": true
+  },
+  {
+    "id": 369,
+    "name": "Protogon",
+    "elements": [
+      12
+    ],
+    "abilities": {
+      "regular": [
+        "Analyze"
+      ],
+      "secret": [
+        "Replicate"
+      ]
+    },
+    "evolution_line_id": 369,
+    "is_ralliable": true
+  },
+  {
+    "id": 370,
+    "name": "Dakuda",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Brute Force"
+      ],
+      "secret": [
+        "Hydrate"
+      ]
+    },
+    "evolution_line_id": 370,
+    "is_ralliable": true
+  },
+  {
+    "id": 371,
+    "name": "Yamashkigal",
+    "elements": [
+      12,
+      11
+    ],
+    "abilities": {
+      "regular": [
+        "Noxious Razorback"
+      ],
+      "secret": [
+        "Virulent Hypnosis"
+      ]
+    },
+    "evolution_line_id": 371,
+    "is_ralliable": true
+  },
+  {
+    "id": 373,
+    "name": "Cosmeleon",
+    "elements": [
+      17
+    ],
+    "abilities": {
+      "regular": [
+        "Adaptable"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 373,
+    "is_ralliable": true
+  },
+  {
+    "id": 374,
+    "name": "Mutagon",
+    "elements": [
+      16,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Tank"
+      ],
+      "secret": [
+        "Heavy Fists"
+      ]
+    },
+    "evolution_line_id": 374,
+    "is_ralliable": true
+  },
+  {
+    "id": 375,
+    "name": "Cephalops",
+    "elements": [
+      2,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Bloodsucker"
+      ],
+      "secret": [
+        "Nightmarish"
+      ]
+    },
+    "evolution_line_id": 375,
+    "is_ralliable": true
+  },
+  {
+    "id": 376,
+    "name": "Elephage",
+    "elements": [
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Malware"
+      ],
+      "secret": [
+        "Replicate"
+      ]
+    },
+    "evolution_line_id": 376,
+    "is_ralliable": true
+  },
+  {
+    "id": 377,
+    "name": "Phagenaut",
+    "elements": [
+      7
+    ],
+    "abilities": {
+      "regular": [
+        "Malware"
+      ],
+      "secret": [
+        "Overcharged"
+      ]
+    },
+    "evolution_line_id": 376,
+    "is_ralliable": true
+  },
+  {
+    "id": 378,
+    "name": "Glacadia",
+    "elements": [
+      6,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Chilling Passion"
+      ],
+      "secret": [
+        "Deep Frostbite"
+      ]
+    },
+    "evolution_line_id": 378,
+    "is_ralliable": true
+  },
+  {
+    "id": 379,
+    "name": "Arceros",
+    "elements": [
+      1,
+      13
+    ],
+    "abilities": {
+      "regular": [
+        "Burning Rage"
+      ],
+      "secret": [
+        "Third-degree Burn"
+      ]
+    },
+    "evolution_line_id": 379,
+    "is_ralliable": true
+  },
+  {
+    "id": 380,
+    "name": "Novadeaus",
+    "elements": [
+      1,
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Obsidian Heart"
+      ],
+      "secret": []
+    },
+    "evolution_line_id": 380,
+    "is_ralliable": true
+  },
+  {
+    "id": 381,
+    "name": "Morphezu",
+    "elements": [
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Sky-Borne"
+      ],
+      "secret": [
+        "All Seeing"
+      ]
+    },
+    "evolution_line_id": 381,
+    "is_ralliable": true
+  },
+  {
+    "id": 382,
+    "name": "Behemoroth",
+    "elements": [
+      10
+    ],
+    "abilities": {
+      "regular": [
+        "Land-Borne"
+      ],
+      "secret": [
+        "All Seeing"
+      ]
+    },
+    "evolution_line_id": 382,
+    "is_ralliable": true
+  },
+  {
+    "id": 383,
+    "name": "Leviatross",
+    "elements": [
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Depths-Borne"
+      ],
+      "secret": [
+        "All Seeing"
+      ]
+    },
+    "evolution_line_id": 383,
+    "is_ralliable": true
+  },
+  {
+    "id": 385,
+    "name": "Cosmiore",
+    "elements": [
+      13,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Enchanted Coat"
+      ],
+      "secret": [
+        "Quick Recovery"
+      ]
+    },
+    "evolution_line_id": 385,
+    "is_ralliable": true
+  },
+  {
+    "id": 386,
+    "name": "Solnecta",
+    "elements": [
+      9,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Night Light"
+      ],
+      "secret": [
+        "Intensify"
+      ]
+    },
+    "evolution_line_id": 386,
+    "is_ralliable": true
+  },
+  {
+    "id": 387,
+    "name": "Nymaurae",
+    "elements": [
+      4,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Quick Recovery"
+      ],
+      "secret": [
+        "Incandescent"
+      ]
+    },
+    "evolution_line_id": 387,
+    "is_ralliable": true
+  },
+  {
+    "id": 388,
+    "name": "Nymesis",
+    "elements": [
+      5,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Impose"
+      ],
+      "secret": [
+        "Pitch-Black"
+      ]
+    },
+    "evolution_line_id": 388,
+    "is_ralliable": true
+  },
+  {
+    "id": 389,
+    "name": "Metronette",
+    "elements": [
+      5,
+      16
+    ],
+    "abilities": {
+      "regular": [
+        "Mysterious Cloak"
+      ],
+      "secret": [
+        "Applied Frustration"
+      ]
+    },
+    "evolution_line_id": 389,
+    "is_ralliable": true
+  },
+  {
+    "id": 390,
+    "name": "Nevermare",
+    "elements": [
+      3,
+      14
+    ],
+    "abilities": {
+      "regular": [
+        "Razor Sharp"
+      ],
+      "secret": [
+        "Frenzy"
+      ]
+    },
+    "evolution_line_id": 390,
+    "is_ralliable": true
+  },
+  {
+    "id": 391,
+    "name": "Gargolem",
+    "elements": [
+      10,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Immunized",
+        "Sly"
+      ],
+      "secret": [
+        "Master"
+      ]
+    },
+    "evolution_line_id": 391,
+    "is_ralliable": true
+  },
+  {
+    "id": 392,
+    "name": "Odoyaga",
+    "elements": [
+      16,
+      8
+    ],
+    "abilities": {
+      "regular": [
+        "Hag"
+      ],
+      "secret": [
+        "Frenzy"
+      ]
+    },
+    "evolution_line_id": 392,
+    "is_ralliable": true
+  },
+  {
+    "id": 393,
+    "name": "Gorgamat",
+    "elements": [
+      11,
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Glutton"
+      ],
+      "secret": [
+        "Sly"
+      ]
+    },
+    "evolution_line_id": 393,
+    "is_ralliable": true
+  },
+  {
+    "id": 394,
+    "name": "Wabalisc",
+    "elements": [
+      6
+    ],
+    "abilities": {
+      "regular": [
+        "Ignorant"
+      ],
+      "secret": [
+        "Hasty"
+      ]
+    },
+    "evolution_line_id": 394,
+    "is_ralliable": true
+  },
+  {
+    "id": 395,
+    "name": "Akhalos",
+    "elements": [
+      6,
+      2
+    ],
+    "abilities": {
+      "regular": [
+        "Aqua Body"
+      ],
+      "secret": [
+        "Aggressive"
+      ]
+    },
+    "evolution_line_id": 395,
+    "is_ralliable": true
+  },
+  {
+    "id": 396,
+    "name": "Celesting",
+    "elements": [
+      12,
+      4
+    ],
+    "abilities": {
+      "regular": [
+        "Reverberate"
+      ],
+      "secret": [
+        "Mystic Tone"
+      ]
+    },
+    "evolution_line_id": 396,
+    "is_ralliable": true
+  },
+  {
+    "id": 397,
+    "name": "Mimask",
+    "elements": [
+      5
+    ],
+    "abilities": {
+      "regular": [
+        "Mask Swap"
+      ],
+      "secret": [
+        "Facade"
+      ]
+    },
+    "evolution_line_id": 397,
+    "is_ralliable": true
+  },
+  {
+    "id": 398,
+    "name": "Grimyuline",
+    "elements": [
+      5,
+      15
+    ],
+    "abilities": {
+      "regular": [
+        "Sharp Edges"
+      ],
+      "secret": [
+        "Sharp Claws"
+      ]
+    },
+    "evolution_line_id": 398,
+    "is_ralliable": true
+  }
+]
