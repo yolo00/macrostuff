@@ -8,5 +8,20 @@
       "Klik Yes"
     ],
     "DIALOG_DELAY": 1.8
+  },
+  "auto_encounter": {
+    "SPARE_SLOT": "3 - Kiri bawah",
+    "ATTACK_SLOT": "1 - Kiri atas",
+    "CHECK_TARGETS": [
+      "Roam",
+      "Gleam",
+      "Corrupt"
+    ],
+    "MAX_THROWS": 20,
+    "MAX_SPARES": 0,
+    "AUTO_CAPTURE": true,
+    "CONTINUE_AFTER_CAPTURE": true,
+    "STOP_ON_UNKNOWN": false,
+    "NO_ENCOUNTER_TIMEOUT": 180
   }
 }

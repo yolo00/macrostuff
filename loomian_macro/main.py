@@ -1,4 +1,5 @@
 """Loomian Macro - themed UI."""
+import math
 import os
 import queue
 import time
@@ -25,6 +26,7 @@ PANEL = "#252525"
 PANEL_ALT = "#333333"
 TEXT = "#e8f1fa"
 MUTED = "#a6a6a6"
+WARN = "#ffb454"
 BLUE = "#0782ff"
 BLUE_DARK = "#07539c"
 FONT = ("Atkinson Hyperlegible Next", 8)
@@ -53,6 +55,8 @@ class App:
         self.compact_mode = False
         self.config_path = os.path.join(os.path.dirname(__file__), "database", "config", "script_settings.json")
         self.script_configs = self._load_script_configs()
+        self.config_script = None
+        self.config_controls = {}
         self.current_tab = "Battle"
         self._images = {}
         self._build_style()
@@ -229,11 +233,41 @@ class App:
         header = tk.Frame(page, bg=BG)
         header.pack(fill="x", pady=(0, 6))
         ttk.Button(header, text="‹ Kembali", style="Small.TButton",
-                   command=lambda: self.show_tab("Battle")).pack(side="left")
+                   command=self._close_script_config).pack(side="left")
         self.config_title = tk.Label(header, text="", bg=BG, fg=TEXT, font=FONT_BOLD)
         self.config_title.pack(side="left", padx=8)
-        self.config_body = tk.Frame(page, bg=PANEL, padx=10, pady=8)
-        self.config_body.pack(fill="both", expand=True)
+        # Pesan penolakan pilihan (mis. Move Spare = Move Serang), selalu di bawah.
+        self.config_notice = tk.Label(page, text="", bg=BG, fg=WARN, font=FONT,
+                                      anchor="w", justify="left", wraplength=420)
+        self.config_notice.pack(side="bottom", fill="x", pady=(4, 0))
+        holder = tk.Frame(page, bg=PANEL)
+        holder.pack(fill="both", expand=True)
+        self.config_canvas = tk.Canvas(holder, bg=PANEL, bd=0, highlightthickness=0)
+        scroll = ttk.Scrollbar(holder, orient="vertical", command=self.config_canvas.yview)
+        self.config_canvas.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        self.config_canvas.pack(side="left", fill="both", expand=True)
+        self.config_body = tk.Frame(self.config_canvas, bg=PANEL, padx=10, pady=8)
+        self.config_body_id = self.config_canvas.create_window(
+            (0, 0), window=self.config_body, anchor="nw")
+        self.config_body.bind("<Configure>", lambda e: self.config_canvas.configure(
+            scrollregion=self.config_canvas.bbox("all")))
+        self.config_canvas.bind("<Configure>", lambda e: self.config_canvas.itemconfigure(
+            self.config_body_id, width=e.width))
+        self.config_canvas.bind("<MouseWheel>", self._scroll_config)
+        self.config_body.bind("<MouseWheel>", self._scroll_config)
+
+    def _scroll_config(self, event):
+        self.config_canvas.yview_scroll(-1 if event.delta > 0 else 1, "units")
+        return "break"
+
+    def _close_script_config(self):
+        if self.config_script is not None:
+            self._commit_config_numbers(self.config_script)
+        self.show_tab("Battle")
+
+    def _set_config_notice(self, text):
+        self.config_notice.configure(text=text)
 
     def open_script_config(self, index):
         script = ALL_SCRIPTS[index]
@@ -242,6 +276,8 @@ class App:
         for key, button in self.nav_buttons.items():
             button.configure(bg=BLUE_DARK if key == "Battle" else "#292929")
         self.config_title.configure(text=script.NAME)
+        self.config_controls = {}
+        self._set_config_notice("")
         for child in self.config_body.winfo_children():
             child.destroy()
         options = getattr(script, "CONFIG_OPTIONS", ())
@@ -252,6 +288,7 @@ class App:
             stored = self._script_config(script)
             for spec in options:
                 self._add_config_control(script, spec, stored)
+        self.config_canvas.yview_moveto(0)
         self.pages["ScriptConfig"].tkraise()
 
     def _script_key(self, script):
@@ -303,26 +340,103 @@ class App:
             control.bind("<<ListboxSelect>>", lambda e, w=control: self._store_config_value(
                 script, key, [w.get(i) for i in w.curselection()]))
         elif kind == "number":
-            variable = tk.StringVar(value=str(value if value is not None else spec.get("default", 0)))
+            variable = tk.StringVar(value=self._number_text(spec, value))
             control = tk.Spinbox(row, from_=spec.get("min", 0), to=spec.get("max", 60),
-                increment=spec.get("step", 0.1), textvariable=variable, bg=PANEL_ALT,
+                increment=spec.get("step", 1 if spec.get("integer") else 0.1),
+                textvariable=variable, bg=PANEL_ALT,
                 fg=TEXT, insertbackground=TEXT, relief="flat", font=FONT)
             control.pack(fill="x", pady=(2, 0))
-            save_number = lambda e=None: self._store_config_number(script, key, variable.get())
+            save_number = lambda e=None: self._store_config_number(script, spec, variable)
             control.bind("<FocusOut>", save_number)
             control.bind("<Return>", save_number)
+        else:
+            return
+        # Dipakai untuk mengembalikan tampilan kalau pilihan ditolak validasi.
+        self.config_controls[key] = (kind, control if kind == "multiselect" else variable, spec)
+        # Roda mouse menggulung halaman (bukan mengganti isi dropdown / angka).
+        for widget in (row, label, control):
+            widget.bind("<MouseWheel>", self._scroll_config)
+
+    def _validate_script_config(self, script, values):
+        """Pesan kesalahan dari validate_config(values) milik script (kalau ada),
+        selain itu None."""
+        check = getattr(script, "validate_config", None)
+        if check is None:
+            return None
+        try:
+            return check(values)
+        except Exception as exc:  # script salah tulis: jangan matikan UI
+            return f"validate_config gagal: {exc}"
 
     def _store_config_value(self, script, key, value):
         values = self._script_config(script)
+        previous = values.get(key)
         values[key] = value
+        error = self._validate_script_config(script, values)
+        if error:
+            # Pilihan ditolak: tampilan dikembalikan, file tidak diubah.
+            self._set_config_notice(error)
+            self._restore_config_control(key, previous)
+            return False
+        self._set_config_notice("")
         self._save_script_config(script, values)
+        return True
 
-    def _store_config_number(self, script, key, value):
+    @staticmethod
+    def _number_text(spec, value):
+        if value is None:
+            value = spec.get("default", 0)
         try:
             number = float(value)
         except (TypeError, ValueError):
+            return str(value)
+        if not math.isfinite(number):
+            return str(value)
+        return str(int(round(number))) if spec.get("integer") else f"{number:g}"
+
+    def _store_config_number(self, script, spec, variable):
+        key = spec["key"]
+        try:
+            number = float(str(variable.get()).strip().replace(",", "."))
+            if not math.isfinite(number):
+                raise ValueError
+        except ValueError:
+            stored = self._script_config(script).get(key)
+            variable.set(self._number_text(spec, stored))
+            self._set_config_notice(f"{spec['label']}: masukkan angka.")
             return
+        # Rentang sama dengan kotak angka; nilai di luar rentang dipotong.
+        number = max(spec.get("min", 0), min(spec.get("max", 60), number))
+        if spec.get("integer"):
+            number = int(round(number))
+        variable.set(self._number_text(spec, number))
         self._store_config_value(script, key, number)
+
+    def _commit_config_numbers(self, script):
+        """Simpan angka yang sudah diketik tapi belum di-Enter / belum lepas
+        fokus (tombol Start dan Kembali tidak mengambil fokus dari kotak angka)."""
+        if self.config_script is not script:
+            return
+        for kind, control, spec in list(self.config_controls.values()):
+            if kind == "number":
+                self._store_config_number(script, spec, control)
+
+    def _restore_config_control(self, key, value):
+        entry = self.config_controls.get(key)
+        if not entry:
+            return
+        kind, control, spec = entry
+        if kind == "number":
+            control.set(self._number_text(spec, value))
+        elif kind == "multiselect":
+            control.selection_clear(0, "end")
+            for pos, item in enumerate(spec.get("choices", ())):
+                if item in (value or []):
+                    control.selection_set(pos)
+        elif kind == "checkbox":
+            control.set(bool(value))
+        else:
+            control.set(value or "")
 
     def show_tab(self, name):
         self.current_tab = name
@@ -434,8 +548,14 @@ class App:
             return
         script = ALL_SCRIPTS[self.selected_script]
         self.show_tab("Log")
+        self._commit_config_numbers(script)
+        values = self._script_config(script)
+        error = self._validate_script_config(script, values)
+        if error:
+            self.log(f"Konfigurasi {script.NAME} tidak valid: {error}")
+            return
         if hasattr(script, "apply_config"):
-            script.apply_config(self._script_config(script))
+            script.apply_config(values)
         if self.topmost.get():
             self._compact_window()
         if self.topmost.get() and self._window_covers_script(script):

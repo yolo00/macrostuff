@@ -13,6 +13,10 @@ File yang terkait:
   Menyimpan konfigurasi pilihan pengguna.
 - scripts\__init__.py
   Mendaftarkan modul script ke daftar ALL_SCRIPTS.
+- script_common.py
+  Bagian yang dipakai bersama: MOVE_CHOICES (pilihan Move 1-4), MOVE_BOXES
+  (posisi klik tiap move), move_slot() untuk membaca pilihan move, dan to_int()
+  / to_float() untuk membaca angka dengan batas.
 
 CARA MEMBUKA KONFIGURASI
 ------------------------
@@ -21,7 +25,11 @@ CARA MEMBUKA KONFIGURASI
 3. Klik ikon Gift_Disc_B pada kartu untuk membuka konfigurasi script tersebut.
 4. Ubah pilihan. Nilai tersimpan ke script_settings.json secara otomatis.
    Untuk input angka, tekan Enter atau pindahkan fokus dari kotak angka agar
-   perubahan tersimpan.
+   perubahan tersimpan. Angka yang sudah diketik tapi belum di-Enter juga
+   disimpan saat Kembali atau Start ditekan. Kalau opsi lebih banyak daripada
+   tinggi jendela, halaman bisa digulung (roda mouse atau scrollbar).
+   Pilihan yang ditolak validasi (lihat VALIDASI PILIHAN) dikembalikan ke nilai
+   sebelumnya dan alasannya tampil di baris kuning bawah halaman.
 5. Klik Kembali untuk kembali ke daftar Battle.
 6. Tekan Start. Konfigurasi script yang dipilih diterapkan sebelum script mulai.
 
@@ -92,6 +100,10 @@ number
   Memasukkan angka melalui kotak angka.
   Kolom wajib: key, type, label, default.
   min, max, dan step opsional; nilai UI bawaan adalah 0, 60, dan 0.1.
+  integer (opsional, True/False): True = bilangan bulat. Nilai dibulatkan,
+  disimpan sebagai int, dan step bawaan menjadi 1.
+  Angka yang diketik di luar min/max dipotong ke batasnya saat disimpan, dan
+  teks yang bukan angka dikembalikan ke nilai sebelumnya.
 
 MENGGUNAKAN PILIHAN DI DALAM SCRIPT
 -----------------------------------
@@ -123,6 +135,77 @@ def run(ctx):
 Jangan mengubah konfigurasi secara langsung saat UI dibuka. Terapkan nilainya
 melalui apply_config agar pilihan digunakan saat script mulai. Nilai default
 tersedia walaupun pengguna belum pernah menyimpan konfigurasi.
+
+Baca nilai di apply_config lewat script_common (to_int, to_float, move_slot)
+supaya nilai rusak atau di luar rentang (mis. JSON diedit tangan) jatuh ke
+default / batas, bukan membuat script error.
+
+VALIDASI PILIHAN (validate_config)
+----------------------------------
+Untuk aturan yang melibatkan lebih dari satu opsi, definisikan di tingkat modul:
+
+def validate_config(values):
+    if values.get("a") == values.get("b"):
+        return "Pilihan a dan b tidak boleh sama."
+    return None
+
+Kembalikan teks pesan kalau kombinasi tidak boleh, None kalau boleh. Aplikasi
+memanggilnya setiap ada perubahan pilihan dan sekali lagi sebelum Start.
+- Saat mengubah pilihan: kombinasi yang ditolak tidak disimpan, kontrolnya
+  dikembalikan ke nilai sebelumnya, dan pesannya tampil di baris kuning.
+  Untuk menukar dua pilihan yang saling bentrok, ubah salah satunya ke nilai
+  bebas dulu.
+- Saat Start: konfigurasi yang tidak valid (mis. JSON diedit tangan) membuat
+  script tidak dijalankan; pesannya masuk ke tab Log.
+Script tanpa validate_config tidak divalidasi.
+
+KONFIGURASI SCRIPT YANG SUDAH ADA
+---------------------------------
+Nilai default sama dengan perilaku sebelum konfigurasi ada.
+
+Auto Encounter (scripts\auto_encounter.py, kunci JSON "auto_encounter")
+  SPARE_SLOT      Move Spare, Move 1-4 (default 3 - Kiri bawah).
+  ATTACK_SLOT     Move Serang, Move 1-4 (default 1 - Kiri atas). Tidak boleh
+                  sama dengan Spare (validate_config). Catatan: alur Auto
+                  Encounter saat ini belum menyerang, jadi pilihan ini baru
+                  disimpan dan divalidasi, belum dipakai (disiapkan untuk
+                  fitur berikutnya, mis. kalahkan corrupt).
+  CHECK_TARGETS   Yang dicek tiap encounter: Roam, Gleam, Corrupt (default
+                  ketiganya). Yang tidak dipilih tidak menghentikan macro
+                  (Run diklik) dan dicatat di log sebagai "terdengar tapi
+                  tidak dicek". Roam dan Corrupt sama-sama tidak dipilih =
+                  pengenalan musik mati. Tidak ada yang dipilih = macro hanya
+                  klik Run di tiap encounter (ada peringatan di log).
+  MAX_THROWS      Batas lemparan disc, 0-999 (default 20). 0 = tak terbatas.
+                  Kalau disc habis, lemparan tidak jalan dan macro tetap
+                  berhenti sendiri setelah 45 dtk menunggu menu.
+  MAX_SPARES      Batas putaran Spare, 0-999 (default 6). 0 = tak terbatas.
+                  Kalau Spare tidak menurunkan HP (move salah), macro terus
+                  mengulang sampai Stop ditekan.
+  AUTO_CAPTURE    Tangkap gleam/roam otomatis (default ya). Mati = berhenti
+                  saja seperti v2.1.0.
+  CONTINUE_AFTER_CAPTURE
+                  Lanjut berburu setelah tangkapan atau foe kabur / kalah
+                  (default ya). Mati = berhenti.
+  STOP_ON_UNKNOWN Berhenti kalau musik tidak dikenali (default ya). Mati =
+                  dianggap encounter biasa. Hanya berlaku kalau Roam atau
+                  Corrupt dicek.
+  NO_ENCOUNTER_TIMEOUT
+                  Detik tanpa encounter sebelum macro berhenti, 30-3600
+                  (default 180).
+
+Auto Battle Ray (scripts\auto_battle_ray.py, kunci JSON "auto_battle_ray")
+  MOVE_SLOT       Move Serang, Move 1-4 (default 2 - Kanan atas).
+  CLICK_INTERVAL  Jeda antar klik berulang, 0.05-2 detik (default 0.15).
+  ROUNDS          Jumlah Loomian Ray yang dilawan, 1-6 (default 3).
+  TRAINER_CLICK_ATTEMPTS
+                  Percobaan klik Ray sampai dialog muncul, 1-30 (default 8).
+  MAX_EXTRA_SKIPS Klik skip tambahan sebelum Yes, 0-30 (default 6).
+  DIALOG_SKIP_CLICKS
+                  Klik skip dialog Ray sebelum Yes, 1-30 (default 6).
+  ATTACK_WAIT     Tunggu animasi serangan setelah memilih move, 1-30 detik
+                  (default 8.6). Pilihan move yang animasinya lebih pendek
+                  atau panjang mungkin butuh nilai lain.
 
 CONTOH YANG SUDAH ADA: HEAL LOOMIAN
 ------------------------------------
@@ -162,7 +245,8 @@ MENAMBAHKAN SCRIPT BARU
 -----------------------
 1. Buat modul di folder scripts.
 2. Definisikan NAME, DESCRIPTION, CONFIG_OPTIONS (jika diperlukan), apply_config
-   (jika script perlu menggunakan pilihan), dan run(ctx).
+   (jika script perlu menggunakan pilihan), validate_config (jika ada aturan
+   antar opsi), dan run(ctx).
 3. Daftarkan modul di scripts\__init__.py pada ALL_SCRIPTS.
 4. Jalankan aplikasi, pilih script di Battle, lalu buka ikon Gift_Disc_B.
 5. Ubah pilihan dan mulai script untuk menerapkan konfigurasinya.

@@ -1,4 +1,4 @@
-"""Auto Battle Ray v1.0.4: ulangi battle trainer Ray (3 Loomian) tanpa henti.
+"""Auto Battle Ray v1.1.0: ulangi battle trainer Ray (3 Loomian) tanpa henti.
 
 Prasyarat: pemain berdiri dekat Ray, Ray menutupi bagian kanan layar.
 
@@ -6,7 +6,7 @@ Satu putaran:
   1. Klik titik acak di badan Ray. Kalau yang terbuka malah profil pemain
      (tombol X merah), tutup lalu ulangi.
   2. Skip dialog (klik cepat), lalu klik Yes.
-  3. Untuk tiap Loomian lawan: Fight -> move pilihan (MOVE_SLOT) -> tunggu animasi ->
+  3. Untuk tiap Loomian lawan: Fight -> move serang (MOVE_SLOT) -> tunggu animasi ->
      bersihkan dialog learn/level-up (kotak putih, lalu Yes/No "Reassign",
      diklik selama masih ada, berapa pun jumlahnya) -> (kalau bukan Loomian
      terakhir) jawab "No" pada pertanyaan switch.
@@ -18,6 +18,10 @@ Satu putaran:
 
 Semua koordinat (acuan 1366x768) dan waktu diukur dari screenshot dan catatan
 pengguna; ubah di blok konstanta di bawah kalau ada yang meleset.
+
+Konfigurasi (CONFIG_OPTIONS, diubah lewat UI, lihat Panduan_Konfigurasi_Script.txt):
+move serang, CLICK_INTERVAL, ROUNDS, TRAINER_CLICK_ATTEMPTS, MAX_EXTRA_SKIPS,
+DIALOG_SKIP_CLICKS, ATTACK_WAIT. Default = perilaku v1.0.4.
 """
 
 import time
@@ -25,8 +29,11 @@ import time
 import detect
 import vision
 from runner import MacroError
+from script_common import (
+    MOVE_BOXES, MOVE_CHOICES, move_slot, to_float, to_int,
+)
 
-NAME = "Auto Battle Ray v1.0.4"
+NAME = "Auto Battle Ray v1.1.0"
 DESCRIPTION = (
     "Dekati Ray (menutupi sisi kanan layar). Loop: tantang Ray, 3x Fight, "
     "skip dialog, cek evolusi."
@@ -36,15 +43,11 @@ DESCRIPTION = (
 TRAINER_BOX = (794, 202, 970, 588)     # badan Ray (trainer-click1.png)
 YES_BOX = (980, 278, 1115, 350)        # "Yes" saat Ray menantang (trainer-dialog1.png)
 FIGHT_BOX = (783, 539, 988, 599)       # tombol Fight (fight-button1.png)
-# Empat posisi move di menu pilih move (move-positition1.png). Nomor mengikuti
-# urutan membaca: 1 kiri atas, 2 kanan atas, 3 kiri bawah, 4 kanan bawah.
-MOVE_BOXES = {
-    1: (503, 494, 723, 549),
-    2: (1064, 487, 1267, 560),
-    3: (505, 584, 718, 643),
-    4: (1066, 580, 1268, 641),
-}
-MOVE_SLOT = 2                          # move yang dipakai (1-4); ubah di sini
+# Empat posisi move di menu pilih move (move-positition1.png): lihat
+# script_common.MOVE_BOXES. Nomor mengikuti urutan membaca: 1 kiri atas,
+# 2 kanan atas, 3 kiri bawah, 4 kanan bawah.
+_DEFAULT_MOVE_SLOT = 2                 # kanan atas
+MOVE_SLOT = _DEFAULT_MOVE_SLOT         # move serang yang dipakai (1-4); konfigurasi
 MOVE_BOX = MOVE_BOXES[MOVE_SLOT]
 LEARN_BOX = (983, 367, 1131, 428)      # area klik dialog learn (learn-interupt2.png)
 LEARN_CLICK_REL = (0.5, 0.3)           # klik di bagian atas LEARN_BOX (tombol "No")
@@ -57,25 +60,30 @@ MOVES_ROI = (740, 600, 1030, 710)      # teks "Cancel" -> menu pilih move tampil
 CHOICE_ROI = (940, 320, 1160, 460)     # label "No" -> pilihan Yes/No tampil
 SWITCH_ROI = (950, 360, 1180, 480)     # "Yes" biru -> pertanyaan switch tampil
 
-# Area layar yang harus bebas dari jendela app (dipakai pengaman Always on top):
-# semua titik klik dan area deteksi. Area kosong terbesar: tengah-kiri layar
-# (sekitar x 180-780, y 240-560 pada 1366x768).
-KEEP_CLEAR = [
-    TRAINER_BOX, YES_BOX, FIGHT_BOX, MOVE_BOX, LEARN_BOX, SWITCH_NO_BOX,
-    MENU_ROI, MOVES_ROI, CHOICE_ROI, SWITCH_ROI,
-    detect.DIALOG_ROI, detect.PROFILE_X_ROI,
-    detect.FLASH_ROI, detect.BLACK_ROI, detect.MENU_BUTTON_ROI,
-]
+def _keep_clear():
+    """Area layar yang harus bebas dari jendela app (dipakai pengaman Always on
+    top): semua titik klik dan area deteksi. Area kosong terbesar: tengah-kiri
+    layar (sekitar x 180-780, y 240-560 pada 1366x768). Dihitung ulang oleh
+    apply_config karena MOVE_BOX bergantung pada pilihan move."""
+    return [
+        TRAINER_BOX, YES_BOX, FIGHT_BOX, MOVE_BOX, LEARN_BOX, SWITCH_NO_BOX,
+        MENU_ROI, MOVES_ROI, CHOICE_ROI, SWITCH_ROI,
+        detect.DIALOG_ROI, detect.PROFILE_X_ROI,
+        detect.FLASH_ROI, detect.BLACK_ROI, detect.MENU_BUTTON_ROI,
+    ]
+
+
+KEEP_CLEAR = _keep_clear()
 
 # --- jumlah klik -------------------------------------------------------------
-CLICK_INTERVAL = 0.15       # jeda setelah tiap klik pada klik berulang
-DIALOG_SKIP_CLICKS = 6      # skip dialog Ray sebelum Yes
-ROUNDS = 3                  # jumlah Loomian Ray; pertanyaan switch muncul
+CLICK_INTERVAL = 0.15       # jeda setelah tiap klik pada klik berulang (konfigurasi)
+DIALOG_SKIP_CLICKS = 6      # skip dialog Ray sebelum Yes (konfigurasi)
+ROUNDS = 3                  # jumlah Loomian Ray (konfigurasi); pertanyaan switch muncul
                             # setelah semua kecuali yang terakhir
 
 # --- waktu (detik) -----------------------------------------------------------
 MENU_DELAY = 8.7            # setelah Yes sampai menu Fight muncul
-ATTACK_WAIT = 8.6          # animasi serangan sampai faint
+ATTACK_WAIT = 8.6          # animasi serangan sampai faint (konfigurasi)
 AFTER_SWITCH_DELAY = 4.4    # setelah "No" sampai menu Fight muncul lagi
 LEARN_QUIET = 3.5           # pembersihan dialog sisa: selesai kalau tidak ada
                             # dialog baru selama ini
@@ -86,14 +94,62 @@ LEARN_POLL = 0.1            # interval cek layar saat membersihkan dialog
 LOOP_END_WAIT = 0.1         # sebelum mengulang dari awal
 
 # --- batas aman: lewat ini macro berhenti dengan pesan, bukan klik buta -----
-TRAINER_CLICK_ATTEMPTS = 8  # percobaan klik Ray sampai dialog muncul
+TRAINER_CLICK_ATTEMPTS = 8  # percobaan klik Ray sampai dialog muncul (konfigurasi)
 RESPONSE_TIMEOUT = 3.0      # tunggu reaksi (dialog / profil) setelah klik Ray
-MAX_EXTRA_SKIPS = 6         # klik skip tambahan kalau Yes/No belum muncul
+MAX_EXTRA_SKIPS = 6         # klik skip tambahan kalau Yes/No belum muncul (konfigurasi)
 MENU_TIMEOUT = 15.0         # tunggu menu battle setelah waktu tetap lewat
 MOVES_TIMEOUT = 2.5
 SWITCH_TIMEOUT = 15.0       # tunggu pertanyaan switch muncul
 LEARN_TIMEOUT = 60.0        # batas total membersihkan dialog learn
 FINISH_TIMEOUT = 360.0      # batas total akhir battle (dialog + semua evolusi)
+
+
+# --- konfigurasi -------------------------------------------------------------
+# Dibaca UI (main.py) lewat CONFIG_OPTIONS; nilainya diterapkan ke konstanta di
+# atas oleh apply_config() tepat sebelum script mulai. Default = perilaku v1.0.4.
+CONFIG_OPTIONS = [
+    {"key": "MOVE_SLOT", "type": "dropdown", "label": "Move Serang",
+     "choices": MOVE_CHOICES, "default": MOVE_CHOICES[_DEFAULT_MOVE_SLOT - 1]},
+    {"key": "CLICK_INTERVAL", "type": "number",
+     "label": "CLICK_INTERVAL (jeda antar klik berulang, detik)",
+     "default": CLICK_INTERVAL, "min": 0.05, "max": 2, "step": 0.05},
+    {"key": "ROUNDS", "type": "number", "label": "ROUNDS (jumlah Loomian Ray yang dilawan)",
+     "default": ROUNDS, "min": 1, "max": 6, "step": 1, "integer": True},
+    {"key": "TRAINER_CLICK_ATTEMPTS", "type": "number",
+     "label": "TRAINER_CLICK_ATTEMPTS (percobaan klik Ray)",
+     "default": TRAINER_CLICK_ATTEMPTS, "min": 1, "max": 30, "step": 1, "integer": True},
+    {"key": "MAX_EXTRA_SKIPS", "type": "number",
+     "label": "MAX_EXTRA_SKIPS (klik skip tambahan sebelum Yes)",
+     "default": MAX_EXTRA_SKIPS, "min": 0, "max": 30, "step": 1, "integer": True},
+    {"key": "DIALOG_SKIP_CLICKS", "type": "number",
+     "label": "DIALOG_SKIP_CLICKS (klik skip dialog Ray)",
+     "default": DIALOG_SKIP_CLICKS, "min": 1, "max": 30, "step": 1, "integer": True},
+    {"key": "ATTACK_WAIT", "type": "number",
+     "label": "ATTACK_WAIT (tunggu animasi serangan, detik)",
+     "default": ATTACK_WAIT, "min": 1, "max": 30, "step": 0.1},
+]
+
+_DEFAULT = {item["key"]: item["default"] for item in CONFIG_OPTIONS}
+
+
+def apply_config(values):
+    global MOVE_SLOT, MOVE_BOX, KEEP_CLEAR
+    global CLICK_INTERVAL, ROUNDS, TRAINER_CLICK_ATTEMPTS, MAX_EXTRA_SKIPS
+    global DIALOG_SKIP_CLICKS, ATTACK_WAIT
+
+    MOVE_SLOT = move_slot(values.get("MOVE_SLOT"), _DEFAULT_MOVE_SLOT)
+    MOVE_BOX = MOVE_BOXES[MOVE_SLOT]
+    KEEP_CLEAR = _keep_clear()   # MOVE_BOX berubah: pengaman Always on top ikut
+    CLICK_INTERVAL = to_float(
+        values.get("CLICK_INTERVAL"), _DEFAULT["CLICK_INTERVAL"], 0.05, 2.0)
+    ROUNDS = to_int(values.get("ROUNDS"), _DEFAULT["ROUNDS"], 1, 6)
+    TRAINER_CLICK_ATTEMPTS = to_int(
+        values.get("TRAINER_CLICK_ATTEMPTS"), _DEFAULT["TRAINER_CLICK_ATTEMPTS"], 1, 30)
+    MAX_EXTRA_SKIPS = to_int(
+        values.get("MAX_EXTRA_SKIPS"), _DEFAULT["MAX_EXTRA_SKIPS"], 0, 30)
+    DIALOG_SKIP_CLICKS = to_int(
+        values.get("DIALOG_SKIP_CLICKS"), _DEFAULT["DIALOG_SKIP_CLICKS"], 1, 30)
+    ATTACK_WAIT = to_float(values.get("ATTACK_WAIT"), _DEFAULT["ATTACK_WAIT"], 1.0, 30.0)
 
 
 class _Templates:
@@ -106,6 +162,11 @@ class _Templates:
 
 def run(ctx):
     t = _Templates()
+    ctx.log(
+        f"Move serang: Move {MOVE_SLOT} | ROUNDS {ROUNDS} | CLICK_INTERVAL {CLICK_INTERVAL:g} | "
+        f"TRAINER_CLICK_ATTEMPTS {TRAINER_CLICK_ATTEMPTS} | MAX_EXTRA_SKIPS {MAX_EXTRA_SKIPS} | "
+        f"DIALOG_SKIP_CLICKS {DIALOG_SKIP_CLICKS} | ATTACK_WAIT {ATTACK_WAIT:g}"
+    )
     battle = 0
     while True:
         battle += 1

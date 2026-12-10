@@ -1,7 +1,13 @@
-"""Auto Encounter v2.2.1: Shift+Q (auto walk bawaan game), Run di tiap encounter.
-Kalau gleam dan/atau roam terdeteksi: otomatis Spare (move 3, kiri bawah) sampai
-HP foe <5%, lalu lempar disc pertama sampai tertangkap. Corrupt / musik tidak
-dikenali tetap berhenti tanpa menyentuh apa pun.
+"""Auto Encounter v2.3.0: Shift+Q (auto walk bawaan game), Run di tiap encounter.
+Kalau gleam dan/atau roam terdeteksi: otomatis Spare (move pilihan, default
+move 3 kiri bawah) sampai HP foe <5%, lalu lempar disc pertama sampai
+tertangkap. Corrupt / musik tidak dikenali tetap berhenti tanpa menyentuh apa
+pun.
+
+Konfigurasi (CONFIG_OPTIONS, diubah lewat UI, lihat Panduan_Konfigurasi_Script.txt):
+move Spare / serang, jenis temuan yang dicek (Roam / Gleam / Corrupt), batas
+lemparan dan Spare, auto capture, lanjut berburu, berhenti kalau musik tidak
+dikenali, batas waktu tanpa encounter.
 
 Prasyarat: pemain sudah berdiri di area rumput sebelum Start. Audio game harus
 keluar lewat speaker/headphone default Windows (macro mendengarkan audio itu)
@@ -17,7 +23,7 @@ Siklus (ditentukan dari layar hitam, bukan waktu tunggu tetap):
      bawah). Kalau ada corrupt / tidak dikenali: berhenti. Kalau tidak: klik Run.
   3. KELUAR: setelah klik Run tunggu layar hitam muncul lalu hilang = kembali
      ke overworld, ulang dari 1.
-  4. CAPTURE (gleam/roam): Fight -> move 3 (Spare) diulang sampai bar HP foe
+  4. CAPTURE (gleam/roam): Fight -> move Spare diulang sampai bar HP foe
      <5%; lalu Items -> disc pertama -> Use diulang sampai muncul prompt
      nickname, klik No, tunggu layar hitam. Selama battle tidak ada layar hitam.
      Kalau layar hitam muncul di tengah capture (foe kabur / kalah), encounter
@@ -32,11 +38,14 @@ import audio
 import detect
 import vision
 from runner import VK_Q, VK_SHIFT, MacroError
+from script_common import (
+    MOVE_BOXES, MOVE_CHOICES, move_label, move_slot, to_int,
+)
 
-NAME = "Auto Encounter v2.2.1"
+NAME = "Auto Encounter v2.3.0"
 DESCRIPTION = (
-    "Shift+Q, klik Run tiap encounter. Gleam/roam: auto Spare (move 3) lalu "
-    "tangkap dengan disc pertama. Corrupt/tak dikenal: berhenti. Butuh audio game "
+    "Shift+Q, klik Run tiap encounter. Gleam/roam: auto Spare lalu tangkap "
+    "dengan disc pertama. Corrupt/tak dikenal: berhenti. Butuh audio game "
     "lewat output default."
 )
 
@@ -58,7 +67,7 @@ POLL_INTERVAL = 0.10     # jeda antar cek layar (layar hitam penuh hanya ~0,7 dt
 SETTLE = 0.20            # tunggu sebentar setelah Run ketemu, lalu cek ulang
 GLEAM_GRACE = 0.30       # tunda sebelum klik Run, lalu cek gleam sekali lagi
 
-NO_ENCOUNTER_TIMEOUT = 180   # detik tanpa encounter -> berhenti
+NO_ENCOUNTER_TIMEOUT = 180   # detik tanpa encounter -> berhenti (konfigurasi)
 BATTLE_TIMEOUT = 60          # detik dari layar hitam sampai Run tampil (terukur ~5-8)
 EXIT_BLACK_TIMEOUT = 6       # setelah klik Run: tunggu layar hitam sampai segini
 EXIT_CLEAR_TIMEOUT = 4       # lalu tunggu layar hitam hilang sampai segini
@@ -66,12 +75,15 @@ EXIT_SETTLE = 0.3            # jeda setelah layar hitam hilang
 NO_BLACK_LOOKBACK = 5.0      # Run ketemu tanpa melihat layar hitam: anggap encounter
                              # mulai sekian detik lalu (Run tampil ~4-5 dtk setelah hitam)
 
+# Yang dicek tiap encounter (diatur lewat konfigurasi "Cek gleam / roam / corrupt").
+CHECK_GLEAM = True           # dengarkan suara gleam
 # Pengenalan musik (roam / corrupt). Referensi: assets/music_ref.json.
-CHECK_MUSIC = True
+CHECK_MUSIC = True           # otomatis False kalau Roam dan Corrupt sama-sama tidak dicek
 STOP_ON_UNKNOWN = True       # musik tidak dikenali (bukan wild/roam/corrupt) = berhenti,
                              # lebih aman daripada kabur dari encounter langka.
                              # False = tidak dikenali diperlakukan seperti wild (tetap dicatat).
 STOP_LABELS = ("roam", "corrupt")   # nama lagu referensi yang menghentikan macro
+                                    # (hanya yang dicek di konfigurasi)
 MUSIC_WAIT = 3.0             # setelah Run tampil, tunggu sampai segini agar audio cukup
 REPORT_SETTLE = 6.0          # setelah pemicu pertama, tetap dengarkan sampai Run tampil
                              # (maks segini) supaya gleam yang menumpuk ikut tercatat
@@ -85,7 +97,14 @@ CONTINUE_AFTER_CAPTURE = True    # True = setelah tangkapan lanjut menunggu enco
 
 FIGHT_BOX = (783, 539, 988, 599)       # tombol Fight
 ITEMS_BOX = (540, 595, 690, 635)       # tombol Items
-SPARE_BOX = (505, 584, 718, 643)       # move 3 (kiri bawah) = Spare
+# Posisi move (1 kiri atas, 2 kanan atas, 3 kiri bawah, 4 kanan bawah): lihat
+# script_common.MOVE_BOXES. Dipilih lewat konfigurasi.
+_DEFAULT_SPARE_SLOT = 3                # kiri bawah
+_DEFAULT_ATTACK_SLOT = 1               # kiri atas
+SPARE_SLOT = _DEFAULT_SPARE_SLOT       # move Spare
+SPARE_BOX = MOVE_BOXES[SPARE_SLOT]
+ATTACK_SLOT = _DEFAULT_ATTACK_SLOT     # move serang; belum dipakai alur mana pun
+ATTACK_BOX = MOVE_BOXES[ATTACK_SLOT]   # (disiapkan untuk fitur berikutnya)
 MOVES_ROI = (740, 600, 1030, 710)      # teks "Cancel" = menu move tampil
 MOVES_TEMPLATE = "cancel_text.png"
 FIRST_DISC = (494, 237)                # kotak kecil disc pertama di menu Items
@@ -104,8 +123,9 @@ HP_STRIP = (1104, 226, 1328, 231)
 HP_LOW_FRAC = 0.01               # porsi piksel terisi di strip <= ini = HP <5%
 HP_SAMPLE_GAP = 0.4              # bar beranimasi: HP dianggap stabil kalau 2 sampel sama
 
-MAX_SPARES = 6                   # batas putaran Spare
-MAX_THROWS = 20                  # batas lemparan disc (cegah loop kalau disc habis)
+MAX_SPARES = 6                   # batas putaran Spare (0 = tak terbatas)
+MAX_THROWS = 20                  # batas lemparan disc (0 = tak terbatas). Kalau disc habis
+                                 # lemparan tidak jalan dan MENU_TIMEOUT tetap menghentikan macro
 MENU_TIMEOUT = 45                # tunggu menu battle kembali setelah aksi
 MENU_GONE_TIMEOUT = 5            # tunggu menu hilang setelah aksi (animasi mulai)
 ITEMS_LOAD_TIMEOUT = 8           # tunggu menu Items selesai fade
@@ -115,6 +135,133 @@ CAPTURE_END_TIMEOUT = 10         # setelah klik No: tunggu layar hitam
 HUNT_LOG = "hunt_log.txt"    # catatan permanen (di folder loomian_macro)
 
 _START_WALK_SETTLE = 0.3
+
+# ---- Konfigurasi -------------------------------------------------------------
+# Dibaca UI (main.py) lewat CONFIG_OPTIONS; nilainya diterapkan ke konstanta di
+# atas oleh apply_config() tepat sebelum script mulai. Default = perilaku v2.2.1.
+CHECK_TARGET_CHOICES = ["Roam", "Gleam", "Corrupt"]
+
+CONFIG_OPTIONS = [
+    {"key": "SPARE_SLOT", "type": "dropdown", "label": "Move Spare",
+     "choices": MOVE_CHOICES, "default": MOVE_CHOICES[_DEFAULT_SPARE_SLOT - 1]},
+    {"key": "ATTACK_SLOT", "type": "dropdown",
+     "label": "Move Serang (tidak boleh sama dengan Move Spare)",
+     "choices": MOVE_CHOICES, "default": MOVE_CHOICES[_DEFAULT_ATTACK_SLOT - 1]},
+    {"key": "CHECK_TARGETS", "type": "multiselect", "label": "Cek gleam / roam / corrupt",
+     "choices": CHECK_TARGET_CHOICES, "default": list(CHECK_TARGET_CHOICES)},
+    {"key": "MAX_THROWS", "type": "number",
+     "label": "MAX_THROWS (batas lemparan disc, 0 = tak terbatas)",
+     "default": MAX_THROWS, "min": 0, "max": 999, "step": 1, "integer": True},
+    {"key": "MAX_SPARES", "type": "number",
+     "label": "MAX_SPARES (batas putaran Spare, 0 = tak terbatas)",
+     "default": MAX_SPARES, "min": 0, "max": 999, "step": 1, "integer": True},
+    {"key": "AUTO_CAPTURE", "type": "checkbox", "label": "Auto capture",
+     "text": "Tangkap gleam/roam otomatis (mati = hanya berhenti)",
+     "default": AUTO_CAPTURE},
+    {"key": "CONTINUE_AFTER_CAPTURE", "type": "checkbox", "label": "Setelah tangkapan",
+     "text": "Lanjut berburu (mati = berhenti)",
+     "default": CONTINUE_AFTER_CAPTURE},
+    {"key": "STOP_ON_UNKNOWN", "type": "checkbox", "label": "Musik tidak dikenali",
+     "text": "Berhenti (mati = dianggap encounter biasa)",
+     "default": STOP_ON_UNKNOWN},
+    {"key": "NO_ENCOUNTER_TIMEOUT", "type": "number",
+     "label": "NO_ENCOUNTER_TIMEOUT (detik tanpa encounter)",
+     "default": NO_ENCOUNTER_TIMEOUT, "min": 30, "max": 3600, "step": 10, "integer": True},
+]
+
+_DEFAULT = {item["key"]: item["default"] for item in CONFIG_OPTIONS}
+
+
+def validate_config(values):
+    """Pesan kesalahan (str) kalau kombinasi pilihan tidak boleh, selain itu None.
+    Dipanggil UI setiap pilihan berubah dan sebelum Start."""
+    spare = move_slot(values.get("SPARE_SLOT"), _DEFAULT_SPARE_SLOT)
+    attack = move_slot(values.get("ATTACK_SLOT"), _DEFAULT_ATTACK_SLOT)
+    if spare == attack:
+        return (f"Move Spare dan Move Serang tidak boleh sama (keduanya Move {spare}). "
+                "Ubah salah satunya.")
+    return None
+
+
+def apply_config(values):
+    global SPARE_SLOT, SPARE_BOX, ATTACK_SLOT, ATTACK_BOX
+    global CHECK_GLEAM, CHECK_MUSIC, STOP_LABELS, STOP_ON_UNKNOWN
+    global MAX_THROWS, MAX_SPARES, AUTO_CAPTURE, CONTINUE_AFTER_CAPTURE
+    global NO_ENCOUNTER_TIMEOUT
+
+    spare = move_slot(values.get("SPARE_SLOT"), _DEFAULT_SPARE_SLOT)
+    attack = move_slot(values.get("ATTACK_SLOT"), _DEFAULT_ATTACK_SLOT)
+    if attack == spare:
+        # UI sudah menolak ini (validate_config); jaga-jaga kalau JSON diedit tangan.
+        attack = next(slot for slot in MOVE_BOXES if slot != spare)
+    SPARE_SLOT, SPARE_BOX = spare, MOVE_BOXES[spare]
+    ATTACK_SLOT, ATTACK_BOX = attack, MOVE_BOXES[attack]
+
+    targets = values.get("CHECK_TARGETS")
+    if not isinstance(targets, (list, tuple)):
+        targets = CHECK_TARGET_CHOICES
+    CHECK_GLEAM = "Gleam" in targets
+    STOP_LABELS = tuple(name.lower() for name in ("Roam", "Corrupt") if name in targets)
+    CHECK_MUSIC = bool(STOP_LABELS)
+
+    STOP_ON_UNKNOWN = bool(values.get("STOP_ON_UNKNOWN", _DEFAULT["STOP_ON_UNKNOWN"]))
+    AUTO_CAPTURE = bool(values.get("AUTO_CAPTURE", _DEFAULT["AUTO_CAPTURE"]))
+    CONTINUE_AFTER_CAPTURE = bool(
+        values.get("CONTINUE_AFTER_CAPTURE", _DEFAULT["CONTINUE_AFTER_CAPTURE"]))
+    MAX_THROWS = to_int(values.get("MAX_THROWS"), _DEFAULT["MAX_THROWS"], 0, 999)
+    MAX_SPARES = to_int(values.get("MAX_SPARES"), _DEFAULT["MAX_SPARES"], 0, 999)
+    NO_ENCOUNTER_TIMEOUT = to_int(
+        values.get("NO_ENCOUNTER_TIMEOUT"), _DEFAULT["NO_ENCOUNTER_TIMEOUT"], 30, 3600)
+
+
+def _limit_text(value):
+    return "tak terbatas" if value == 0 else str(value)
+
+
+def _log_config(ctx):
+    checks = [name for name, on in (
+        ("Roam", "roam" in STOP_LABELS), ("Gleam", CHECK_GLEAM),
+        ("Corrupt", "corrupt" in STOP_LABELS)) if on]
+    ctx.log("Cek: " + (", ".join(checks) if checks else "tidak ada"))
+    ctx.log(
+        f"Spare: {move_label(SPARE_SLOT)} | maks Spare {_limit_text(MAX_SPARES)}, "
+        f"maks lemparan {_limit_text(MAX_THROWS)} | auto capture "
+        f"{'ya' if AUTO_CAPTURE else 'tidak'}, lanjut setelah tangkapan "
+        f"{'ya' if CONTINUE_AFTER_CAPTURE else 'tidak'} | batas tanpa encounter "
+        f"{NO_ENCOUNTER_TIMEOUT} dtk"
+    )
+    if not checks:
+        ctx.log(
+            "PERINGATAN: Gleam, Roam, dan Corrupt sama-sama tidak dicek. Macro hanya "
+            "klik Run di tiap encounter, termasuk yang langka."
+        )
+
+
+class _NoListener:
+    """Pengganti LoopbackListener kalau tidak ada yang perlu didengarkan
+    (Gleam, Roam, dan Corrupt sama-sama tidak dicek): tidak membuka audio."""
+
+    error = None
+
+    def start(self):
+        pass
+
+    def stop(self):
+        pass
+
+    def healthy(self):
+        return True
+
+    def gleam_since(self, t):
+        return False
+
+    def classify_music(self, t_enc):
+        return None
+
+
+def _gleam_heard(listener, t_enc):
+    """Gleam terdengar sejak t_enc dan Gleam dicek di konfigurasi."""
+    return CHECK_GLEAM and listener.gleam_since(t_enc)
 
 
 def _alert():
@@ -257,9 +404,12 @@ def _wait_menu_cycle(ctx, template, what):
 
 
 def _spare_until_low(ctx, template):
-    """Fight -> move 3 (Spare) diulang sampai HP foe <5%."""
+    """Fight -> move Spare diulang sampai HP foe <5%. MAX_SPARES = 0: tanpa batas
+    (berhenti hanya kalau HP rendah, nickname muncul, layar hitam, atau Stop)."""
     moves = vision.load_template(MOVES_TEMPLATE)
-    for i in range(1, MAX_SPARES + 1):
+    i = 0
+    while MAX_SPARES == 0 or i < MAX_SPARES:
+        i += 1
         _check_black(ctx)
         hp = _foe_hp_stable(ctx)
         _check_black(ctx)
@@ -277,7 +427,7 @@ def _spare_until_low(ctx, template):
             return
     raise MacroError(
         f"HP foe masih >5% setelah {MAX_SPARES} kali Spare. Pastikan Spare "
-        "ada di move ke-3 Loomian pertama. Macro dihentikan."
+        f"ada di Move {SPARE_SLOT} Loomian pertama. Macro dihentikan."
     )
 
 
@@ -309,11 +459,13 @@ def _capture(ctx, template):
     state = "menu"
     if not detect.template_visible(ctx, nick, NICK_ROI):
         _spare_until_low(ctx, template)
-    for i in range(1, MAX_THROWS + 1):
+    throws = 0
+    while MAX_THROWS == 0 or throws < MAX_THROWS:   # MAX_THROWS = 0: tanpa batas
         _check_black(ctx)
         if detect.template_visible(ctx, nick, NICK_ROI):
             break
-        ctx.log(f"Lempar disc #{i}")
+        throws += 1
+        ctx.log(f"Lempar disc #{throws}")
         state = _throw_disc(ctx, template)
         if state == "nick":
             break
@@ -348,7 +500,11 @@ def _music_stops(result, unknown=True):
 
 def run(ctx):
     template = vision.load_template(TEMPLATE)
-    listener = audio.LoopbackListener(ctx.log, music=CHECK_MUSIC)
+    _log_config(ctx)
+    if CHECK_GLEAM or CHECK_MUSIC:
+        listener = audio.LoopbackListener(ctx.log, music=CHECK_MUSIC)
+    else:
+        listener = _NoListener()
     listener.start()
     try:
         _loop(ctx, template, listener)
@@ -394,7 +550,7 @@ def _loop(ctx, template, listener):
 
         elif phase == "battle":
             # Pemicu awal (sebelum Run tampil): gleam atau musik roam/corrupt.
-            if listener.gleam_since(t_enc) or _music_stops(
+            if _gleam_heard(listener, t_enc) or _music_stops(
                 _music(listener, t_enc), unknown=False
             ):
                 if _report_and_stop(ctx, template, listener, encounters, t_enc):
@@ -425,7 +581,7 @@ def _loop(ctx, template, listener):
                 end = time.monotonic() + MUSIC_WAIT
                 while music is None and time.monotonic() < end:
                     ctx.wait(POLL_INTERVAL)
-                    if listener.gleam_since(t_enc):
+                    if _gleam_heard(listener, t_enc):
                         break
                     music = _music(listener, t_enc)
             ctx.wait(GLEAM_GRACE)
@@ -435,14 +591,25 @@ def _loop(ctx, template, listener):
                 if STOP_ON_UNKNOWN:
                     _report_and_stop(ctx, template, listener, encounters, t_enc)
                     return
-            if listener.gleam_since(t_enc) or _music_stops(music):
+            if _gleam_heard(listener, t_enc) or _music_stops(music):
                 if _report_and_stop(ctx, template, listener, encounters, t_enc):
                     phase = "walk"
                     deadline = time.monotonic() + NO_ENCOUNTER_TIMEOUT
                     continue
                 return
             detail = f" ({music.label}: {music.describe()})" if music else ""
-            ctx.log(f"Encounter #{encounters}: biasa{detail}, klik Run")
+            # Yang terdengar tapi tidak dicek di konfigurasi: jangan diam-diam
+            # dianggap biasa, supaya jelas di log kalau macro kabur dari temuan.
+            skipped = []
+            if not CHECK_GLEAM and listener.gleam_since(t_enc):
+                skipped.append("gleam")
+            if music is not None and music.label in ("roam", "corrupt"):
+                if music.label not in STOP_LABELS:
+                    skipped.append(music.label)
+            kind = "biasa"
+            if skipped:
+                kind = f"{' + '.join(skipped)} terdengar tapi tidak dicek (konfigurasi)"
+            ctx.log(f"Encounter #{encounters}: {kind}{detail}, klik Run")
             ctx.click_at(*pos)
             phase = "exit"
 
@@ -464,7 +631,7 @@ def _report_and_stop(ctx, template, listener, encounters, t_enc):
             ctx.wait(GLEAM_GRACE)
             break
         ctx.wait(POLL_INTERVAL)
-    gleam = listener.gleam_since(t_enc)
+    gleam = _gleam_heard(listener, t_enc)
     music = _music(listener, t_enc)
 
     found = []
@@ -477,7 +644,10 @@ def _report_and_stop(ctx, template, listener, encounters, t_enc):
             found.append("MUSIK TIDAK DIKENALI")
     elif CHECK_MUSIC and STOP_ON_UNKNOWN:
         found.append("MUSIK TIDAK TERDENGAR")
-    musik_txt = f"musik {music.label} [{music.describe()}]" if music else "musik tidak terdeteksi"
+    if music:
+        musik_txt = f"musik {music.label} [{music.describe()}]"
+    else:
+        musik_txt = "musik tidak terdeteksi" if CHECK_MUSIC else "musik tidak dicek"
     line = f"Encounter #{encounters}: {' + '.join(found) or 'pemicu hilang'} | {musik_txt}"
     ctx.log(("TEMUAN! " if found else "") + line + ". Run tidak diklik.")
     _write_hunt_log(line)

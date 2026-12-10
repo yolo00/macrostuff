@@ -40,8 +40,16 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 | Nama | Isi |
 |------|-----|
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
-| Auto Encounter v2.2.1 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt/musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. |
-| Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move pilihan, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. |
+| Auto Encounter v2.3.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt/musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. Move Spare, yang dicek (Roam / Gleam / Corrupt), batas lemparan/Spare dan lainnya bisa diatur di konfigurasi script. |
+| Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move pilihan, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. Move serang, jumlah ronde, jeda klik, dan batas percobaan bisa diatur di konfigurasi script. |
+
+## Konfigurasi script
+
+Klik ikon disc di kartu script (tab Battle) untuk membuka konfigurasinya;
+pilihan tersimpan di `database/config/script_settings.json` dan diterapkan saat
+Start. Daftar opsi tiap script, aturan validasi (mis. Move Spare tidak boleh
+sama dengan Move Serang), dan cara menambah opsi ke script lain ada di
+`Panduan_Konfigurasi_Script.txt`.
 
 ## Auto Encounter v2
 
@@ -65,20 +73,20 @@ kalau: Run tidak tampil 60 dtk setelah encounter dimulai, penangkap audio mati
 encounter.
 
 **Capture (v2.2.1; v2.2.0 sudah diuji pengguna dengan gleam sendiri).** Syarat: Loomian pertama punya
-Spare di move ke-3 (kiri bawah) dan disc pertama di menu Items adalah disc yang
-dipakai. Alur: Fight, move 3, tunggu menu battle, cek bar HP foe (`HP_STRIP`,
-isi bar <5% = rendah); ulang sampai rendah (maks `MAX_SPARES`). Lalu Items,
+Spare di move yang dipilih di konfigurasi (default move 3, kiri bawah) dan disc pertama di menu Items adalah disc yang
+dipakai. Alur: Fight, move Spare, tunggu menu battle, cek bar HP foe (`HP_STRIP`,
+isi bar <5% = rendah); ulang sampai rendah (maks `MAX_SPARES`, 0 = tak terbatas). Lalu Items,
 tunggu menu kuning selesai fade, klik disc pertama, klik Use; ulang sampai
-prompt nickname (`assets/nickname_no.png`) muncul (maks `MAX_THROWS`), klik No,
+prompt nickname (`assets/nickname_no.png`) muncul (maks `MAX_THROWS`, 0 = tak terbatas), klik No,
 tunggu layar hitam. Selama battle tidak ada layar hitam, jadi kalau layar hitam
 muncul di tengah Spare/lempar (foe kabur atau kalah) encounter dianggap selesai:
 dicatat di log dan `hunt_log.txt`, bip, lalu menunggu layar hitam encounter
 berikutnya. Setelah tangkapan macro juga lanjut berburu
-(`CONTINUE_AFTER_CAPTURE = True`; auto walk tidak ditekan ulang, kalau jalannya
-berhenti macro berhenti setelah 180 dtk tanpa encounter).
+(`CONTINUE_AFTER_CAPTURE`, default menyala; auto walk tidak ditekan ulang, kalau jalannya
+berhenti macro berhenti setelah `NO_ENCOUNTER_TIMEOUT`, default 180 dtk tanpa encounter).
 Berhenti dengan pesan kalau menu tidak kembali dalam 45 dtk (dialog yang butuh
 klik, Loomian kalah). Semua koordinat/ambang ada di konstanta atas
-`scripts/auto_encounter.py`; `AUTO_CAPTURE = False` mengembalikan perilaku v2.1.0.
+`scripts/auto_encounter.py`; AUTO_CAPTURE mati (konfigurasi) mengembalikan perilaku v2.1.0.
 
 **Catatan temuan.** Saat berhenti, log di jendela app dan file `hunt_log.txt`
 (folder loomian_macro, tidak masuk git) berisi jenis temuan (GLEAM, ROAM,
@@ -105,9 +113,11 @@ tidak masalah), bentuk spektrum 48 pita dicocokkan dengan 20 dtk pertama lagu
 referensi wild/roam/corrupt pada offset yang masuk akal. Perlu minimal 2,5 dtk
 audio; keputusan biasanya jatuh sebelum Run tampil. Lagu dikenali kalau skor
 >= 0,50 dan selisih dengan lagu kedua >= 0,25. Kalau tidak dikenali macro tetap
-berhenti (`STOP_ON_UNKNOWN`, ubah ke False di `scripts/auto_encounter.py` kalau
-musik tidak dikenali ingin diperlakukan seperti wild). `CHECK_MUSIC = False`
-mematikan pengenalan musik (gleam tetap jalan).
+berhenti (`STOP_ON_UNKNOWN`; matikan di konfigurasi kalau musik tidak dikenali
+ingin diperlakukan seperti wild). Pengenalan musik mati otomatis kalau Roam dan
+Corrupt sama-sama tidak dicek di konfigurasi (gleam tetap jalan kalau dicek).
+Yang tidak dicek tidak menghentikan macro; kalau terdengar, log mencatat
+"terdengar tapi tidak dicek".
 
 Syarat pakai:
 
@@ -116,8 +126,8 @@ Syarat pakai:
 - Matikan suara aplikasi lain (YouTube, musik) saat macro jalan.
 - Saat benar-benar hening Windows tidak mengirim data audio; itu normal.
 
-Parameter ada di `scripts/auto_encounter.py` (`THRESHOLD`, `POLL_INTERVAL`,
-`GLEAM_GRACE`, `*_TIMEOUT`, `CHECK_MUSIC`, `STOP_ON_UNKNOWN`) dan `audio.py`
+Parameter lain ada di `scripts/auto_encounter.py` (`THRESHOLD`, `POLL_INTERVAL`,
+`GLEAM_GRACE`, `*_TIMEOUT`) dan `audio.py`
 (`GLEAM_FREQS`, `RATIO_DB`, `HITS_NEEDED`, `MUSIC_*`). Cek sampel tanpa game:
 
 ```
@@ -158,12 +168,15 @@ Semua koordinat dan waktu ada di blok konstanta `scripts/auto_battle_ray.py`
 (acuan 1366x768). Deteksi layar ada di `detect.py` (dialog putih, tombol X
 profil, layar evolusi) dan template di `assets/`.
 
-- Move yang dipakai dipilih lewat `MOVE_SLOT` (1 kiri atas, 2 kanan atas, 3 kiri
-  bawah, 4 kanan bawah; default 2) di blok konstanta `scripts/auto_battle_ray.py`.
-  Posisi tiap move ada di `MOVE_BOXES` (klik di tengah kotak).
-- Klik berulang memakai jeda 0,15 detik setelah tiap klik (`CLICK_INTERVAL`).
-- Ronde 1-2 diakhiri pertanyaan switch (klik No); ronde ke-3 (`ROUNDS`)
-  langsung ke akhir battle.
+- Move serang dipilih di konfigurasi script (`MOVE_SLOT`: 1 kiri atas, 2 kanan
+  atas, 3 kiri bawah, 4 kanan bawah; default 2). Posisi tiap move ada di
+  `MOVE_BOXES` di `script_common.py` (klik di tengah kotak).
+- Klik berulang memakai jeda 0,15 detik setelah tiap klik (`CLICK_INTERVAL`,
+  konfigurasi).
+- Ronde 1-2 diakhiri pertanyaan switch (klik No); ronde terakhir (`ROUNDS`,
+  konfigurasi, default 3) langsung ke akhir battle.
+- Opsi konfigurasi lain: `TRAINER_CLICK_ATTEMPTS`, `MAX_EXTRA_SKIPS`,
+  `DIALOG_SKIP_CLICKS`, `ATTACK_WAIT`.
 - Dialog learn tidak lagi memakai jumlah klik tetap: macro mengklik satu kali
   (di tombol No) selama kotak dialog putih atau pilihan Yes/No masih tampil.
   Ronde 1-2 berhenti begitu pertanyaan switch muncul (dicek sebelum tiap klik).
