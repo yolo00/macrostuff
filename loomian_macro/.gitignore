@@ -2,4 +2,5 @@ __pycache__/
 *.pyc
 database/audio
 database/design
+database/config
 hunt_log.txt
