@@ -211,6 +211,25 @@ Auto Battle Ray (scripts\auto_battle_ray.py, kunci JSON "auto_battle_ray")
                   (default 8.6). Pilihan move yang animasinya lebih pendek
                   atau panjang mungkin butuh nilai lain.
 
+Auto Raid (scripts\auto_raid.py, kunci JSON "auto_raid")
+  RAID_SLOT       Baris raid di "Host a Raid", 1-6 dari atas (default 1 - Normal).
+                  Baris ganjil Normal, genap Nightmare pada tampilan saat ini;
+                  kalau susunan di game berubah, baris tetap dihitung dari atas.
+  ATTACK_SLOT     Move Serang, Move 1-4 (default 1 - Kiri atas).
+  BATTLE_TIMEOUT  Detik tanpa menu Fight maupun tombol OK sebelum macro berhenti,
+                  10-600 (default 80).
+  EXIT_WAIT       Tunggu setelah klik OK sampai keluar raid, 0-60 detik
+                  (default 6).
+  BACKWARD_DURATION
+                  Lama menahan S (mundur), 0-10 detik (default 1.0).
+  FORWARD_DURATION
+                  Lama menahan W (maju), 0-10 detik (default 1.2). Dipakai agar
+                  menu raid terbuka lagi; kalau tombol "+ Host" tidak muncul
+                  10 dtk setelahnya macro berhenti.
+  MAX_RAIDS       Jumlah raid sebelum macro berhenti, 0-9999 (default 0 = tak
+                  terbatas). Berhenti langsung setelah EXIT_WAIT raid terakhir,
+                  tanpa mundur-maju.
+
 CONTOH YANG SUDAH ADA: HEAL LOOMIAN
 ------------------------------------
 scripts\heal.py menyediakan empat kontrol:

@@ -14,6 +14,8 @@ REF_W, REF_H = 1366, 768
 # Kode tombol virtual untuk press_combo.
 VK_SHIFT = 0x10
 VK_Q = 0x51
+VK_W = 0x57
+VK_S = 0x53
 
 
 class Stopped(Exception):
@@ -106,6 +108,18 @@ class Context:
         finally:
             for vk in reversed(pressed):
                 self.io.key_up(vk)
+
+    def hold_key(self, key, seconds):
+        """Tahan satu tombol selama `seconds` detik (mis. W untuk jalan maju).
+        Stop memutus penantian dan tombol tetap dilepas lagi."""
+        if seconds <= 0:
+            return
+        self._ensure_roblox_foreground()
+        self.io.key_down(key)
+        try:
+            self.wait(seconds)
+        finally:
+            self.io.key_up(key)
 
     def click_box(self, box, rel=(0.5, 0.5)):
         """Klik di dalam kotak (x1, y1, x2, y2); rel = posisi relatif dalam kotak."""

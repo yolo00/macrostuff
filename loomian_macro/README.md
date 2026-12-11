@@ -42,6 +42,7 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
 | Auto Encounter v2.4.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt: auto kalahkan dengan Move Serang; musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. Move Spare, yang dicek (Roam / Gleam / Corrupt), batas lemparan/Spare dan lainnya bisa diatur di konfigurasi script. |
 | Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move pilihan, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. Move serang, jumlah ronde, jeda klik, dan batas percobaan bisa diatur di konfigurasi script. |
+| Auto Raid v1 | Menu raid sudah terbuka dan avatar menghadap gerbang. Loop: klik + Host, pilih raid (1-6), Start, lalu serang (Fight + move pilihan) selama menu Fight tampil sampai tombol OK (Raid Rewards) muncul, klik OK, tunggu keluar raid, tahan S lalu W agar menu raid terbuka lagi. Untuk 1 Loomian carry. Berhenti kalau 80 dtk tanpa menu Fight / OK. Raid, move serang, timeout, durasi S/W, dan MAX_RAIDS bisa diatur di konfigurasi script. |
 
 ## Konfigurasi script
 
