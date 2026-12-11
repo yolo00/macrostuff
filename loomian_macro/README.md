@@ -40,7 +40,7 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 | Nama | Isi |
 |------|-----|
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
-| Auto Encounter v2.3.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt/musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. Move Spare, yang dicek (Roam / Gleam / Corrupt), batas lemparan/Spare dan lainnya bisa diatur di konfigurasi script. |
+| Auto Encounter v2.4.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt: auto kalahkan dengan Move Serang; musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. Move Spare, yang dicek (Roam / Gleam / Corrupt), batas lemparan/Spare dan lainnya bisa diatur di konfigurasi script. |
 | Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move pilihan, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. Move serang, jumlah ronde, jeda klik, dan batas percobaan bisa diatur di konfigurasi script. |
 
 ## Konfigurasi script
@@ -50,6 +50,16 @@ pilihan tersimpan di `database/config/script_settings.json` dan diterapkan saat
 Start. Daftar opsi tiap script, aturan validasi (mis. Move Spare tidak boleh
 sama dengan Move Serang), dan cara menambah opsi ke script lain ada di
 `Panduan_Konfigurasi_Script.txt`.
+
+## Kalahkan corrupt (v2.4.0, belum diuji di game asli)
+
+Kalau musik corrupt terdengar (boleh bersama gleam) dan `AUTO_KILL_CORRUPT`
+aktif: tunggu menu battle (teks Items), lalu Fight -> Move Serang diulang selama
+menu battle tampil (maks `MAX_ATTACKS`); dialog putih dan pilihan Yes/No learn
+diklik (sama dengan Auto Battle Ray); selesai kalau menu atas overworld tampil
+stabil 1 dtk setelah minimal satu serangan. Lalu dicatat di log dan
+`hunt_log.txt` dan macro lanjut berburu. Tanpa kemajuan 90 dtk (mis. Loomian
+sendiri kalah) macro berhenti dengan pesan.
 
 ## Auto Encounter v2
 

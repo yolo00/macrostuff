@@ -166,16 +166,20 @@ Nilai default sama dengan perilaku sebelum konfigurasi ada.
 Auto Encounter (scripts\auto_encounter.py, kunci JSON "auto_encounter")
   SPARE_SLOT      Move Spare, Move 1-4 (default 3 - Kiri bawah).
   ATTACK_SLOT     Move Serang, Move 1-4 (default 1 - Kiri atas). Tidak boleh
-                  sama dengan Spare (validate_config). Catatan: alur Auto
-                  Encounter saat ini belum menyerang, jadi pilihan ini baru
-                  disimpan dan divalidasi, belum dipakai (disiapkan untuk
-                  fitur berikutnya, mis. kalahkan corrupt).
+                  sama dengan Spare (validate_config). Dipakai untuk
+                  mengalahkan corrupt.
   CHECK_TARGETS   Yang dicek tiap encounter: Roam, Gleam, Corrupt (default
                   ketiganya). Yang tidak dipilih tidak menghentikan macro
                   (Run diklik) dan dicatat di log sebagai "terdengar tapi
                   tidak dicek". Roam dan Corrupt sama-sama tidak dipilih =
                   pengenalan musik mati. Tidak ada yang dipilih = macro hanya
                   klik Run di tiap encounter (ada peringatan di log).
+  AUTO_KILL_CORRUPT
+                  Kalahkan corrupt otomatis dengan Move Serang (default ya).
+                  Mati = berhenti saja. Berlaku juga kalau gleam terdengar
+                  bersama corrupt. Setelah menang macro lanjut berburu.
+  MAX_ATTACKS     Batas serangan ke corrupt, 0-999 (default 40). 0 = tak
+                  terbatas.
   MAX_THROWS      Batas lemparan disc, 0-999 (default 20). 0 = tak terbatas.
                   Kalau disc habis, lemparan tidak jalan dan macro tetap
                   berhenti sendiri setelah 45 dtk menunggu menu.

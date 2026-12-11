@@ -1,12 +1,13 @@
-"""Auto Encounter v2.3.0: Shift+Q (auto walk bawaan game), Run di tiap encounter.
+"""Auto Encounter v2.4.0: Shift+Q (auto walk bawaan game), Run di tiap encounter.
 Kalau gleam dan/atau roam terdeteksi: otomatis Spare (move pilihan, default
 move 3 kiri bawah) sampai HP foe <5%, lalu lempar disc pertama sampai
-tertangkap. Corrupt / musik tidak dikenali tetap berhenti tanpa menyentuh apa
-pun.
+tertangkap. Corrupt: otomatis kalahkan dengan move Serang (diulang sampai
+battle selesai), lalu lanjut berburu. Musik tidak dikenali tetap berhenti tanpa
+menyentuh apa pun.
 
 Konfigurasi (CONFIG_OPTIONS, diubah lewat UI, lihat Panduan_Konfigurasi_Script.txt):
 move Spare / serang, jenis temuan yang dicek (Roam / Gleam / Corrupt), batas
-lemparan dan Spare, auto capture, lanjut berburu, berhenti kalau musik tidak
+lemparan, Spare, dan serangan, auto capture, auto kalahkan corrupt, lanjut berburu, berhenti kalau musik tidak
 dikenali, batas waktu tanpa encounter.
 
 Prasyarat: pemain sudah berdiri di area rumput sebelum Start. Audio game harus
@@ -20,7 +21,8 @@ Siklus (ditentukan dari layar hitam, bukan waktu tunggu tetap):
      berbunyi SEBELUM Run tampil, jadi dicek lagi tepat sebelum klik. Kalau
      gleam, roam, atau corrupt terdengar (boleh bersamaan): bunyi bip, catat
      di log, JANGAN klik Run. Kalau hanya gleam/roam: lanjut ke CAPTURE (di
-     bawah). Kalau ada corrupt / tidak dikenali: berhenti. Kalau tidak: klik Run.
+     bawah). Kalau corrupt (boleh dengan gleam): lanjut ke KALAHKAN. Kalau
+     tidak dikenali: berhenti. Kalau tidak: klik Run.
   3. KELUAR: setelah klik Run tunggu layar hitam muncul lalu hilang = kembali
      ke overworld, ulang dari 1.
   4. CAPTURE (gleam/roam): Fight -> move Spare diulang sampai bar HP foe
@@ -29,6 +31,9 @@ Siklus (ditentukan dari layar hitam, bukan waktu tunggu tetap):
      Kalau layar hitam muncul di tengah capture (foe kabur / kalah), encounter
      dianggap selesai. Setelah tangkapan atau encounter selesai macro lanjut
      berburu (CONTINUE_AFTER_CAPTURE = True): tunggu layar hitam berikutnya.
+  5. KALAHKAN (corrupt): Fight -> move Serang diulang selama menu battle
+     tampil; dialog (exp, learn, evolusi) diklik; selesai kalau menu atas
+     overworld tampil stabil. Lalu lanjut berburu (tunggu layar hitam berikutnya).
 """
 
 import os
@@ -42,11 +47,11 @@ from script_common import (
     MOVE_BOXES, MOVE_CHOICES, move_label, move_slot, to_int,
 )
 
-NAME = "Auto Encounter v2.3.0"
+NAME = "Auto Encounter v2.4.0"
 DESCRIPTION = (
     "Shift+Q, klik Run tiap encounter. Gleam/roam: auto Spare lalu tangkap "
-    "dengan disc pertama. Corrupt/tak dikenal: berhenti. Butuh audio game "
-    "lewat output default."
+    "dengan disc pertama. Corrupt: kalahkan dengan move Serang. Musik tak dikenal: "
+    "berhenti. Butuh audio game lewat output default."
 )
 
 TEMPLATE = "run_button.png"
@@ -103,8 +108,8 @@ _DEFAULT_SPARE_SLOT = 3                # kiri bawah
 _DEFAULT_ATTACK_SLOT = 1               # kiri atas
 SPARE_SLOT = _DEFAULT_SPARE_SLOT       # move Spare
 SPARE_BOX = MOVE_BOXES[SPARE_SLOT]
-ATTACK_SLOT = _DEFAULT_ATTACK_SLOT     # move serang; belum dipakai alur mana pun
-ATTACK_BOX = MOVE_BOXES[ATTACK_SLOT]   # (disiapkan untuk fitur berikutnya)
+ATTACK_SLOT = _DEFAULT_ATTACK_SLOT     # move serang (kalahkan corrupt)
+ATTACK_BOX = MOVE_BOXES[ATTACK_SLOT]
 MOVES_ROI = (740, 600, 1030, 710)      # teks "Cancel" = menu move tampil
 MOVES_TEMPLATE = "cancel_text.png"
 FIRST_DISC = (494, 237)                # kotak kecil disc pertama di menu Items
@@ -132,6 +137,23 @@ ITEMS_LOAD_TIMEOUT = 8           # tunggu menu Items selesai fade
 DIALOG_TIMEOUT = 5               # tunggu dialog Use tampil
 CAPTURE_END_TIMEOUT = 10         # setelah klik No: tunggu layar hitam
 
+# ---- Kalahkan corrupt ---------------------------------------------------------
+# Belum diuji di game asli. Koordinat dan template dipakai ulang dari Auto Battle Ray.
+AUTO_KILL_CORRUPT = True         # False = corrupt hanya berhenti seperti sebelumnya
+KILL_FINDINGS = ("CORRUPT", "GLEAM")   # temuan yang boleh menyertai corrupt untuk dikalahkan
+MAX_ATTACKS = 40                 # batas serangan (0 = tak terbatas)
+KILL_MENU_TEMPLATE = "items_text.png"  # teks "Items" = menu utama battle tampil
+KILL_MENU_ROI = (480, 570, 740, 660)
+CHOICE_TEMPLATE = "choice_no.png"      # pilihan Yes/No learn: "No"
+CHOICE_ROI = (940, 320, 1160, 460)
+LEARN_BOX = (983, 367, 1131, 428)      # area klik dialog (bagian atas = "No" / skip)
+LEARN_CLICK_REL = (0.5, 0.3)
+CLICK_INTERVAL = 0.15            # jeda setelah tiap klik dialog
+KILL_MENU_WAIT = 15              # tunggu menu battle muncul saat mulai
+KILL_QUIET_TIMEOUT = 90          # tanpa kemajuan (serangan / dialog / layar hitam) selama ini = error
+KILL_MENU_STABLE = 1.0           # menu atas overworld tampil stabil selama ini = battle selesai
+KILL_POLL = 0.1
+
 HUNT_LOG = "hunt_log.txt"    # catatan permanen (di folder loomian_macro)
 
 _START_WALK_SETTLE = 0.3
@@ -152,12 +174,18 @@ CONFIG_OPTIONS = [
     {"key": "MAX_THROWS", "type": "number",
      "label": "MAX_THROWS (batas lemparan disc, 0 = tak terbatas)",
      "default": MAX_THROWS, "min": 0, "max": 999, "step": 1, "integer": True},
+    {"key": "MAX_ATTACKS", "type": "number",
+     "label": "MAX_ATTACKS (batas serangan ke corrupt, 0 = tak terbatas)",
+     "default": MAX_ATTACKS, "min": 0, "max": 999, "step": 1, "integer": True},
     {"key": "MAX_SPARES", "type": "number",
      "label": "MAX_SPARES (batas putaran Spare, 0 = tak terbatas)",
      "default": MAX_SPARES, "min": 0, "max": 999, "step": 1, "integer": True},
     {"key": "AUTO_CAPTURE", "type": "checkbox", "label": "Auto capture",
      "text": "Tangkap gleam/roam otomatis (mati = hanya berhenti)",
      "default": AUTO_CAPTURE},
+    {"key": "AUTO_KILL_CORRUPT", "type": "checkbox", "label": "Auto kalahkan corrupt",
+     "text": "Serang corrupt dengan Move Serang (mati = hanya berhenti)",
+     "default": AUTO_KILL_CORRUPT},
     {"key": "CONTINUE_AFTER_CAPTURE", "type": "checkbox", "label": "Setelah tangkapan",
      "text": "Lanjut berburu (mati = berhenti)",
      "default": CONTINUE_AFTER_CAPTURE},
@@ -187,6 +215,7 @@ def apply_config(values):
     global SPARE_SLOT, SPARE_BOX, ATTACK_SLOT, ATTACK_BOX
     global CHECK_GLEAM, CHECK_MUSIC, STOP_LABELS, STOP_ON_UNKNOWN
     global MAX_THROWS, MAX_SPARES, AUTO_CAPTURE, CONTINUE_AFTER_CAPTURE
+    global AUTO_KILL_CORRUPT, MAX_ATTACKS
     global NO_ENCOUNTER_TIMEOUT
 
     spare = move_slot(values.get("SPARE_SLOT"), _DEFAULT_SPARE_SLOT)
@@ -208,6 +237,9 @@ def apply_config(values):
     AUTO_CAPTURE = bool(values.get("AUTO_CAPTURE", _DEFAULT["AUTO_CAPTURE"]))
     CONTINUE_AFTER_CAPTURE = bool(
         values.get("CONTINUE_AFTER_CAPTURE", _DEFAULT["CONTINUE_AFTER_CAPTURE"]))
+    AUTO_KILL_CORRUPT = bool(
+        values.get("AUTO_KILL_CORRUPT", _DEFAULT["AUTO_KILL_CORRUPT"]))
+    MAX_ATTACKS = to_int(values.get("MAX_ATTACKS"), _DEFAULT["MAX_ATTACKS"], 0, 999)
     MAX_THROWS = to_int(values.get("MAX_THROWS"), _DEFAULT["MAX_THROWS"], 0, 999)
     MAX_SPARES = to_int(values.get("MAX_SPARES"), _DEFAULT["MAX_SPARES"], 0, 999)
     NO_ENCOUNTER_TIMEOUT = to_int(
@@ -225,7 +257,9 @@ def _log_config(ctx):
     ctx.log("Cek: " + (", ".join(checks) if checks else "tidak ada"))
     ctx.log(
         f"Spare: {move_label(SPARE_SLOT)} | maks Spare {_limit_text(MAX_SPARES)}, "
-        f"maks lemparan {_limit_text(MAX_THROWS)} | auto capture "
+        f"maks lemparan {_limit_text(MAX_THROWS)} | Serang: {move_label(ATTACK_SLOT)}, "
+        f"maks serangan {_limit_text(MAX_ATTACKS)}, auto kalahkan corrupt "
+        f"{'ya' if AUTO_KILL_CORRUPT else 'tidak'} | auto capture "
         f"{'ya' if AUTO_CAPTURE else 'tidak'}, lanjut setelah tangkapan "
         f"{'ya' if CONTINUE_AFTER_CAPTURE else 'tidak'} | batas tanpa encounter "
         f"{NO_ENCOUNTER_TIMEOUT} dtk"
@@ -481,6 +515,81 @@ def _capture(ctx, template):
         ctx.log(f"Peringatan: layar hitam tidak muncul dalam {CAPTURE_END_TIMEOUT} dtk setelah No.")
 
 
+def _battle_menu_visible(ctx, menu_t):
+    return detect.template_visible(ctx, menu_t, KILL_MENU_ROI)
+
+
+def _attack_once(ctx, menu_t, moves_t):
+    """Fight -> move Serang, lalu tunggu menu battle hilang (animasi mulai)."""
+    for _ in range(3):
+        ctx.click_box(FIGHT_BOX)
+        if ctx.wait_until(lambda: detect.template_visible(ctx, moves_t, MOVES_ROI), 2.5, 0.1):
+            break
+    else:
+        raise MacroError("Menu pilih move tidak muncul setelah klik Fight. Macro dihentikan.")
+    ctx.click_box(ATTACK_BOX)
+    ctx.wait_until(lambda: not _battle_menu_visible(ctx, menu_t), MENU_GONE_TIMEOUT, 0.1)
+
+
+def _kill_corrupt(ctx):
+    """Serang sampai battle selesai. Return (jumlah serangan, jumlah klik dialog).
+
+    Satu putaran: menu battle (teks "Items") tampil -> serang; dialog putih /
+    pilihan Yes/No learn -> klik (kilatan putih layar penuh tidak diklik);
+    selesai kalau menu atas overworld tampil stabil SETELAH minimal satu
+    serangan (menu atas juga tampil di dialog pra-battle, jadi tidak dipakai
+    sebelum itu). Tanpa kemajuan KILL_QUIET_TIMEOUT detik = error.
+    """
+    menu_t = vision.load_template(KILL_MENU_TEMPLATE)
+    moves_t = vision.load_template(MOVES_TEMPLATE)
+    choice_t = vision.load_template(CHOICE_TEMPLATE)
+    if not ctx.wait_until(lambda: _battle_menu_visible(ctx, menu_t), KILL_MENU_WAIT, 0.1):
+        raise MacroError(
+            f"Menu battle (Items) tidak muncul dalam {KILL_MENU_WAIT} dtk. "
+            "Macro dihentikan."
+        )
+    attacks = clicks = 0
+    menu_since = None
+    progress = time.monotonic()
+    while True:
+        ctx.check()
+        now = time.monotonic()
+        if now - progress > KILL_QUIET_TIMEOUT:
+            raise MacroError(
+                f"Tidak ada kemajuan {KILL_QUIET_TIMEOUT} dtk saat mengalahkan corrupt "
+                f"({attacks} serangan, {clicks} klik). Cek layar (Loomian kalah? "
+                "dialog yang tidak dikenal?). Macro dihentikan."
+            )
+        if attacks and detect.menu_visible(ctx):
+            if menu_since is None:
+                menu_since = now
+            if now - menu_since >= KILL_MENU_STABLE:
+                return attacks, clicks
+        else:
+            menu_since = None
+        if _battle_menu_visible(ctx, menu_t):
+            if MAX_ATTACKS and attacks >= MAX_ATTACKS:
+                raise MacroError(
+                    f"Corrupt belum kalah setelah {MAX_ATTACKS} serangan. "
+                    "Macro dihentikan."
+                )
+            attacks += 1
+            ctx.log(f"Serang #{attacks}")
+            _attack_once(ctx, menu_t, moves_t)
+            progress = time.monotonic()
+            continue
+        if not detect.flash_visible(ctx) and (
+            detect.dialog_visible(ctx) or detect.template_visible(ctx, choice_t, CHOICE_ROI)
+        ):
+            ctx.multi_click_box(LEARN_BOX, 1, CLICK_INTERVAL, rel=LEARN_CLICK_REL)
+            clicks += 1
+            progress = time.monotonic()
+            continue
+        if detect.black_visible(ctx):
+            progress = now
+        ctx.wait(KILL_POLL)
+
+
 def _music(listener, t_enc):
     """MusicResult atau None (pengenal mati / audio belum cukup)."""
     return listener.classify_music(t_enc) if CHECK_MUSIC else None
@@ -652,6 +761,14 @@ def _report_and_stop(ctx, template, listener, encounters, t_enc):
     ctx.log(("TEMUAN! " if found else "") + line + ". Run tidak diklik.")
     _write_hunt_log(line)
     _alert()
+    if AUTO_KILL_CORRUPT and "CORRUPT" in found and all(f in KILL_FINDINGS for f in found):
+        ctx.log("Corrupt: mulai auto kalahkan" + (" (gleam ikut terdengar)" if gleam else ""))
+        attacks, clicks = _kill_corrupt(ctx)
+        msg = f"Encounter #{encounters}: corrupt dikalahkan ({attacks} serangan, {clicks} klik dialog)"
+        ctx.log(msg + ". Lanjut mencari encounter.")
+        _write_hunt_log(msg)
+        _alert()
+        return True
     if AUTO_CAPTURE and found and all(f in CAPTURE_FINDINGS for f in found):
         if _menu_ready(ctx, template):
             ctx.log("Gleam/roam: mulai auto capture")
