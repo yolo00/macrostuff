@@ -66,6 +66,39 @@ def black_visible(ctx):
     )
 
 
+# Deretan 8 tombol menu atas: pusat tiap tombol (y=47, jarak 75 px dari x=420).
+# Di area gelap (mis. Uhnne Fair) tombol transparan bercampur latar sehingga
+# warna tombol pertama saja tidak cocok; deretan dikenali dari saturasi + variasi
+# hue. Terukur di overworld gelap: 7-8 tombol berwarna, 6 hue bin berbeda;
+# battle dan layar tangkap: 0 tombol.
+MENU_ROW_CENTERS = tuple(420 + 75 * i for i in range(8))
+MENU_ROW_Y = (38, 58)
+MENU_ROW_HALF = 10
+MENU_ROW_MIN_SAT = 70       # saturasi HSV (0-255) minimal tombol berwarna
+MENU_ROW_MIN_VAL = 110
+MENU_ROW_MIN_BUTTONS = 6    # dari 8
+MENU_ROW_MIN_HUES = 4       # jumlah hue bin (lebar 10) berbeda minimal
+
+
+def menu_row_visible(ctx):
+    """Deretan tombol menu atas tampil (juga di area gelap)."""
+    cv2, np = vision._cv()
+    y0, y1 = MENU_ROW_Y
+    x0 = MENU_ROW_CENTERS[0] - MENU_ROW_HALF
+    x1 = MENU_ROW_CENTERS[-1] + MENU_ROW_HALF
+    img = vision.grab_ref(ctx, (x0, y0, x1, y1))
+    hsv = cv2.cvtColor(np.ascontiguousarray(img), cv2.COLOR_BGR2HSV)
+    hues = set()
+    count = 0
+    for cx in MENU_ROW_CENTERS:
+        lo = cx - MENU_ROW_HALF - x0
+        h, sat, val = hsv[:, lo:lo + 2 * MENU_ROW_HALF].reshape(-1, 3).mean(0)
+        if sat >= MENU_ROW_MIN_SAT and val >= MENU_ROW_MIN_VAL:
+            count += 1
+            hues.add(int(h) // 10)
+    return count >= MENU_ROW_MIN_BUTTONS and len(hues) >= MENU_ROW_MIN_HUES
+
+
 def menu_visible(ctx):
     """Menu atas overworld tampil (battle dan semua dialog akhir sudah selesai)."""
     return (
@@ -73,4 +106,5 @@ def menu_visible(ctx):
             ctx, MENU_BUTTON_ROI, MENU_BUTTON_COLORS, MENU_BUTTON_TOL
         )
         >= MENU_BUTTON_MIN
+        or menu_row_visible(ctx)
     )

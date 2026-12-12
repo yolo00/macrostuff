@@ -1,4 +1,4 @@
-"""Auto Encounter v2.4.0: Shift+Q (auto walk bawaan game), Run di tiap encounter.
+"""Auto Encounter v2.4.1: Shift+Q (auto walk bawaan game), Run di tiap encounter.
 Kalau gleam dan/atau roam terdeteksi: otomatis Spare (move pilihan, default
 move 3 kiri bawah) sampai HP foe <5%, lalu lempar disc pertama sampai
 tertangkap. Corrupt: otomatis kalahkan dengan move Serang (diulang sampai
@@ -27,8 +27,8 @@ Siklus (ditentukan dari layar hitam, bukan waktu tunggu tetap):
      ke overworld, ulang dari 1.
   4. CAPTURE (gleam/roam): Fight -> move Spare diulang sampai bar HP foe
      <5%; lalu Items -> disc pertama -> Use diulang sampai muncul prompt
-     nickname, klik No, tunggu layar hitam. Selama battle tidak ada layar hitam.
-     Kalau layar hitam muncul di tengah capture (foe kabur / kalah), encounter
+     nickname, klik No, bersihkan dialog akhir sampai menu atas overworld tampil.
+     Kalau menu atas overworld tampil di tengah capture (foe kabur / kalah), encounter
      dianggap selesai. Setelah tangkapan atau encounter selesai macro lanjut
      berburu (CONTINUE_AFTER_CAPTURE = True): tunggu layar hitam berikutnya.
   5. KALAHKAN (corrupt): Fight -> move Serang diulang selama menu battle
@@ -47,7 +47,7 @@ from script_common import (
     MOVE_BOXES, MOVE_CHOICES, move_label, move_slot, to_int,
 )
 
-NAME = "Auto Encounter v2.4.0"
+NAME = "Auto Encounter v2.4.1"
 DESCRIPTION = (
     "Shift+Q, klik Run tiap encounter. Gleam/roam: auto Spare lalu tangkap "
     "dengan disc pertama. Corrupt: kalahkan dengan move Serang. Musik tak dikenal: "
@@ -135,7 +135,6 @@ MENU_TIMEOUT = 45                # tunggu menu battle kembali setelah aksi
 MENU_GONE_TIMEOUT = 5            # tunggu menu hilang setelah aksi (animasi mulai)
 ITEMS_LOAD_TIMEOUT = 8           # tunggu menu Items selesai fade
 DIALOG_TIMEOUT = 5               # tunggu dialog Use tampil
-CAPTURE_END_TIMEOUT = 10         # setelah klik No: tunggu layar hitam
 
 # ---- Kalahkan corrupt ---------------------------------------------------------
 # Belum diuji di game asli. Koordinat dan template dipakai ulang dari Auto Battle Ray.
@@ -153,6 +152,8 @@ KILL_MENU_WAIT = 15              # tunggu menu battle muncul saat mulai
 KILL_QUIET_TIMEOUT = 90          # tanpa kemajuan (serangan / dialog / layar hitam) selama ini = error
 KILL_MENU_STABLE = 1.0           # menu atas overworld tampil stabil selama ini = battle selesai
 KILL_POLL = 0.1
+ENDED_CONFIRM = 0.4              # menu atas harus tampil lagi setelah jeda ini = encounter selesai
+EXIT_MENU_TIMEOUT = 10           # setelah Run: tunggu menu atas tampil
 
 HUNT_LOG = "hunt_log.txt"    # catatan permanen (di folder loomian_macro)
 
@@ -331,19 +332,31 @@ def _find_run(ctx, template):
 
 
 def _wait_exit(ctx):
-    """Setelah klik Run: tunggu layar hitam muncul lalu hilang."""
+    """Setelah klik Run: tunggu layar hitam muncul lalu hilang, lalu menu atas
+    tampil (penanda akhir yang tahan area gelap)."""
     if not ctx.wait_until(lambda: detect.black_visible(ctx), EXIT_BLACK_TIMEOUT, 0.05):
         ctx.log(
             f"Peringatan: layar hitam tidak muncul dalam {EXIT_BLACK_TIMEOUT} dtk "
             "setelah Run, lanjut."
         )
-        return
-    if not ctx.wait_until(
+    elif not ctx.wait_until(
         lambda: not detect.black_visible(ctx), EXIT_CLEAR_TIMEOUT, 0.05
     ):
         ctx.log(f"Peringatan: layar hitam tidak hilang dalam {EXIT_CLEAR_TIMEOUT} dtk.")
-        return
-    ctx.wait(EXIT_SETTLE)
+    else:
+        ctx.wait(EXIT_SETTLE)
+    if not _wait_menu_top(ctx, EXIT_MENU_TIMEOUT):
+        ctx.log(f"Peringatan: menu atas tidak tampil dalam {EXIT_MENU_TIMEOUT} dtk setelah Run, lanjut.")
+
+
+def _wait_menu_top(ctx, timeout):
+    """Menu atas overworld tampil stabil (dua cek berjarak ENDED_CONFIRM)."""
+    def stable():
+        if not detect.menu_visible(ctx):
+            return False
+        ctx.wait(ENDED_CONFIRM)
+        return detect.menu_visible(ctx)
+    return ctx.wait_until(stable, timeout, 0.1)
 
 
 def _load_nick():
@@ -403,13 +416,15 @@ class EncounterOver(Exception):
 
 
 def _check_black(ctx):
-    """Kalau layar hitam tampil: tunggu hilang lalu EncounterOver. Selama
-    battle (spare, lempar, gagal, sukses) tidak ada layar hitam."""
-    if not detect.black_visible(ctx):
+    """Akhir encounter di tengah capture (foe kabur / kalah): menu atas overworld
+    tampil stabil. Layar hitam TIDAK dipakai: area gelap (mis. Uhnne Fair) dan
+    adegan tangkap membuat layar hampir hitam di tengah battle. Nama fungsi
+    dipertahankan; raise EncounterOver."""
+    if not detect.menu_visible(ctx):
         return
-    ctx.wait_until(lambda: not detect.black_visible(ctx), EXIT_CLEAR_TIMEOUT, 0.05)
-    ctx.wait(EXIT_SETTLE)
-    raise EncounterOver()
+    ctx.wait(ENDED_CONFIRM)
+    if detect.menu_visible(ctx):
+        raise EncounterOver()
 
 
 def _wait_menu_cycle(ctx, template, what):
@@ -417,6 +432,7 @@ def _wait_menu_cycle(ctx, template, what):
     tampil lagi. Return 'menu' atau 'nick' (prompt nickname = tertangkap)."""
     ctx.wait_until(lambda: not _menu_ready(ctx, template), MENU_GONE_TIMEOUT, 0.1)
     state = []
+    last_click = [0.0]
 
     def done():
         if detect.template_visible(ctx, state[0], NICK_ROI):
@@ -426,6 +442,14 @@ def _wait_menu_cycle(ctx, template, what):
         if _menu_ready(ctx, template):
             state.append("menu")
             return True
+        # Dialog putih (mis. exp / learn setelah foe kalah): menu atas baru tampil
+        # setelah dialog diklik habis, jadi klik pelan-pelan (kilatan putih dilewati).
+        now = time.monotonic()
+        if now - last_click[0] >= 0.5 and not detect.flash_visible(ctx) and (
+            detect.dialog_visible(ctx)
+        ):
+            ctx.multi_click_box(LEARN_BOX, 1, CLICK_INTERVAL, rel=LEARN_CLICK_REL)
+            last_click[0] = now
         return False
 
     state.append(_load_nick())
@@ -439,7 +463,7 @@ def _wait_menu_cycle(ctx, template, what):
 
 def _spare_until_low(ctx, template):
     """Fight -> move Spare diulang sampai HP foe <5%. MAX_SPARES = 0: tanpa batas
-    (berhenti hanya kalau HP rendah, nickname muncul, layar hitam, atau Stop)."""
+    (berhenti hanya kalau HP rendah, nickname muncul, menu atas tampil, atau Stop)."""
     moves = vision.load_template(MOVES_TEMPLATE)
     i = 0
     while MAX_SPARES == 0 or i < MAX_SPARES:
@@ -487,8 +511,8 @@ def _throw_disc(ctx, template):
 
 def _capture(ctx, template):
     """Spare sampai HP <5%, lempar disc pertama sampai prompt nickname, klik No,
-    tunggu layar hitam (akhir encounter). Raise EncounterOver kalau layar hitam
-    muncul lebih dulu (foe kabur / kalah)."""
+    bersihkan dialog akhir sampai menu atas tampil. Raise EncounterOver kalau
+    menu atas tampil lebih dulu (foe kabur / kalah)."""
     nick = _load_nick()
     state = "menu"
     if not detect.template_visible(ctx, nick, NICK_ROI):
@@ -508,11 +532,38 @@ def _capture(ctx, template):
     ctx.log("Tertangkap! Prompt nickname muncul, klik No")
     ctx.wait(0.3)
     ctx.click_at(*NICK_NO)
-    if ctx.wait_until(lambda: detect.black_visible(ctx), CAPTURE_END_TIMEOUT, 0.05):
-        ctx.wait_until(lambda: not detect.black_visible(ctx), EXIT_CLEAR_TIMEOUT + 4, 0.05)
-        ctx.wait(EXIT_SETTLE)
-    else:
-        ctx.log(f"Peringatan: layar hitam tidak muncul dalam {CAPTURE_END_TIMEOUT} dtk setelah No.")
+    _finish_to_overworld(ctx)
+
+
+def _finish_to_overworld(ctx):
+    """Setelah No pada nickname: klik dialog akhir (exp, learn, evolusi) sampai
+    menu atas overworld tampil stabil. Tanpa kemajuan KILL_QUIET_TIMEOUT detik:
+    peringatan lalu lanjut (tangkapan sudah berhasil)."""
+    choice_t = vision.load_template(CHOICE_TEMPLATE)
+    progress = time.monotonic()
+    clicks = 0
+    while True:
+        ctx.check()
+        now = time.monotonic()
+        if now - progress > KILL_QUIET_TIMEOUT:
+            ctx.log(f"Peringatan: menu atas tidak tampil dalam {KILL_QUIET_TIMEOUT} dtk setelah tangkapan, lanjut.")
+            return
+        if detect.menu_visible(ctx):
+            ctx.wait(ENDED_CONFIRM)
+            if detect.menu_visible(ctx):
+                if clicks:
+                    ctx.log(f"Akhir tangkapan: {clicks} klik dialog")
+                return
+        if not detect.flash_visible(ctx) and (
+            detect.dialog_visible(ctx) or detect.template_visible(ctx, choice_t, CHOICE_ROI)
+        ):
+            ctx.multi_click_box(LEARN_BOX, 1, CLICK_INTERVAL, rel=LEARN_CLICK_REL)
+            clicks += 1
+            progress = time.monotonic()
+            continue
+        if detect.black_visible(ctx):
+            progress = now
+        ctx.wait(KILL_POLL)
 
 
 def _battle_menu_visible(ctx, menu_t):
@@ -775,7 +826,7 @@ def _report_and_stop(ctx, template, listener, encounters, t_enc):
             try:
                 _capture(ctx, template)
             except EncounterOver:
-                msg = f"Encounter #{encounters}: layar hitam saat capture = foe kabur / kalah, tidak tertangkap"
+                msg = f"Encounter #{encounters}: menu atas tampil saat capture = foe kabur / kalah, tidak tertangkap"
                 ctx.log(msg + ". Lanjut mencari encounter.")
                 _write_hunt_log(msg)
                 _alert()

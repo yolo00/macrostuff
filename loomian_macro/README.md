@@ -40,7 +40,7 @@ Macro berhenti sendiri kalau Roblox kehilangan fokus di tengah jalan.
 | Nama | Isi |
 |------|-----|
 | Heal Loomian | Klik meja heal, tunggu 1.5 dtk, klik Yes. Tanpa image recognition. |
-| Auto Encounter v2.4.0 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt: auto kalahkan dengan Move Serang; musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. Move Spare, yang dicek (Roam / Gleam / Corrupt), batas lemparan/Spare dan lainnya bisa diatur di konfigurasi script. |
+| Auto Encounter v2.4.1 | Berdiri di rumput dulu. Shift+Q (auto walk), lalu loop: layar hitam = encounter mulai, tunggu tombol Run sambil mendengarkan suara gleam dan musik encounter, klik Run, tunggu layar hitam selesai. **Bip + catat log kalau terdengar gleam, musik roam, atau musik corrupt** (boleh bersamaan). Gleam/roam: auto Spare lalu tangkap (lihat di bawah); corrupt: auto kalahkan dengan Move Serang; musik tak dikenal: berhenti. Berhenti juga kalau 180 dtk tanpa encounter. Move Spare, yang dicek (Roam / Gleam / Corrupt), batas lemparan/Spare dan lainnya bisa diatur di konfigurasi script. |
 | Auto Battle Ray v1 | Dekati Ray (menutupi sisi kanan layar). Loop: klik Ray, skip dialog, Yes, 3x (Fight, move pilihan, bersihkan dialog learn, No pada switch), klik semua dialog akhir (kalah Ray, evolusi) sampai menu atas tampil, ulang. Move serang, jumlah ronde, jeda klik, dan batas percobaan bisa diatur di konfigurasi script. |
 | Auto Raid v1 | Menu raid sudah terbuka dan avatar menghadap gerbang. Loop: klik + Host, pilih raid (1-6), Start, lalu serang (Fight + move pilihan) selama menu Fight tampil sampai tombol OK (Raid Rewards) muncul, klik OK, tunggu keluar raid, tahan S lalu W agar menu raid terbuka lagi. Untuk 1 Loomian carry. Berhenti kalau 80 dtk tanpa menu Fight / OK. Raid, move serang, timeout, durasi S/W, dan MAX_RAIDS bisa diatur di konfigurasi script. |
 
@@ -74,7 +74,8 @@ tunggu tetap:
    terdengar (boleh bersamaan): bip 3x, catat, Run tidak diklik. Gleam/roam saja
    lanjut ke capture; corrupt / musik tak dikenal berhenti.
    Dicek lagi tepat sebelum klik (`GLEAM_GRACE`).
-3. **Keluar**: setelah klik Run, tunggu layar hitam muncul lalu hilang, ulang.
+3. **Keluar**: setelah klik Run, tunggu layar hitam muncul lalu hilang, lalu menu atas
+   overworld tampil stabil (`EXIT_MENU_TIMEOUT`, 10 dtk), ulang.
 
 Kalau layar hitam tidak terlihat tapi Run tampil, encounter tetap dianggap
 berjalan. Kalau layar hitam tidak muncul setelah Run, ada peringatan di log dan
@@ -89,10 +90,13 @@ dipakai. Alur: Fight, move Spare, tunggu menu battle, cek bar HP foe (`HP_STRIP`
 isi bar <5% = rendah); ulang sampai rendah (maks `MAX_SPARES`, 0 = tak terbatas). Lalu Items,
 tunggu menu kuning selesai fade, klik disc pertama, klik Use; ulang sampai
 prompt nickname (`assets/nickname_no.png`) muncul (maks `MAX_THROWS`, 0 = tak terbatas), klik No,
-tunggu layar hitam. Selama battle tidak ada layar hitam, jadi kalau layar hitam
-muncul di tengah Spare/lempar (foe kabur atau kalah) encounter dianggap selesai:
-dicatat di log dan `hunt_log.txt`, bip, lalu menunggu layar hitam encounter
-berikutnya. Setelah tangkapan macro juga lanjut berburu
+bersihkan dialog akhir sampai menu atas overworld tampil. Akhir encounter di tengah
+capture dikenali dari menu atas (bukan layar hitam: area gelap seperti Uhnne Fair
+membuat layar hampir hitam di tengah battle). Kalau menu atas tampil di tengah
+Spare/lempar (foe kabur atau kalah) encounter dianggap selesai: dicatat di log dan
+`hunt_log.txt`, bip, lalu menunggu encounter berikutnya. Dialog putih (exp, learn)
+setelah foe kalah diklik. Menu atas dikenali dari warna tombol pertama atau dari
+deretan 8 tombol berwarna (`detect.menu_row_visible`, tahan area gelap). Setelah tangkapan macro juga lanjut berburu
 (`CONTINUE_AFTER_CAPTURE`, default menyala; auto walk tidak ditekan ulang, kalau jalannya
 berhenti macro berhenti setelah `NO_ENCOUNTER_TIMEOUT`, default 180 dtk tanpa encounter).
 Berhenti dengan pesan kalau menu tidak kembali dalam 45 dtk (dialog yang butuh
