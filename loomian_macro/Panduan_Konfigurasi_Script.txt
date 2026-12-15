@@ -212,6 +212,15 @@ Auto Battle Ray (scripts\auto_battle_ray.py, kunci JSON "auto_battle_ray")
                   atau panjang mungkin butuh nilai lain.
 
 Auto Raid (scripts\auto_raid.py, kunci JSON "auto_raid")
+  MODE            Cara masuk raid (default Solo):
+                  - Solo: + Host, pilih raid, Start.
+                  - Duo : Host / Player 1: + Host, pilih raid, klik "Invite Only"
+                    sampai lobby Open, tunggu player 2, klik Ready.
+                  - Duo : Player 2: tunggu lobby kuning (open / undangan) di
+                    sebelah "+ Host", klik, lalu Ready.
+                  Kedua pemain menjalankan macro ini bersamaan, masing-masing
+                  dengan menu raid terbuka dan menghadap gerbang. Battle dan
+                  akhir battle sama di semua mode.
   RAID_SLOT       Baris raid di "Host a Raid", 1-6 dari atas (default 1 - Normal).
                   Baris ganjil Normal, genap Nightmare pada tampilan saat ini;
                   kalau susunan di game berubah, baris tetap dihitung dari atas.
@@ -229,6 +238,11 @@ Auto Raid (scripts\auto_raid.py, kunci JSON "auto_raid")
   MAX_RAIDS       Jumlah raid sebelum macro berhenti, 0-9999 (default 0 = tak
                   terbatas). Berhenti langsung setelah EXIT_WAIT raid terakhir,
                   tanpa mundur-maju.
+  LOBBY_WAIT_TIMEOUT
+                  Hanya mode Duo: detik menunggu player 2 masuk (host) atau
+                  lobby host muncul (player 2), 10-1800 (default 180). Dipakai
+                  juga sebagai batas tunggu pertama di battle, karena teman bisa
+                  baru klik Ready beberapa saat kemudian.
 
 CONTOH YANG SUDAH ADA: HEAL LOOMIAN
 ------------------------------------
